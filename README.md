@@ -15,10 +15,13 @@ build/braille.mjs     foto → texto braille (el fondo de cada proyecto)   npm t
 ```
 
 - **Luces**: cada dibujo se reparte en 3 capas iguales y el CSS las apaga y enciende a destiempo.
+  En cada carga `js/main.js` las reparte de otra manera y les cambia el ritmo. Pasa en todos: estrellas, alas, árbol, gato y fondos.
+- **Transición**: la de la casa (`css/transicion.css`, `js/transicion.js`, copiados de almarbra), un fundido al fondo;
+  el loader, un pajarito braille que aletea (`css/style.css`).
 - **Galería**: tamaños, lado y solapes salen del nombre del proyecto (no cambian entre visitas);
   en el JSON solo va la lista de fotos. Un vídeo en bucle es `N.webm` (+ `N.poster.webp`) y se pone igual.
 - **Árbol**: el título de cada proyecto cae en una rama por su orden en `site.json` (`BRANCHES` en el build).
 - **Color**: `color` en cada `project.json`: título, cursor, rastro y navicon.
 
-Falta para la entrega: `GUIA.md`, JSON Schema, vista previa con Live Server, transición de la casa,
+Falta para la entrega: `GUIA.md`, JSON Schema, vista previa con Live Server,
 `wrangler.jsonc`, blog (como lasadcum) y el enlace de la tienda (`shop` en `site.json`).

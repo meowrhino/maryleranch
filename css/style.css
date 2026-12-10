@@ -8,6 +8,8 @@
 [data-theme="dark"] { --bg: #000; --fg: #fff; --faint: #4a4a4a; }
 
 * { box-sizing: border-box; }
+/* el cambio de claro a oscuro, fundido */
+html { transition: background-color .6s, color .6s; }
 html { background: var(--bg); color: var(--fg); font: 15px/1.3 Helvetica, "Helvetica Neue", Arial, sans-serif; }
 body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: hidden; }
 main { flex: 1; position: relative; }
@@ -39,9 +41,9 @@ nav { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 0 2.2em; pad
 .bg { position: fixed; inset: 0; width: auto; overflow: hidden; z-index: -1; display: grid; place-content: center; color: var(--faint); opacity: .55; font-size: max(calc(100vw / 44.8), calc(100vh / 46)); }
 
 .wings { display: flex; justify-content: center; font-family: var(--braille); line-height: 1.15; font-size: clamp(13px, 3.1vw, 40px); user-select: none; }
+.wing { color: var(--fg); }
 .wing-l { transform-origin: 100% 85%; animation: ala-l 2.6s steps(3, end) infinite alternate; }
 .wing-r { transform-origin: 0 85%; animation: ala-r 2.6s steps(3, end) infinite alternate; animation-delay: -.9s; }
-.wing { color: var(--fg); }
 @keyframes ala-l { from { transform: rotate(0deg); } to { transform: rotate(6deg); } }
 @keyframes ala-r { from { transform: rotate(0deg); } to { transform: rotate(-6deg); } }
 
@@ -81,7 +83,7 @@ nav { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 0 2.2em; pad
 
 /* la galería: el build le da a cada foto su ancho (--w), su lado (--x) y su solape (--o) */
 .gallery figure { --ww: var(--w); position: relative; margin: var(--o) 0 0 calc((100% - var(--ww)) * var(--x)); width: var(--ww); }
-.gallery img, .gallery video { display: block; width: 100%; height: auto; }
+.gallery img, .gallery video { display: block; width: 100%; height: auto; box-shadow: 0 .5vw 2vw rgb(0 0 0 / .3); }
 /* en gris hasta que llega al centro de la pantalla (o pasa el ratón); sin JS, en color */
 .js .gallery img, .js .gallery video { filter: grayscale(1); transition: filter .9s; }
 .js .gallery figure.on img, .js .gallery figure.on video { filter: none; }
@@ -99,5 +101,16 @@ nav { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 0 2.2em; pad
   nav { padding: 1rem; gap: 0 1.2em; }
   header { gap: 2em; }
   .gallery figure { --ww: min(100%, calc(var(--w) * 1.3 + 16%)); }
-  .sheet { margin-left: 0; }
 }
+
+/* ── el loader (la transición es la de la casa: css/transicion.css, un fundido al fondo).
+   Si la espera pasa de medio segundo, un pajarito braille que aletea, del color de la página:
+   ocho dibujos de 8 caracteres en fila, y se enseña uno cada vez ── */
+:root { --carga-anim: aletear .9s steps(8) .5s infinite; }
+.tapada body::after, .cargando body::after {
+  content: "⠉⠒⠤⢄⡠⠤⠒⠉⠒⠒⠤⠤⠤⠤⠒⠒⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠒⠒⠒⠒⠤⠤⣀⠤⠒⠊⠑⠒⠤⣀⠤⠤⠒⠒⠒⠒⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠒⠒⠤⠤⠤⠤⠒⠒";
+  width: 5.6em; height: 1.15em; background: none; color: var(--c);
+  font: 34px/1.15 var(--braille); white-space: pre; overflow: hidden;
+}
+.tapando body::after { content: none; }
+@keyframes aletear { to { text-indent: -44.8em; } }
