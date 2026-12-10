@@ -58,7 +58,8 @@ nav { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 0 2.2em; pad
 .contact { font-style: normal; display: flex; flex-direction: column; align-items: center; }
 
 /* ── proyectos: el árbol; cada título en una rama ── */
-.tree { position: relative; height: 128vw; overflow: hidden; }
+/* el dibujo mide 133.2vw de alto y se repite cada cinco proyectos (--copies, del build) */
+.tree { position: relative; height: calc(var(--copies) * 133.2vw - 5vw); overflow: hidden; }
 .tree .ascii { position: absolute; left: 0; top: -11.4vw; font-size: 3.13vw; }
 .tree ul { list-style: none; margin: 0; padding: 0; }
 .tree li { position: absolute; max-width: max(31vw, 9.5em); text-align: center; }

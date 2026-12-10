@@ -211,12 +211,15 @@ ${site.email ? `<a href="mailto:${esc(site.email)}">mail</a>` : ''}
 ${site.instagram ? `<a href="https://www.instagram.com/${esc(site.instagram)}/" target="_blank" rel="noopener">IG</a>` : ''}
 </address>`;
 
-// Las ramas del árbol: dónde cae el título de cada proyecto, en orden.
-// «top» en vw (el dibujo mide lo que mide el ancho) y el lado al que se agarra.
-const BRANCHES = [
-  'left:6.5%;top:7.8vw', 'right:2.2%;top:34.5vw', 'left:4.5%;top:63.3vw', 'right:3.4%;top:86.6vw',
-  'left:28.4%;top:112.5vw', 'right:30%;top:14vw', 'left:38%;top:48vw', 'right:22%;top:118vw',
-];
+// Las ramas del árbol: dónde cae el título de cada proyecto, en orden. Cinco por
+// dibujo; con más proyectos el dibujo se repite hacia abajo y las ramas con él.
+// [lado al que se agarra, «top» en vw] (el dibujo mide lo que mide el ancho).
+const BRANCHES = [['left:6.5%', 7.8], ['right:2.2%', 34.5], ['left:4.5%', 63.3], ['right:3.4%', 86.6], ['left:28.4%', 112.5]];
+const ORNAMENT_H = 133.2; // vw: 37 filas × 1.15 × 3.13vw (css/style.css, .tree .ascii)
+const branch = (i) => {
+  const [side, top] = BRANCHES[i % BRANCHES.length];
+  return `${side};top:${(top + Math.floor(i / BRANCHES.length) * ORNAMENT_H).toFixed(1)}vw`;
+};
 
 // ── construir ───────────────────────────────────────────────────────────────
 fs.rmSync(DIST, { recursive: true, force: true });
@@ -234,16 +237,17 @@ for (const p of projects) {
 }
 const homeOg = sharp && projects[0]?.cover ? projects[0].slug : '';
 
+const copies = Math.max(1, Math.ceil(projects.length / BRANCHES.length));
 for (const lang of site.langs) {
   page({ lang, url: '', cls: 'home', og: homeOg, body: () => `${starsHtml('home')}
 ${wingsHtml()}
 <h1>${esc(site.title)}</h1>` });
 
   page({ lang, url: 'proyectos/', cls: 'projects', title: L(site.menu.projects, lang), og: homeOg, body: (rel, base) => `<h1 class="sr">${esc(L(site.menu.projects, lang))}</h1>
-<div class="tree">
-${ascii(`${drawing('ornament')}\n${drawing('ornament')}`, 'ornament', wavePick('tree'))}
+<div class="tree" style="--copies:${copies}">
+${ascii(Array(copies + 1).fill(drawing('ornament')).join('\n'), 'ornament', wavePick('tree'))}
 <ul>
-${projects.map((p, i) => `<li style="${BRANCHES[i % BRANCHES.length]};--c:${p.color || site.color}"><a href="${base}${p.slug}/">${esc(p.title)}</a></li>`).join('\n')}
+${projects.map((p, i) => `<li style="${branch(i)};--c:${p.color || site.color}"><a href="${base}${p.slug}/">${esc(p.title)}</a></li>`).join('\n')}
 </ul>
 </div>` });
 
