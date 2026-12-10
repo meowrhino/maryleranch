@@ -7,32 +7,25 @@ document.getElementById('theme')?.addEventListener('click', () => {
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}
 });
 
-// Los dibujos, como luces de Navidad: cada carácter cae al azar en una de CAPAS capas
-// iguales superpuestas, y cada capa se apaga y se enciende a su ritmo. Con tantas
-// capas, los vecinos casi nunca van juntos: cada puntito parece ir por su cuenta.
-// (Un elemento por carácter serían miles animándose a la vez; así son doce.)
-const CAPAS = 12;
-const hueco = (ch) => ch === ' ' || ch === '\u2800';
-for (const d of document.querySelectorAll('.ascii')) {
-  const viejas = [...d.children].map((p) => p.textContent.split('\n').map((r) => [...r]));
-  const out = Array.from({ length: CAPAS }, () => []);
-  viejas[0].forEach((fila, r) => {
-    const lineas = out.map(() => '');
-    fila.forEach((ch, c) => {
-      const de = viejas.find((l) => !hueco(l[r][c]));
-      const k = de ? Math.floor(Math.random() * CAPAS) : -1;
-      lineas.forEach((_, i) => (lineas[i] += i === k ? de[r][c] : de ? '\u2800' : ch));
-    });
-    lineas.forEach((l, i) => out[i].push(l));
-  });
-  d.replaceChildren(...out.map((filas) => {
-    const p = document.createElement('pre');
-    p.textContent = filas.join('\n');
-    p.style.animationDuration = 2.5 + Math.random() * 5 + 's';
-    p.style.animationDelay = -Math.random() * 8 + 's';
-    return p;
-  }));
+// Los dibujos, como luces de Navidad: cada carácter va en su <i> y es una bombilla.
+// Casi todas están quietas; cada poco se apagan unas cuantas al azar y al rato vuelven
+// (css/style.css, .ascii i.off). Así cada una va por su cuenta sin animar miles a la vez.
+const bombillas = [];
+for (const pre of document.querySelectorAll('.ascii pre')) {
+  pre.innerHTML = pre.textContent.replace(/[^\s\u2800]/gu, (ch) => `<i>${ch === '<' ? '&lt;' : ch === '&' ? '&amp;' : ch}</i>`);
+  bombillas.push(...pre.children);
 }
+const CADA = 150;      // ms entre tandas
+const TANDA = 0.012;   // parte de las bombillas que se apaga en cada tanda
+if (bombillas.length) setInterval(() => {
+  if (document.hidden) return;
+  for (let n = Math.ceil(bombillas.length * TANDA); n--;) {
+    const b = bombillas[Math.floor(Math.random() * bombillas.length)];
+    if (b.classList.contains('off')) continue;
+    b.classList.add('off');
+    setTimeout(() => b.classList.remove('off'), 700 + Math.random() * 1800);
+  }
+}, CADA);
 
 // la foto más cerca del centro de la pantalla coge color
 const figs = [...document.querySelectorAll('.gallery figure')];

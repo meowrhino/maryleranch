@@ -32,16 +32,12 @@ nav { display: grid; grid-template-columns: 1fr auto auto auto 1fr; gap: 0 2.2em
 /* el blog, a la derecha; la tienda, si la hay, con los del centro */
 .n-blog { grid-column: 5; justify-self: end; }
 
-/* ── los dibujos: capas iguales que se apagan y se encienden, cada una a su ritmo ── */
+/* ── los dibujos. Luces de Navidad: js/main.js mete cada carácter en un <i> y va
+   apagando (.off) unos pocos al azar, cada uno por su cuenta ── */
 .ascii { position: relative; font-family: var(--braille); line-height: 1.15; color: var(--dim); pointer-events: none; user-select: none; width: max-content; }
-.ascii pre, .wing { margin: 0; font: inherit; }
-.ascii pre + pre { position: absolute; inset: 0; }
-/* (con JS, js/main.js reparte cada dibujo en muchas más capas, al azar y cada una a su
-   ritmo: cada carácter parpadea por su cuenta. Esto es lo que se ve sin JS) */
-.ascii pre { animation: luces 6s ease-in-out infinite; }
-.ascii pre:nth-child(2) { animation-duration: 8s; animation-delay: -3s; }
-.ascii pre:nth-child(3) { animation-duration: 10s; animation-delay: -7s; }
-@keyframes luces { 50% { opacity: .15; } }
+.ascii pre { margin: 0; font: inherit; }
+.ascii i { font-style: normal; transition: opacity .8s ease-in-out; }
+.ascii i.off { opacity: .1; }
 
 .stars { position: fixed; inset: 0; width: auto; overflow: hidden; z-index: -1; font-family: braille, "Times New Roman", serif; color: var(--faint); font-size: clamp(13px, 1.9vw, 26px); }
 .bg { position: fixed; inset: 0; width: auto; overflow: hidden; z-index: -1; display: grid; place-content: center; color: var(--faint); opacity: .55; 

@@ -18,8 +18,8 @@ build/braille.mjs     foto → texto braille (el fondo de cada proyecto)   npm t
   propio: pegar el texto (de [imgToBraille](https://meowrhino.github.io/imgToBraille/) o hecho a mano) en
   `projects/<slug>/background.txt`; si está, gana a la foto. Los dibujos generales, en `assets/ascii/`;
   todo el código de dibujos, en `build/dibujos.mjs`.
-- **Luces**: cada dibujo se reparte en 3 capas iguales y el CSS las apaga y enciende a destiempo.
-  En cada carga `js/main.js` las reparte de otra manera y les cambia el ritmo. Pasa en todos: estrellas, alas, árbol, gato y fondos.
+- **Luces**: `js/main.js` mete cada carácter de cada dibujo en un `<i>` y cada 150 ms apaga unos pocos al azar
+  (`.ascii i.off`), que vuelven al rato. Cada uno va por su cuenta; sin JS, el dibujo se ve quieto.
 - **Transición**: la de la casa (`css/transicion.css`, `js/transicion.js`, copiados de almarbra), un fundido al fondo;
   el loader, un pajarito braille que aletea (`css/style.css`).
 - **Galería**: tamaños, lado y solapes salen del nombre del proyecto (no cambian entre visitas);

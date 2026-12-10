@@ -3,13 +3,13 @@
 //   sitio.mjs    lee y valida data/ y projects/
 //   pagina.mjs   el molde de todas las páginas
 //   galeria.mjs  las fotos de un proyecto y su fondo
-//   dibujos.mjs  los dibujos de texto (braille, estrellas) y sus capas
+//   dibujos.mjs  los dibujos de texto (braille, estrellas)
 //   texto.mjs    texto → HTML (y un post del blog: lo usa también worker/index.mjs)
 import fs from 'node:fs';
 import path from 'node:path';
 import { at, DIST, site, about, blog, projects, sharp, L } from './sitio.mjs';
 import { esc, md, paras, post } from './texto.mjs';
-import { ascii, wavePick, randomPick, drawing, starsHtml, wingsHtml } from './dibujos.mjs';
+import { ascii, drawing, starsHtml, wingsHtml } from './dibujos.mjs';
 import { still, background, gallery } from './galeria.mjs';
 import { noindex, langPath, pages, page, contactHtml } from './pagina.mjs';
 
@@ -47,13 +47,13 @@ ${wingsHtml()}
 
   page({ lang, url: 'proyectos/', cls: 'projects', title: L(site.menu.projects, lang), og: homeOg, body: (rel, base) => `<h1 class="sr">${esc(L(site.menu.projects, lang))}</h1>
 <div class="tree" style="--copies:${copies}">
-${ascii(Array(copies + 1).fill(drawing('ornament')).join('\n'), 'ornament', wavePick('tree'))}
+${ascii(Array(copies + 1).fill(drawing('ornament')).join('\n'), 'ornament')}
 <ul>
 ${projects.map((p, i) => `<li style="${branch(i)};--c:${p.color || site.color}"><a href="${base}${p.slug}/">${esc(p.title)}</a></li>`).join('\n')}
 </ul>
 </div>` });
 
-  page({ lang, url: 'about/', cls: 'about', title: L(site.menu.about, lang), og: homeOg, description: L(about.text, lang)?.[0]?.replace(/\*/g, '').slice(0, 160), body: () => `${ascii(drawing('cat'), 'cat', randomPick('cat'))}
+  page({ lang, url: 'about/', cls: 'about', title: L(site.menu.about, lang), og: homeOg, description: L(about.text, lang)?.[0]?.replace(/\*/g, '').slice(0, 160), body: () => `${ascii(drawing('cat'), 'cat')}
 <h1 class="sr">${esc(site.title)}</h1>
 <div class="bio">
 ${paras(L(about.text, lang))}
