@@ -1,0 +1,25 @@
+// La copia de Mary, en Cloudflare: Workers Builds conectado a su repo (TRASPASO.md).
+// Se publica en la raíz; con el dominio en data/site.json → "url", se indexa.
+// La web la sirve Cloudflare tal cual (dist/); solo las rutas de
+// run_worker_first pasan por el Worker del blog (worker/index.mjs).
+// D1 se crea solo con el primer deploy (sin id aquí); el bucket de R2,
+// "maryleranch-blog", hay que crearlo antes a mano (R2 → Create bucket).
+// El secreto PASSWORD (la contraseña de /admin/) se pone en el panel:
+// Workers → maryleranch → Settings → Variables and Secrets, tipo Secret.
+{
+  "name": "maryleranch",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-10-01",
+  "build": { "command": "npm ci && node build/build.mjs" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/blog/", "/admin/", "/api/*", "/media/*"]
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "maryleranch-blog" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "maryleranch-blog" }],
+  // diez intentos de contraseña por minuto y por IP
+  "ratelimits": [{ "name": "LOGIN_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+  "observability": { "enabled": true }
+}

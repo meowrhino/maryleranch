@@ -4,6 +4,8 @@
 dist/
 node_modules/
 .wrangler/
+# la contraseña de prueba del blog en local (wrangler dev)
+.dev.vars
 
 # Las fotos pequeñas del mapa y las imágenes para compartir: las hace el build (sharp)
 .cache/

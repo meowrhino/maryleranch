@@ -38,10 +38,11 @@ function write(file, html) {
   fs.writeFileSync(path.join(DIST, file), html);
 }
 
-export function page({ lang, url, cls, title, description, color = site.color, og, body, hidden = false }) {
+export function page({ lang, url, cls, title, description, color = site.color, og, body, hidden = false, oneLang = false }) {
   const depth = (langPath(lang) + url).split('/').filter(Boolean).length;
   const rel = '../'.repeat(depth) || './';
-  const here = (l) => rel + langPath(l) + url;
+  // una página sin idiomas (el blog): los idiomas de arriba llevan a la portada de cada uno
+  const here = (l) => rel + langPath(l) + (oneLang ? '' : url);
   const abs = (l) => `${site.url}/${langPath(l)}${url}`;
   const t = (k) => esc(L(site.menu[k], lang));
   const fullTitle = title ? `${title} · ${site.title}` : site.title;
@@ -56,7 +57,7 @@ export function page({ lang, url, cls, title, description, color = site.color, o
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(desc)}">
 ${noindex || hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${abs(lang)}">
-${site.langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l)}">`).join('\n')}`}
+${oneLang ? '' : site.langs.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(l)}">`).join('\n')}`}
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(desc)}">
 ${ogUrl ? `<meta property="og:image" content="${ogUrl}">\n<meta name="twitter:card" content="summary_large_image">` : ''}
@@ -79,6 +80,7 @@ ${body(rel, rel + langPath(lang))}
 <a class="n-projects" href="${rel}${langPath(lang)}proyectos/">${t('projects')}</a>
 <a class="n-about" href="${rel}${langPath(lang)}about/">${t('about')}</a>
 <a class="n-contact" href="${rel}${langPath(lang)}contact/">${t('contact')}</a>
+<a class="n-blog" href="${rel}blog/">${t('blog')}</a>
 ${site.shop ? `<a class="n-shop" href="${esc(site.shop)}" target="_blank" rel="noopener">${t('shop')}</a>` : ''}
 </nav>
 <script src="${rel}${v('js/transicion.js')}" defer></script>

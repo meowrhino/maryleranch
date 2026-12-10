@@ -4,11 +4,11 @@
 //   pagina.mjs   el molde de todas las páginas
 //   galeria.mjs  las fotos de un proyecto y su fondo
 //   dibujos.mjs  los dibujos de texto (braille, estrellas) y sus capas
-//   texto.mjs    texto → HTML
+//   texto.mjs    texto → HTML (y un post del blog: lo usa también worker/index.mjs)
 import fs from 'node:fs';
 import path from 'node:path';
-import { at, DIST, site, about, projects, sharp, L } from './sitio.mjs';
-import { esc, md, paras } from './texto.mjs';
+import { at, DIST, site, about, blog, projects, sharp, L } from './sitio.mjs';
+import { esc, md, paras, post } from './texto.mjs';
 import { ascii, wavePick, randomPick, drawing, starsHtml, wingsHtml } from './dibujos.mjs';
 import { still, background, gallery } from './galeria.mjs';
 import { noindex, langPath, pages, page, contactHtml } from './pagina.mjs';
@@ -96,6 +96,35 @@ ${writing?.length ? `<div class="text writing">\n${paras(writing)}\n</div>` : ''
 <a class="back" href="${base}proyectos/">${esc(L(site.menu.back, lang))}</a>` });
   }
 }
+
+// ── el blog: una sola página, sin idiomas. Aquí salen los posts de ejemplo; en
+// Cloudflare, el Worker (worker/index.mjs) cambia lo de dentro de <ol class="posts">
+// por los de verdad. /admin/ y /login/ son suyas: fuera de Cloudflare no hacen nada.
+const one = { lang: site.lang, oneLang: true };
+page({ ...one, url: 'blog/', cls: 'blog', title: 'blog', og: homeOg, body: (rel) => `${starsHtml('blog')}
+<h1 class="sr">blog</h1>
+<ol class="posts">
+${blog.map((x) => post(x, { src: (f) => rel + f })).join('\n')}
+</ol>` });
+
+page({ ...one, url: 'admin/', cls: 'blog admin', title: 'publicar', hidden: true, body: (rel) => `<form class="publish" method="post" action="/api/posts" enctype="multipart/form-data">
+<label><span class="y">texto</span><textarea name="text" rows="6" required></textarea></label>
+<label><span class="y">foto</span><span><input type="file" name="image" accept="image/*"> <span class="hint">se pasa a webp, máx. 2000 px</span></span></label>
+<p><span class="y"></span><span><button>publicar</button> <span class="hint state" role="status"></span></span></p>
+</form>
+<h2>publicado</h2>
+<ol class="posts">
+${blog.map((x) => post(x, { src: (f) => rel + f, del: true })).join('\n')}
+</ol>
+<form class="logout" method="post" action="/api/logout"><button>salir</button></form>
+<script src="${rel}js/admin.js" defer></script>` });
+
+// si la contraseña no es, el Worker devuelve esta misma página con el aviso a la vista
+page({ ...one, url: 'login/', cls: 'blog admin', title: 'entrar', hidden: true, body: () => `<form class="publish" method="post" action="/api/login">
+<label><span class="y">contraseña</span><input type="password" name="password" required autocomplete="current-password" autofocus></label>
+<p class="error" hidden><span class="y"></span><span>no es esta</span></p>
+<p><span class="y"></span><button>entrar</button></p>
+</form>` });
 
 // una dirección que no existe: 404, no la portada
 page({ lang: site.lang, url: '404/', cls: 'contact-page', title: '404', hidden: true, body: () => `${starsHtml('404')}\n<h1>404</h1>` });

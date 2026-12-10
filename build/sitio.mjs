@@ -27,9 +27,11 @@ function stop() {
 
 export const site = readJSON('data/site.json');
 export const about = readJSON('data/about.json');
+// los posts de ejemplo: los de verdad los pone el Worker (worker/index.mjs) en Cloudflare
+export const blog = readJSON('data/blog-ejemplo.json') || [];
 stop();
 
-const RESERVED = ['proyectos', 'about', 'contact', 'css', 'js', 'og', 'img', ...site.langs];
+const RESERVED = ['proyectos', 'about', 'contact', 'blog', 'admin', 'login', 'api', 'media', 'css', 'js', 'og', 'img', ...site.langs];
 export const projects = [];
 for (const slug of site.projects) {
   const file = `projects/${slug}/project.json`;
