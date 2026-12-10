@@ -8,16 +8,16 @@ HTML estático generado en `dist/`, publicado por la Action en
 data/site.json        lo general, el menú y la lista de proyectos, en orden
 data/about.json       bio y CV, por idioma
 projects/<slug>/      project.json + img/1.webp… (imgToWeb)
-assets/ascii/         los dibujos braille (alas, ornamento, gato), como texto
+assets/ascii/         los dibujos braille (alas, ornamento, gato, enredadera, lirio, mariposas), como texto
 fonts/braille.woff2   el braille como puntos, igual en todos los sistemas (manus/fuente-braille.py)
 build/build.mjs       valida y escribe dist/        npm run dev → http://localhost:8000
-build/braille.mjs     foto → texto braille (el fondo de cada proyecto)   npm test
 ```
 
-- **Fondos**: el de un proyecto es su foto `background` pasada a braille por el build. Para ponerle un dibujo
-  propio: pegar el texto (de [imgToBraille](https://meowrhino.github.io/imgToBraille/) o hecho a mano) en
-  `projects/<slug>/background.txt`; si está, gana a la foto. Los dibujos generales, en `assets/ascii/`;
-  todo el código de dibujos, en `build/dibujos.mjs`.
+- **Fondos**: home y contacto, estrellas y alas; proyectos, el árbol; about, el gato (los cuatro, del Figma).
+  Blog, la enredadera (`vine`); 404, el lirio (`lily`); cada proyecto, las mariposas (`butterflies`).
+  Un proyecto puede llevar su propio dibujo: pegar el texto (de [imgToBraille](https://meowrhino.github.io/imgToBraille/),
+  [emojicombos](https://emojicombos.com/ascii-art) o hecho a mano) en `projects/<slug>/background.txt`.
+  El fondo sale entero y centrado, lo más grande que quepa. Todo el código de dibujos, en `build/dibujos.mjs`.
 - **Luces**: `js/main.js` mete cada carácter de cada dibujo en un `<i>` y cada 150 ms apaga unos pocos al azar
   (`.ascii i.off`), que vuelven al rato. Cada uno va por su cuenta; sin JS, el dibujo se ve quieto.
 - **Transición**: la de la casa (`css/transicion.css`, `js/transicion.js`, copiados de almarbra), un fundido al fondo;

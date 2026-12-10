@@ -2,8 +2,7 @@
 import fs from 'node:fs';
 import { at, sharp } from './sitio.mjs';
 import { esc } from './texto.mjs';
-import { braille } from './braille.mjs';
-import { rng, ascii } from './dibujos.mjs';
+import { rng, ascii, drawing } from './dibujos.mjs';
 
 const sizes = {};
 async function size(p, n) {
@@ -21,15 +20,10 @@ async function size(p, n) {
 export const still = (p, n) => (p.media[n] === 'webm' ? `${n}.poster.webp` : `${n}.webp`);
 
 // El fondo de un proyecto: su dibujo (projects/<slug>/background.txt, pegado de
-// imgToBraille o hecho a mano) y, si no lo tiene, su foto «background» pasada a braille.
-export async function background(p) {
+// imgToBraille o hecho a mano) y, si no lo tiene, las mariposas de todos.
+export function background(p) {
   const txt = at('projects', p.slug, 'background.txt');
-  if (fs.existsSync(txt)) return ascii(fs.readFileSync(txt, 'utf8'), 'bg');
-  const file = at('projects', p.slug, 'img', still(p, p.background || p.cover || ''));
-  if (!sharp || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return '';
-  const cols = 64, rows = 40;
-  const { data } = await sharp(file).resize(cols * 2, rows * 4, { fit: 'cover' }).grayscale().normalise().raw().toBuffer({ resolveWithObject: true });
-  return ascii(braille(data, cols * 2, rows * 4), 'bg');
+  return ascii(fs.existsSync(txt) ? fs.readFileSync(txt, 'utf8') : drawing('butterflies'), 'bg');
 }
 
 // La galería se coloca sola: tamaños, lado y solapes salen del nombre del

@@ -31,7 +31,7 @@ fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
 for (const p of projects) {
   fs.cpSync(at('projects', p.slug, 'img'), path.join(DIST, 'projects', p.slug, 'img'), { recursive: true });
-  p.bg = await background(p);
+  p.bg = background(p);
   if (sharp && p.cover) {
     fs.mkdirSync(path.join(DIST, 'og'), { recursive: true });
     await sharp(at('projects', p.slug, 'img', still(p, p.cover))).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 80 }).toFile(path.join(DIST, 'og', `${p.slug}.jpg`));
@@ -101,7 +101,7 @@ ${writing?.length ? `<div class="text writing">\n${paras(writing)}\n</div>` : ''
 // Cloudflare, el Worker (worker/index.mjs) cambia lo de dentro de <ol class="posts">
 // por los de verdad. /admin/ y /login/ son suyas: fuera de Cloudflare no hacen nada.
 const one = { lang: site.lang, oneLang: true };
-page({ ...one, url: 'blog/', cls: 'blog', title: 'blog', og: homeOg, body: (rel) => `${starsHtml('blog')}
+page({ ...one, url: 'blog/', cls: 'blog', title: 'blog', og: homeOg, body: (rel) => `${ascii(drawing('vine'), 'bg')}
 <h1 class="sr">blog</h1>
 <ol class="posts">
 ${blog.map((x) => post(x, { src: (f) => rel + f })).join('\n')}
@@ -127,7 +127,7 @@ page({ ...one, url: 'login/', cls: 'blog admin', title: 'entrar', hidden: true, 
 </form>` });
 
 // una dirección que no existe: 404, no la portada
-page({ lang: site.lang, url: '404/', cls: 'contact-page', title: '404', hidden: true, body: () => `${starsHtml('404')}\n<h1>404</h1>` });
+page({ lang: site.lang, url: '404/', cls: 'contact-page', title: '404', hidden: true, body: () => `${ascii(drawing('lily'), 'bg')}\n<h1>404</h1>` });
 fs.writeFileSync(path.join(DIST, '404.html'), fs.readFileSync(path.join(DIST, '404', 'index.html'), 'utf8')
   .replaceAll('"../', `"${process.env.GITHUB_ACTIONS ? '/maryleranch/' : '/'}`));
 fs.rmSync(path.join(DIST, '404'), { recursive: true });

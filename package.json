@@ -7,8 +7,7 @@
   "scripts": {
     "build": "node build/build.mjs",
     "serve": "node build/serve.mjs",
-    "dev": "npm run build && npm run serve",
-    "test": "node build/braille.test.mjs"
+    "dev": "npm run build && npm run serve"
   },
   "engines": {
     "node": "22"

@@ -40,7 +40,7 @@ for (const slug of site.projects) {
   if (!p) continue;
   p.slug = slug;
   p.media = {};
-  for (const n of new Set([...(p.photos || []), p.cover, p.background].filter(Boolean))) {
+  for (const n of new Set([...(p.photos || []), p.cover].filter(Boolean))) {
     const kind = ['webp', 'webm'].find((ext) => fs.existsSync(at('projects', slug, 'img', `${n}.${ext}`)));
     if (!kind) errors.push(`✗ ${file}: no existe la foto projects/${slug}/img/${n}.webp`);
     p.media[n] = kind;
@@ -54,7 +54,7 @@ export let sharp = null;
 try {
   sharp = (await import('sharp')).default;
 } catch {
-  console.warn('⚠ sharp no está instalado (npm install): la web sale sin fondos braille ni imágenes para compartir');
+  console.warn('⚠ sharp no está instalado (npm install): la web sale sin imágenes para compartir');
 }
 
 // un campo por idioma: el pedido; si no está, el de la web; si no, el primero que haya
