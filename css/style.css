@@ -61,9 +61,14 @@ nav { display: grid; grid-template-columns: 1fr auto auto auto 1fr; gap: 0 2.2em
 
 /* ── proyectos: el árbol; cada título en una rama ── */
 /* el dibujo mide 133.2vw de alto y se repite cada cinco proyectos (--copies, del build) */
-.tree { position: relative; height: calc(var(--copies) * 133.2vw - 5vw); overflow: hidden; }
+.tree { position: relative; height: calc(var(--copies) * 133.2vw - 5vw); min-height: 100vh; min-height: 100dvh; overflow: hidden; }
 .tree .ascii { position: absolute; left: 0; top: -11.4vw; font-size: 3.13vw; }
-.tree ul { list-style: none; margin: 0; padding: 0; }
+/* la cabecera y el menú van encima del árbol, sin fondo: el dibujo pasa por detrás */
+.projects { position: relative; }
+.projects header, .projects nav { position: absolute; left: 0; right: 0; }
+.projects nav { bottom: 0; }
+/* (en pantallas estrechas los títulos bajan un poco para no chocar con la cabecera) */
+.tree ul { list-style: none; margin: 0; padding: 0; position: absolute; inset: max(0px, 3.2rem - 5vw) 0 0; }
 .tree li { position: absolute; max-width: max(31vw, 9.5em); text-align: center; }
 .tree a { color: var(--k); font-size: clamp(15px, 2.8vw, 36px); }
 .tree a:hover { color: var(--fg); }
