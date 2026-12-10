@@ -64,7 +64,8 @@ nav { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 0 2.2em; pad
 /* ── about ── */
 .about main { padding: 1rem clamp(1rem, 1.9vw, 2rem) 2rem; }
 /* el gato, quieto en el centro: el texto le pasa por encima */
-.about .cat { position: fixed; top: 50%; left: 50%; translate: -50% -50%; z-index: -1; color: var(--faint); font-size: min(3.12vw, 4.7vh); }
+.about .cat { position: fixed; top: 50%; left: 50%; translate: -50% -50%; z-index: -1; color: var(--faint); font-size: clamp(2vh, 3.12vw, 4.7vh); }
+/* (en una pantalla alta no se queda pequeño: crece y lo que sobra se corta por los dos lados) */
 .bio, .cv { max-width: 945px; }
 .cv h2 { font-size: inherit; color: var(--dim); text-transform: uppercase; }
 .cv ul { margin: 0; padding-left: 1.2em; }
