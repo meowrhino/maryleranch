@@ -27,5 +27,10 @@ build/braille.mjs     foto → texto braille (el fondo de cada proyecto)   npm t
 - **Árbol**: el título de cada proyecto cae en una rama por su orden en `site.json` (`BRANCHES` en el build).
 - **Color**: `color` en cada `project.json`: título, cursor, rastro y navicon.
 
-Falta para la entrega: `GUIA.md`, JSON Schema, vista previa con Live Server,
-`wrangler.jsonc`, blog (como lasadcum) y el enlace de la tienda (`shop` en `site.json`).
+- **Blog**: como el de lasadcum (JAMstack, patrones §10b). En github.io salen los posts de
+  `data/blog-ejemplo.json`; en Cloudflare, `worker/index.mjs` pone los de verdad (D1 y fotos en R2), que
+  se escriben desde `/admin/` con una contraseña. `tools/copia.mjs` los baja al repo cada domingo.
+  En local: `.dev.vars` con `PASSWORD=…` y `npx wrangler dev`. Los secretos, en `TRASPASO.md`.
+
+Falta para la entrega: `GUIA.md`, JSON Schema, vista previa con Live Server
+y el enlace de la tienda (`shop` en `site.json`). El traspaso, en `TRASPASO.md`.
