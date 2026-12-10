@@ -6,6 +6,10 @@
    Un carácter mide 0.7em de ancho; con line-height 1.15, la rejilla del Figma */
 @font-face { font-family: braille; src: url("../fonts/braille.woff2") format("woff2"); font-display: block; }
 [data-theme="dark"] { --bg: #000; --fg: #fff; --faint: #4a4a4a; }
+/* --k: el color del proyecto para la letra. Sobre negro, aclarado: el azul puro no se lee.
+   (se calcula donde se define --c: en la página y en cada rama del árbol) */
+:root, .tree li { --k: var(--c); }
+[data-theme="dark"], [data-theme="dark"] .tree li { --k: color-mix(in srgb, var(--c) 50%, #fff); }
 
 * { box-sizing: border-box; }
 /* el cambio de claro a oscuro, fundido */
@@ -14,7 +18,7 @@ html { background: var(--bg); color: var(--fg); font: 15px/1.3 Helvetica, "Helve
 body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: hidden; }
 main { flex: 1; position: relative; }
 a { color: inherit; text-decoration: none; }
-a:hover { color: var(--c); }
+a:hover { color: var(--k); }
 p { margin: 0 0 1.1em; }
 h1, h2 { font-weight: normal; margin: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -22,7 +26,7 @@ h1, h2 { font-weight: normal; margin: 0; }
 header, nav, h1, h2, .back, .tree a, .contact { font-family: var(--times); font-size: clamp(1.15rem, 2.2vw, 1.7rem); }
 header { display: flex; justify-content: center; gap: 3em; padding: 1rem; position: relative; z-index: 2; }
 header button { all: unset; cursor: pointer; }
-header button:hover { color: var(--c); }
+header button:hover { color: var(--k); }
 .langs b { font-weight: normal; color: var(--dim); }
 nav { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 0 2.2em; padding: 1rem 2rem; position: relative; z-index: 2; }
 .n-shop { grid-column: 4; justify-self: end; }
@@ -58,7 +62,7 @@ nav { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 0 2.2em; pad
 .tree .ascii { position: absolute; left: 0; top: -11.4vw; font-size: 3.13vw; }
 .tree ul { list-style: none; margin: 0; padding: 0; }
 .tree li { position: absolute; max-width: max(31vw, 9.5em); text-align: center; }
-.tree a { color: var(--c); font-size: clamp(15px, 2.8vw, 36px); }
+.tree a { color: var(--k); font-size: clamp(15px, 2.8vw, 36px); }
 .tree a:hover { color: var(--fg); }
 
 /* ── about ── */
@@ -75,7 +79,7 @@ nav { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 0 2.2em; pad
 
 /* ── un proyecto ── */
 .project main { padding: 1rem 4vw 2rem; }
-.project h1 { color: var(--c); margin-bottom: 1rem; }
+.project h1 { color: var(--k); margin-bottom: 1rem; }
 /* título y texto a la izquierda; la foto principal y la ficha, a la derecha */
 .text { max-width: min(100%, 46em); }
 .text a, .sheet a { text-decoration: underline; }
@@ -97,7 +101,7 @@ nav { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 0 2.2em; pad
 }
 
 /* el rastro del ratón */
-.rastro { position: fixed; z-index: 9; pointer-events: none; color: var(--c); font: 14px var(--times); animation: rastro 1.1s ease-out forwards; }
+.rastro { position: fixed; z-index: 9; pointer-events: none; color: var(--k); font: 14px var(--times); animation: rastro 1.1s ease-out forwards; }
 @keyframes rastro { to { opacity: 0; transform: translateY(-20px) scale(1.5); } }
 
 @media (max-width: 700px) {
@@ -112,7 +116,7 @@ nav { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 0 2.2em; pad
 :root { --carga-anim: aletear .9s steps(8) .5s infinite; }
 .tapada body::after, .cargando body::after {
   content: "⠉⠒⠤⢄⡠⠤⠒⠉⠒⠒⠤⠤⠤⠤⠒⠒⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠒⠒⠒⠒⠤⠤⣀⠤⠒⠊⠑⠒⠤⣀⠤⠤⠒⠒⠒⠒⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠒⠒⠤⠤⠤⠤⠒⠒";
-  width: 5.6em; height: 1.15em; background: none; color: var(--c);
+  width: 5.6em; height: 1.15em; background: none; color: var(--k);
   font: 34px/1.15 var(--braille); white-space: pre; overflow: hidden;
 }
 .tapando body::after { content: none; }
