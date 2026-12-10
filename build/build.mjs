@@ -148,9 +148,10 @@ async function gallery(p, rel, from, to) {
   for (let i = 0; i < p.photos.length; i++) {
     const n = p.photos[i], s = await size(p, n);
     const landscape = !s || s.w >= s.h;
-    const w = i === 0 ? 76 : Math.round(landscape ? 46 + r() * 30 : 28 + r() * 22);
-    const x = i === 0 ? 0.75 : (i % 2 ? r() * 0.3 : 0.7 + r() * 0.3);
-    const o = i === 0 ? 0 : Math.round(-12 + r() * 20);
+    // la primera, grande y a la derecha; las demás, de tamaños parecidos, a un lado y al otro
+    const w = i === 0 ? 68 : Math.round(landscape ? 50 + r() * 14 : 34 + r() * 10);
+    const x = i === 0 ? 1 : (i % 2 ? r() * 0.25 : 0.75 + r() * 0.25);
+    const o = i === 0 ? 0 : Math.round(-9 + r() * 12);
     if (i < from || i >= to) continue;
     const src = `${rel}projects/${p.slug}/img/`;
     const media = p.media[n] === 'webm'
