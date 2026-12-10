@@ -1,0 +1,19 @@
+{
+  "name": "maryleranch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web de Mary LeRanch: un proyecto por carpeta (project.json + img/), HTML estático generado en dist/",
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "serve": "node build/serve.mjs",
+    "dev": "npm run build && npm run serve",
+    "test": "node build/braille.test.mjs"
+  },
+  "engines": {
+    "node": "22"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}

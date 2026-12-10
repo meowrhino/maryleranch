@@ -1,0 +1,24 @@
+# maryleranch
+
+Web de Mary LeRanch. Receta de la casa (`meowrhino/JAMstack`): un proyecto por carpeta,
+HTML estático generado en `dist/`, publicado por la Action en
+<https://meowrhino.github.io/maryleranch/> (sin indexar hasta tener dominio).
+
+```
+data/site.json        lo general, el menú y la lista de proyectos, en orden
+data/about.json       bio y CV, por idioma
+projects/<slug>/      project.json + img/1.webp… (imgToWeb)
+assets/ascii/         los dibujos braille (alas, ornamento, gato), como texto
+fonts/braille.woff2   el braille como puntos, igual en todos los sistemas (manus/fuente-braille.py)
+build/build.mjs       valida y escribe dist/        npm run dev → http://localhost:8000
+build/braille.mjs     foto → texto braille (el fondo de cada proyecto)   npm test
+```
+
+- **Luces**: cada dibujo se reparte en 3 capas iguales y el CSS las apaga y enciende a destiempo.
+- **Galería**: tamaños, lado y solapes salen del nombre del proyecto (no cambian entre visitas);
+  en el JSON solo va la lista de fotos. Un vídeo en bucle es `N.webm` (+ `N.poster.webp`) y se pone igual.
+- **Árbol**: el título de cada proyecto cae en una rama por su orden en `site.json` (`BRANCHES` en el build).
+- **Color**: `color` en cada `project.json`: título, cursor, rastro y navicon.
+
+Falta para la entrega: `GUIA.md`, JSON Schema, vista previa con Live Server, transición de la casa,
+`wrangler.jsonc`, blog (como lasadcum) y el enlace de la tienda (`shop` en `site.json`).

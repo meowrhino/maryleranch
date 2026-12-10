@@ -1,0 +1,259 @@
+{
+  "text": {
+    "es": [
+      "Mary LeRanch es una artista transdisciplinar cuya práctica opera en la intersección del diseño, la escultura y la performance. Su obra construye narrativas distópicas que emergen de la tensión entre la vulnerabilidad del cuerpo biológico y la omnipresencia de los avances tecnológicos.",
+      "Su trabajo articula una crítica visceral a los efectos del capitalismo de consumo y al patriarcado, indagando en fenómenos como la dismorfia, los cánones de belleza y la disociación corporal desde una perspectiva intersubjetiva. Formalmente, hibrida técnicas de danza contemporánea y contorsión con el diseño de prótesis escultóricas que expanden y reconfiguran los límites físicos del sujeto.",
+      "Enraizada en el ciberfeminismo, el transhumanismo queer y la poética del *glitch body*, su investigación busca descentralizar la visión antropocéntrica hegemónica. Explora las posibilidades de los futuros especulativos, concibiendo la tecnología no como un medio de control, sino como una herramienta radical para la liberación y la fluidez de la identidad."
+    ],
+    "en": [
+      "Mary LeRanch is a transdisciplinary artist whose practice operates at the intersection of design, sculpture, and performance. Her work constructs dystopian narratives that emerge from the tension between the vulnerability of the biological body and the omnipresence of technological advancements.",
+      "Her work articulates a visceral critique of the effects of consumer capitalism and the patriarchy, exploring phenomena such as dysmorphia, beauty standards, and bodily dissociation from an intersubjective perspective. Formally, she hybridizes techniques from contemporary dance and contortion with the design of sculptural prosthetics that expand and reconfigure the subject’s physical boundaries.",
+      "Rooted in cyberfeminism, queer transhumanism, and the poetics of the *glitch body*, her research seeks to decenter the hegemonic anthropocentric worldview. She explores the possibilities of speculative futures, conceiving of technology not as a means of control, but as a radical tool for liberation and the fluidity of identity."
+    ],
+    "ca": [
+      "Mary LeRanch és una artista transdisciplinària la pràctica de la qual opera en la intersecció del disseny, l'escultura i la performance. La seva obra construeix narratives distòpiques que emergeixen de la tensió entre la vulnerabilitat del cos biològic i l'omnipresència dels avenços tecnològics.",
+      "El seu treball articula una crítica visceral als efectes del capitalisme de consum i al patriarcat, i indaga en fenòmens com la dismòrfia, els cànons de bellesa i la dissociació corporal des d'una perspectiva intersubjectiva. Formalment, hibrida tècniques de dansa contemporània i contorsió amb el disseny de pròtesis escultòriques que expandeixen i reconfiguren els límits físics del subjecte.",
+      "Arrelada en el ciberfeminisme, el transhumanisme queer i la poètica del *glitch body*, la seva recerca busca descentralitzar la visió antropocèntrica hegemònica. Explora les possibilitats dels futurs especulatius, i concep la tecnologia no com un mitjà de control, sinó com una eina radical per a l'alliberament i la fluïdesa de la identitat."
+    ]
+  },
+  "cv": [
+    {
+      "title": {
+        "es": "Formación académica",
+        "en": "Academic training",
+        "ca": "Formació acadèmica"
+      },
+      "items": [
+        {
+          "date": "2016 – 2021",
+          "text": {
+            "es": "Grado en Diseño Audiovisual. BAU, Centre Universitari de Disseny de Barcelona. Barcelona, España.",
+            "en": "Degree in Audiovisual Design. BAU, Centre Universitari de Disseny de Barcelona. Barcelona, Spain.",
+            "ca": "Grau en Disseny Audiovisual. BAU, Centre Universitari de Disseny de Barcelona. Barcelona, Espanya."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Premios y becas",
+        "en": "Awards and scholarships",
+        "ca": "Premis i beques"
+      },
+      "items": [
+        {
+          "date": "2026",
+          "text": {
+            "es": "Premio Art Jove Creació 2027. Sala d’Art Jove. Barcelona, España.",
+            "en": "Art Jove Creació Award 2027. Sala d’Art Jove. Barcelona, Spain.",
+            "ca": "Premi Art Jove Creació 2027. Sala d’Art Jove. Barcelona, Espanya."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Residencias artísticas",
+        "en": "Artistic residencies",
+        "ca": "Residències artístiques"
+      },
+      "items": [
+        {
+          "date": "2027",
+          "text": {
+            "es": "Residencia de Artes Visuales Aplicadas a la Performance. Nau Estruch. Sabadell, España.",
+            "en": "Residency of Visual Arts Applied to Performance. Nau Estruch. Sabadell, Spain.",
+            "ca": "Residència d'Arts Visuals Aplicades a la Performance. Nau Estruch. Sabadell, Espanya."
+          }
+        },
+        {
+          "date": "2026",
+          "text": {
+            "es": "Residencia SAC-FiC. Fabra i Coats – Fàbrica de Creació, con el soporte de Sant Andreu Contemporani. Barcelona, España.",
+            "en": "SAC-FiC Residency. Fabra i Coats – Fàbrica de Creació, with the support of Sant Andreu Contemporani. Barcelona, Spain.",
+            "ca": "Residència SAC-FiC. Fabra i Coats – Fàbrica de Creació, amb el suport de Sant Andreu Contemporani. Barcelona, Espanya."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Exposiciones colectivas",
+        "en": "Collective exhibitions",
+        "ca": "Exposicions col·lectives"
+      },
+      "items": [
+        {
+          "date": "2026",
+          "text": {
+            "es": "*Pa i fotocòpies.* Fabra i Coats – Fàbrica de Creació. Barcelona, España.",
+            "en": "*Pa i fotocòpies.* Fabra i Coats – Fàbrica de Creació. Barcelona, Spain.",
+            "ca": "*Pa i fotocòpies.* Fabra i Coats – Fàbrica de Creació. Barcelona, Espanya."
+          }
+        },
+        {
+          "date": "2026",
+          "text": {
+            "es": "*Vortex.* SWAB Barcelona Art Fair. Barcelona, España.",
+            "en": "*Vortex.* SWAB Barcelona Art Fair. Barcelona, Spain.",
+            "ca": "*Vortex.* SWAB Barcelona Art Fair. Barcelona, Espanya."
+          }
+        },
+        {
+          "date": "2026",
+          "text": {
+            "es": "*AfterSchool.* Arqa Projects. Barcelona, España.",
+            "en": "*AfterSchool.* Arqa Projects. Barcelona, Spain.",
+            "ca": "*AfterSchool.* Arqa Projects. Barcelona, Espanya."
+          }
+        },
+        {
+          "date": "2025",
+          "text": {
+            "es": "*WHEN IN SUMMER I FORGET ABOUT THE WINTER.* Associació Cultural del MalPaís. Barcelona, España.",
+            "en": "*WHEN IN SUMMER I FORGET ABOUT THE WINTER.* Associació Cultural del MalPaís. Barcelona, Spain.",
+            "ca": "*WHEN IN SUMMER I FORGET ABOUT THE WINTER.* Associació Cultural del MalPaís. Barcelona, Espanya."
+          }
+        },
+        {
+          "date": "2025",
+          "text": {
+            "es": "*Tallers Oberts.* Associació Cultural del MalPaís y XarxaProd. Barcelona, España.",
+            "en": "*Tallers Oberts.* Associació Cultural del MalPaís and XarxaProd. Barcelona, Spain.",
+            "ca": "*Tallers Oberts.* Associació Cultural del MalPaís i XarxaProd. Barcelona, Espanya."
+          }
+        },
+        {
+          "date": "2022",
+          "text": {
+            "es": "*All Good Things (Come To An End).* Aula 46. Barcelona, España.",
+            "en": "*All Good Things (Come To An End).* Aula 46. Barcelona, Spain.",
+            "ca": "*All Good Things (Come To An End).* Aula 46. Barcelona, Espanya."
+          }
+        },
+        {
+          "date": "2021",
+          "text": {
+            "es": "*Skins I.* Haimney Gallery. Barcelona, España.",
+            "en": "*Skins I.* Haimney Gallery. Barcelona, Spain.",
+            "ca": "*Skins I.* Haimney Gallery. Barcelona, Espanya."
+          }
+        },
+        {
+          "date": "2021",
+          "text": {
+            "es": "*Tueur de fleurs.* Now They See Us. Londres, Reino Unido.",
+            "en": "*Tueur de fleurs.* Now They See Us. London, United Kingdom.",
+            "ca": "*Tueur de fleurs.* Now They See Us. Londres, Regne Unit."
+          }
+        },
+        {
+          "date": "2021",
+          "text": {
+            "es": "*Y2077* (AK TORO x MaryGarlic2000). Mutuo Centro. Barcelona, España.",
+            "en": "*Y2077* (AK TORO x MaryGarlic2000). Mutuo Centro. Barcelona, Spain.",
+            "ca": "*Y2077* (AK TORO x MaryGarlic2000). Mutuo Centro. Barcelona, Espanya."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Performances y acciones en vivo",
+        "en": "Performances and live actions",
+        "ca": "Performances i accions en viu"
+      },
+      "items": [
+        {
+          "date": "2025 – 2026",
+          "text": {
+            "es": "*Capítulo 1: Cáscaras.* Galeria Alegria (20/06/2026), L'Hospitalet de Llobregat; Associació Cultural del MalPaís (23/05/2025), Barcelona, España.",
+            "en": "*Capítulo 1: Cáscaras.* Galeria Alegria (20/06/2026), L'Hospitalet de Llobregat; Associació Cultural del MalPaís (23/05/2025), Barcelona, Spain.",
+            "ca": "*Capítulo 1: Cáscaras.* Galeria Alegria (20/06/2026), L'Hospitalet de Llobregat; Associació Cultural del MalPaís (23/05/2025), Barcelona, Espanya."
+          }
+        },
+        {
+          "date": "2022",
+          "text": {
+            "es": "*The Fantasy.* Don’t Panik, Sala Vol (19/03/2022); Edén Industrial, comisariado por Ali Arévalo, Associació Cultural del MalPaís (07/01/2022). Barcelona, España.",
+            "en": "*The Fantasy.* Don’t Panik, Sala Vol (19/03/2022); Edén Industrial, curated by Ali Arévalo, Associació Cultural del MalPaís (07/01/2022). Barcelona, Spain.",
+            "ca": "*The Fantasy.* Don’t Panik, Sala Vol (19/03/2022); Edén Industrial, comissariat per Ali Arévalo, Associació Cultural del MalPaís (07/01/2022). Barcelona, Espanya."
+          }
+        },
+        {
+          "date": "2021",
+          "text": {
+            "es": "*Bloody Mary.* Cordova i Foc Tot (31/10/2021); Haimney Gallery (12/05/2021). Barcelona, España.",
+            "en": "*Bloody Mary.* Cordova i Foc Tot (31/10/2021); Haimney Gallery (12/05/2021). Barcelona, Spain.",
+            "ca": "*Bloody Mary.* Cordova i Foc Tot (31/10/2021); Haimney Gallery (12/05/2021). Barcelona, Espanya."
+          }
+        },
+        {
+          "date": "2021",
+          "text": {
+            "es": "*Capsule Performances.* Haimney Gallery. Barcelona, España.",
+            "en": "*Capsule Performances.* Haimney Gallery. Barcelona, Spain.",
+            "ca": "*Capsule Performances.* Haimney Gallery. Barcelona, Espanya."
+          }
+        },
+        {
+          "date": "2021",
+          "text": {
+            "es": "*Reconstructed.* Folks Festival. Barcelona, España.",
+            "en": "*Reconstructed.* Folks Festival. Barcelona, Spain.",
+            "ca": "*Reconstructed.* Folks Festival. Barcelona, Espanya."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "es": "Colaboraciones y gestión cultural",
+        "en": "Collaborations and cultural management",
+        "ca": "Col·laboracions i gestió cultural"
+      },
+      "items": [
+        {
+          "date": "2027 – 2029",
+          "text": {
+            "es": "Vicepresidenta. PAAC (Plataforma Assembleària d’Artistes de Catalunya). Cataluña, España.",
+            "en": "Vice President. PAAC (Plataforma Assembleària d’Artistes de Catalunya). Catalonia, Spain.",
+            "ca": "Vicepresidenta. PAAC (Plataforma Assembleària d’Artistes de Catalunya). Catalunya, Espanya."
+          }
+        },
+        {
+          "date": "2026",
+          "text": {
+            "es": "Miembro del jurado de selección. Convocatoria de residencias SAC-FiC 2027, Sant Andreu Contemporani – Fabra i Coats. Barcelona, España.",
+            "en": "Member of the selection jury. SAC-FiC 2027 residency open call, Sant Andreu Contemporani – Fabra i Coats. Barcelona, Spain.",
+            "ca": "Membre del jurat de selecció. Convocatòria de residències SAC-FiC 2027, Sant Andreu Contemporani – Fabra i Coats. Barcelona, Espanya."
+          }
+        },
+        {
+          "date": "2026",
+          "text": {
+            "es": "Artista asociada en Estructuras3000 (colectivo artístico transversal). Participación en *La mancha más ciega* de Ana Martínez Fernández (La Capella, Barcelona) y *Sistematúrgia d’una taula* (Festival Bivac, CCCB, Barcelona).",
+            "en": "Associated artist with Estructuras3000 (interdisciplinary art collective). Participation in *La mancha más ciega* by Ana Martínez Fernández (La Capella, Barcelona) and *Sistematúrgia d’una taula* (Festival Bivac, CCCB, Barcelona).",
+            "ca": "Artista associada a Estructuras3000 (col·lectiu artístic transversal). Participació a *La mancha más ciega* d'Ana Martínez Fernández (La Capella, Barcelona) i *Sistematúrgia d’una taula* (Festival Bivac, CCCB, Barcelona)."
+          }
+        },
+        {
+          "date": "2024",
+          "text": {
+            "es": "Performer principal. *SOSTENER REGRESIVO*, dirigida por Ale Ordóñez. El Sielo. Barcelona, España.",
+            "en": "Lead performer. *SOSTENER REGRESIVO*, directed by Ale Ordóñez. El Sielo. Barcelona, Spain.",
+            "ca": "Performer principal. *SOSTENER REGRESIVO*, dirigida per Ale Ordóñez. El Sielo. Barcelona, Espanya."
+          }
+        },
+        {
+          "date": "2023 – 2024",
+          "text": {
+            "es": "Diseño de escenografía. *Espai Segur*, de Meritxell De Soto. Casa Montjuïc (05/03/2024) y Festival Bivac, CCCB (06/10/2023). Con el soporte de Sala d’Art Jove, BcnCREA y El Pumarejo. Barcelona, España.",
+            "en": "Set design. *Espai Segur*, by Meritxell De Soto. Casa Montjuïc (05/03/2024) and Festival Bivac, CCCB (06/10/2023). With the support of Sala d’Art Jove, BcnCREA, and El Pumarejo. Barcelona, Spain.",
+            "ca": "Disseny d'escenografia. *Espai Segur*, de Meritxell De Soto. Casa Montjuïc (05/03/2024) i Festival Bivac, CCCB (06/10/2023). Amb el suport de Sala d’Art Jove, BcnCREA i El Pumarejo. Barcelona, Espanya."
+          }
+        }
+      ]
+    }
+  ]
+}

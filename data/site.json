@@ -1,0 +1,54 @@
+{
+  "title": "mary leranch",
+  "url": null,
+  "lang": "es",
+  "langs": [
+    "es",
+    "en",
+    "ca"
+  ],
+  "description": {
+    "es": "Mary LeRanch, artista transdisciplinar: diseño, escultura y performance.",
+    "en": "Mary LeRanch, transdisciplinary artist: design, sculpture and performance.",
+    "ca": "Mary LeRanch, artista transdisciplinària: disseny, escultura i performance."
+  },
+  "email": "mariaperezelrancho@gmail.com",
+  "instagram": "maryleranch",
+  "shop": "",
+  "color": "#0000ff",
+  "theme": "light",
+  "menu": {
+    "projects": {
+      "es": "proyectos",
+      "en": "projects",
+      "ca": "projectes"
+    },
+    "about": {
+      "es": "about",
+      "en": "about",
+      "ca": "about"
+    },
+    "contact": {
+      "es": "contacto",
+      "en": "contact",
+      "ca": "contacte"
+    },
+    "shop": {
+      "es": "shop",
+      "en": "shop",
+      "ca": "shop"
+    },
+    "back": {
+      "es": "volver",
+      "en": "back",
+      "ca": "tornar"
+    }
+  },
+  "projects": [
+    "cascaras",
+    "crisalida",
+    "the-fantasy",
+    "when-in-summer",
+    "bloody-mary"
+  ]
+}

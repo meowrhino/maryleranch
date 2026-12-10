@@ -1,0 +1,98 @@
+{
+  "title": "01 CÁSCARAS",
+  "color": "#0000ff",
+  "subtitle": {
+    "es": "Capítulo 1: Cáscaras. La mercantilización del cuerpo en las sociedades capitalistas, 2025 - 2026",
+    "en": "Chapter 1: Cáscaras. The commodification of the body in capitalist societies, 2025 - 2026",
+    "ca": "Capítol 1: Cáscaras. La mercantilització del cos a les societats capitalistes, 2025 - 2026"
+  },
+  "text": {
+    "es": [
+      "‘Cáscaras’ es el primer capítulo del proyecto de investigación artística ‘este cuerpo que no es mío’. La pieza es una instalación que se genera a partir de la performance. Cada vez que se representa en directo se crean unos moldes del cuerpo que posteriormente quedan expuestos encima de una peana. Cuantas más veces se reproduzca la performance, más trozos de cuerpo formarán la instalación.",
+      "Reflexiona sobre la mercantilización del cuerpo en el sistema capitalista, situándolo como objeto de consumo dentro de una lógica del deseo artificialmente inducido. La obra explora la instauración de un capital libidinal y como este afecta a la corporalidad. En este contexto, el cuerpo, especialmente el femenino hegemónico, se convierte en la entidad productora, la máquina, a la vez que en el ente producido, el objeto de consumo, obsoleto y desechable."
+    ],
+    "en": [
+      "‘Cáscaras’ is the first chapter of the artistic research project ‘este cuerpo que no es mío’. The artwork is an installation generated from a performance. Every time it is performed, live molds of the performer's body are cast, and they are exhibited on top of a plinth. The more the performance is played, the more body pieces form the installation.",
+      "It reflects on the commodification of the body in the capitalist system, situating it as a consumer object inside the artificial induced desire logics. The work explores the establishment of a libidinal capital and how it affects corporeality. In this context, the body, especially the hegemonic feminine body, becomes both the producing entity, the machine, and the produced entity, an object of consumption that is obsolete and disposable."
+    ],
+    "ca": [
+      "‘Cáscaras’ és el primer capítol del projecte de recerca artística ‘este cuerpo que no es mío’. La peça és una instal·lació que es genera a partir de la performance. Cada vegada que es representa en directe es creen uns motlles del cos que després queden exposats damunt d'una peanya. Com més vegades es reprodueixi la performance, més trossos de cos formaran la instal·lació.",
+      "Reflexiona sobre la mercantilització del cos en el sistema capitalista, i el situa com a objecte de consum dins d'una lògica del desig induït artificialment. L'obra explora la instauració d'un capital libidinal i com aquest afecta la corporalitat. En aquest context, el cos, especialment el femení hegemònic, esdevé l'entitat productora, la màquina, i alhora l'ens produït, l'objecte de consum, obsolet i d'un sol ús."
+    ]
+  },
+  "details": {
+    "es": [
+      "Performance. 28 minutos.",
+      "Cuencos de cristal, cuenco de acero, venda de escayola, alginato dental, agua, cuerpo.",
+      "23/05/2025 Associació Cultural del MalPaís",
+      "20/06/2026 Galeria Alegria"
+    ],
+    "en": [
+      "Performance. 28 minutes.",
+      "Crystal bowls, steel bowl, plaster bandage, dental alginate, water, body.",
+      "23/05/2025 Associació Cultural del MalPaís",
+      "20/06/2026 Galeria Alegria"
+    ],
+    "ca": [
+      "Performance. 28 minuts.",
+      "Bols de vidre, bol d'acer, bena de guix, alginat dental, aigua, cos.",
+      "23/05/2025 Associació Cultural del MalPaís",
+      "20/06/2026 Galeria Alegria"
+    ]
+  },
+  "credits": [
+    {
+      "role": {
+        "es": "Creación de proyecto y performer",
+        "en": "Project creation and performer",
+        "ca": "Creació del projecte i performer"
+      },
+      "name": "Mary LeRanch"
+    },
+    {
+      "role": {
+        "es": "Performer y mirada externa",
+        "en": "Performer and external eye",
+        "ca": "Performer i mirada externa"
+      },
+      "name": "Ale Ordoñez"
+    },
+    {
+      "role": {
+        "es": "Diseño de sonido",
+        "en": "Sound design",
+        "ca": "Disseny de so"
+      },
+      "name": "Eric Iocco, Josan Viedma"
+    },
+    {
+      "role": {
+        "es": "Adaptación de audio",
+        "en": "Audio adaptation",
+        "ca": "Adaptació d'àudio"
+      },
+      "name": "Eric Iocco"
+    }
+  ],
+  "cover": "1",
+  "background": "3",
+  "photos": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17"
+  ]
+}
