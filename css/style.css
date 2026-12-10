@@ -29,17 +29,19 @@ nav { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 0 2.2em; pad
 .ascii { position: relative; font-family: var(--braille); line-height: 1.15; color: var(--dim); pointer-events: none; user-select: none; width: max-content; }
 .ascii pre, .wing { margin: 0; font: inherit; }
 .ascii pre + pre { position: absolute; inset: 0; }
-.ascii pre { animation: luces 7s ease-in-out infinite; }
-.ascii pre:nth-child(2) { animation-duration: 9s; animation-delay: -3s; }
-.ascii pre:nth-child(3) { animation-duration: 11s; animation-delay: -7s; }
-@keyframes luces { 50% { opacity: .2; } }
+/* (el ritmo y el reparto de cada carga los cambia js/main.js; esto, sin JS) */
+.ascii pre { animation: luces 6s ease-in-out infinite; }
+.ascii pre:nth-child(2) { animation-duration: 8s; animation-delay: -3s; }
+.ascii pre:nth-child(3) { animation-duration: 10s; animation-delay: -7s; }
+@keyframes luces { 50% { opacity: .15; } }
 
-.stars { position: fixed; inset: 0; width: auto; overflow: hidden; z-index: -1; font-family: "Times New Roman", serif; white-space: pre; color: var(--faint); font-size: clamp(13px, 1.9vw, 26px); }
+.stars { position: fixed; inset: 0; width: auto; overflow: hidden; z-index: -1; font-family: braille, "Times New Roman", serif; color: var(--faint); font-size: clamp(13px, 1.9vw, 26px); }
 .bg { position: fixed; inset: 0; width: auto; overflow: hidden; z-index: -1; display: grid; place-content: center; color: var(--faint); opacity: .55; font-size: max(calc(100vw / 44.8), calc(100vh / 46)); }
 
 .wings { display: flex; justify-content: center; font-family: var(--braille); line-height: 1.15; font-size: clamp(13px, 3.1vw, 40px); user-select: none; }
 .wing-l { transform-origin: 100% 85%; animation: ala-l 2.6s steps(3, end) infinite alternate; }
 .wing-r { transform-origin: 0 85%; animation: ala-r 2.6s steps(3, end) infinite alternate; animation-delay: -.9s; }
+.wing { color: var(--fg); }
 @keyframes ala-l { from { transform: rotate(0deg); } to { transform: rotate(6deg); } }
 @keyframes ala-r { from { transform: rotate(0deg); } to { transform: rotate(-6deg); } }
 
@@ -57,7 +59,8 @@ nav { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 0 2.2em; pad
 
 /* ── about ── */
 .about main { padding: 1rem clamp(1rem, 1.9vw, 2rem) 2rem; }
-.about .cat { position: absolute; top: -1vw; left: 1.9vw; z-index: -1; color: var(--faint); font-size: 3.12vw; }
+/* el gato, quieto en el centro: el texto le pasa por encima */
+.about .cat { position: fixed; top: 50%; left: 50%; translate: -50% -50%; z-index: -1; color: var(--faint); font-size: min(3.12vw, 4.7vh); }
 .bio, .cv { max-width: 945px; }
 .cv h2 { font-size: inherit; color: var(--dim); text-transform: uppercase; }
 .cv ul { margin: 0; padding-left: 1.2em; }

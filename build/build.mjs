@@ -83,7 +83,8 @@ function rng(seed) {
 // Luces de Navidad: el dibujo repartido en capas iguales; cada capa lleva solo
 // sus caracteres y el CSS le sube y baja la opacidad a su ritmo.
 // pick(fila, columna) dice en qué capa cae cada carácter.
-function ascii(text, cls, pick, { n = 3, blank = '⠀' } = {}) {
+function ascii(text, cls, pick, n = 3) {
+  const blank = '⠀';
   const rows = text.replace(/\n+$/, '').split('\n');
   const layers = Array.from({ length: n }, () => rows.map(() => ''));
   rows.forEach((row, r) => [...row].forEach((ch, c) => {
@@ -106,11 +107,12 @@ function stars(seed, cols = 110, rows = 56) {
   return Array.from({ length: rows }, () =>
     Array.from({ length: cols }, () => (r() < 0.012 ? chars[Math.floor(r() * chars.length)] : ' ')).join('')).join('\n');
 }
-const starsHtml = (seed) => ascii(stars(seed), 'stars', randomPick(seed), { blank: ' ' });
+// los huecos, en braille vacío: mide siempre lo mismo y las estrellas llenan la pantalla
+const starsHtml = (seed) => ascii(stars(seed).replaceAll(' ', '⠀'), 'stars', randomPick(seed));
 
 function wingsHtml() {
   const half = WINGS[0].length / 2;
-  const wing = (side, rows) => `<pre class="wing wing-${side}">${rows.join('\n')}</pre>`;
+  const wing = (side, rows) => ascii(rows.join('\n'), `wing wing-${side}`, randomPick(side));
   return `<div class="wings" aria-hidden="true">${wing('l', WINGS.map((r) => r.slice(0, half)))}${wing('r', WINGS.map((r) => r.slice(half)))}</div>`;
 }
 
