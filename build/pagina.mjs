@@ -78,9 +78,11 @@ ${body(rel, rel + langPath(lang))}
 </main>
 <nav>
 <a class="n-projects" href="${rel}${langPath(lang)}proyectos/">${t('projects')}</a>
+<span class="n-mid">
 <a class="n-about" href="${rel}${langPath(lang)}about/">${t('about')}</a>
 <a class="n-contact" href="${rel}${langPath(lang)}contact/">${t('contact')}</a>
 ${site.shop ? `<a class="n-shop" href="${esc(site.shop)}" target="_blank" rel="noopener">${t('shop')}</a>` : ''}
+</span>
 <a class="n-blog" href="${rel}blog/">${t('blog')}</a>
 </nav>
 <script src="${rel}${v('js/transicion.js')}" defer></script>
