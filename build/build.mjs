@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { braille } from './braille.mjs';
+import { rng, ascii, wavePick, randomPick, drawing, starsHtml, wingsHtml } from './dibujos.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -69,53 +70,6 @@ const L = (v, lang) => (v == null || typeof v === 'string' || Array.isArray(v)) 
 // un párrafo es un texto, o una lista de líneas (versos)
 const paras = (list) => (list || []).map((p) => `<p>${Array.isArray(p) ? p.map(md).join('<br>') : md(p)}</p>`).join('\n');
 
-// azar que no cambia entre visitas: sale del nombre (del proyecto, de la página)
-function rng(seed) {
-  let a = [...seed].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), 2166136261) >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-// Luces de Navidad: el dibujo repartido en capas iguales; cada capa lleva solo
-// sus caracteres y el CSS le sube y baja la opacidad a su ritmo.
-// pick(fila, columna) dice en qué capa cae cada carácter.
-function ascii(text, cls, pick, n = 3) {
-  const blank = '⠀';
-  const rows = text.replace(/\n+$/, '').split('\n');
-  const layers = Array.from({ length: n }, () => rows.map(() => ''));
-  rows.forEach((row, r) => [...row].forEach((ch, c) => {
-    const k = ch === blank || ch === ' ' ? -1 : pick(r, c) % n;
-    layers.forEach((l, i) => (l[r] += i === k ? ch : blank));
-  }));
-  return `<div class="ascii ${cls}" aria-hidden="true">${layers.map((l) => `<pre>${l.join('\n')}</pre>`).join('')}</div>`;
-}
-const randomPick = (seed) => { const r = rng(seed); return () => Math.floor(r() * 3); };
-// olitas: franjas en diagonal, con un poco de ruido en el borde
-const wavePick = (seed) => { const r = rng(seed); return (row, col) => Math.floor((row + col * 0.5 + r() * 3) / 6); };
-
-const read = (f) => fs.readFileSync(at(f), 'utf8');
-const WINGS = read('assets/ascii/wings.txt').trimEnd().split('\n');
-const ORNAMENT = read('assets/ascii/ornament.txt').trimEnd();
-const CAT = read('assets/ascii/cat.txt').trimEnd();
-
-function stars(seed, cols = 110, rows = 56) {
-  const r = rng(seed), chars = '✦*°,..··';
-  return Array.from({ length: rows }, () =>
-    Array.from({ length: cols }, () => (r() < 0.012 ? chars[Math.floor(r() * chars.length)] : ' ')).join('')).join('\n');
-}
-// los huecos, en braille vacío: mide siempre lo mismo y las estrellas llenan la pantalla
-const starsHtml = (seed) => ascii(stars(seed).replaceAll(' ', '⠀'), 'stars', randomPick(seed));
-
-function wingsHtml() {
-  const half = WINGS[0].length / 2;
-  const wing = (side, rows) => ascii(rows.join('\n'), `wing wing-${side}`, randomPick(side));
-  return `<div class="wings" aria-hidden="true">${wing('l', WINGS.map((r) => r.slice(0, half)))}${wing('r', WINGS.map((r) => r.slice(half)))}</div>`;
-}
-
 // ── fotos ───────────────────────────────────────────────────────────────────
 const sizes = {};
 async function size(p, n) {
@@ -132,7 +86,11 @@ async function size(p, n) {
 // la foto (o el fotograma de un vídeo) que hace de imagen fija
 const still = (p, n) => (p.media[n] === 'webm' ? `${n}.poster.webp` : `${n}.webp`);
 
-async function photoBraille(p) {
+// El fondo de un proyecto: su dibujo (projects/<slug>/background.txt, pegado de
+// imgToBraille o hecho a mano) y, si no lo tiene, su foto «background» pasada a braille.
+async function background(p) {
+  const txt = at('projects', p.slug, 'background.txt');
+  if (fs.existsSync(txt)) return ascii(fs.readFileSync(txt, 'utf8'), 'bg', wavePick(p.slug));
   const file = at('projects', p.slug, 'img', still(p, p.background || p.cover || ''));
   if (!sharp || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return '';
   const cols = 64, rows = 40;
@@ -268,7 +226,7 @@ fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 
 for (const p of projects) {
   fs.cpSync(at('projects', p.slug, 'img'), path.join(DIST, 'projects', p.slug, 'img'), { recursive: true });
-  p.bg = await photoBraille(p);
+  p.bg = await background(p);
   if (sharp && p.cover) {
     fs.mkdirSync(path.join(DIST, 'og'), { recursive: true });
     await sharp(at('projects', p.slug, 'img', still(p, p.cover))).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 80 }).toFile(path.join(DIST, 'og', `${p.slug}.jpg`));
@@ -283,13 +241,13 @@ ${wingsHtml()}
 
   page({ lang, url: 'proyectos/', cls: 'projects', title: L(site.menu.projects, lang), og: homeOg, body: (rel, base) => `<h1 class="sr">${esc(L(site.menu.projects, lang))}</h1>
 <div class="tree">
-${ascii(`${ORNAMENT}\n${ORNAMENT}`, 'ornament', wavePick('tree'))}
+${ascii(`${drawing('ornament')}\n${drawing('ornament')}`, 'ornament', wavePick('tree'))}
 <ul>
 ${projects.map((p, i) => `<li style="${BRANCHES[i % BRANCHES.length]};--c:${p.color || site.color}"><a href="${base}${p.slug}/">${esc(p.title)}</a></li>`).join('\n')}
 </ul>
 </div>` });
 
-  page({ lang, url: 'about/', cls: 'about', title: L(site.menu.about, lang), og: homeOg, description: L(about.text, lang)?.[0]?.replace(/\*/g, '').slice(0, 160), body: () => `${ascii(CAT, 'cat', randomPick('cat'))}
+  page({ lang, url: 'about/', cls: 'about', title: L(site.menu.about, lang), og: homeOg, description: L(about.text, lang)?.[0]?.replace(/\*/g, '').slice(0, 160), body: () => `${ascii(drawing('cat'), 'cat', randomPick('cat'))}
 <h1 class="sr">${esc(site.title)}</h1>
 <div class="bio">
 ${paras(L(about.text, lang))}

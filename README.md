@@ -14,6 +14,10 @@ build/build.mjs       valida y escribe dist/        npm run dev → http://local
 build/braille.mjs     foto → texto braille (el fondo de cada proyecto)   npm test
 ```
 
+- **Fondos**: el de un proyecto es su foto `background` pasada a braille por el build. Para ponerle un dibujo
+  propio: pegar el texto (de [imgToBraille](https://meowrhino.github.io/imgToBraille/) o hecho a mano) en
+  `projects/<slug>/background.txt`; si está, gana a la foto. Los dibujos generales, en `assets/ascii/`;
+  todo el código de dibujos, en `build/dibujos.mjs`.
 - **Luces**: cada dibujo se reparte en 3 capas iguales y el CSS las apaga y enciende a destiempo.
   En cada carga `js/main.js` las reparte de otra manera y les cambia el ritmo. Pasa en todos: estrellas, alas, árbol, gato y fondos.
 - **Transición**: la de la casa (`css/transicion.css`, `js/transicion.js`, copiados de almarbra), un fundido al fondo;
