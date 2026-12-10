@@ -29,7 +29,8 @@ header button { all: unset; cursor: pointer; }
 header button:hover { color: var(--k); }
 .langs b { font-weight: normal; color: var(--dim); }
 nav { display: grid; grid-template-columns: 1fr auto auto auto 1fr; gap: 0 2.2em; padding: 1rem 2rem; position: relative; z-index: 2; }
-.n-shop { grid-column: 5; justify-self: end; }
+/* el blog, a la derecha; la tienda, si la hay, con los del centro */
+.n-blog { grid-column: 5; justify-self: end; }
 
 /* ── los dibujos: capas iguales que se apagan y se encienden, cada una a su ritmo ── */
 .ascii { position: relative; font-family: var(--braille); line-height: 1.15; color: var(--dim); pointer-events: none; user-select: none; width: max-content; }
