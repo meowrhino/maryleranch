@@ -7,28 +7,31 @@ document.getElementById('theme')?.addEventListener('click', () => {
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}
 });
 
-// Los dibujos: en cada carga los puntitos se reparten en las capas de otra manera
-// (franjas con otra inclinación y algo de ruido) y cada capa late a otro ritmo.
+// Los dibujos, como luces de Navidad: cada carácter cae al azar en una de CAPAS capas
+// iguales superpuestas, y cada capa se apaga y se enciende a su ritmo. Con tantas
+// capas, los vecinos casi nunca van juntos: cada puntito parece ir por su cuenta.
+// (Un elemento por carácter serían miles animándose a la vez; así son doce.)
+const CAPAS = 12;
 const hueco = (ch) => ch === ' ' || ch === '\u2800';
 for (const d of document.querySelectorAll('.ascii')) {
-  const pres = [...d.children], n = pres.length;
-  const capas = pres.map((p) => p.textContent.split('\n').map((r) => [...r]));
-  const a = Math.random() * 2 - 1, b = Math.random() * 2 - 1, fase = Math.random() * n;
-  const out = capas.map(() => []);
-  capas[0].forEach((fila, r) => {
-    const lineas = capas.map(() => '');
+  const viejas = [...d.children].map((p) => p.textContent.split('\n').map((r) => [...r]));
+  const out = Array.from({ length: CAPAS }, () => []);
+  viejas[0].forEach((fila, r) => {
+    const lineas = out.map(() => '');
     fila.forEach((ch, c) => {
-      const de = capas.find((l) => !hueco(l[r][c])), vacio = de ? '\u2800' : ch;
-      const k = de ? ((Math.floor((r * a + c * b) / 5 + Math.random() * 1.5 + fase) % n) + n) % n : -1;
-      lineas.forEach((_, i) => (lineas[i] += i === k ? de[r][c] : vacio));
+      const de = viejas.find((l) => !hueco(l[r][c]));
+      const k = de ? Math.floor(Math.random() * CAPAS) : -1;
+      lineas.forEach((_, i) => (lineas[i] += i === k ? de[r][c] : de ? '\u2800' : ch));
     });
     lineas.forEach((l, i) => out[i].push(l));
   });
-  pres.forEach((p, i) => {
-    p.textContent = out[i].join('\n');
-    p.style.animationDuration = 5 + Math.random() * 6 + 's';
-    p.style.animationDelay = -Math.random() * 10 + 's';
-  });
+  d.replaceChildren(...out.map((filas) => {
+    const p = document.createElement('pre');
+    p.textContent = filas.join('\n');
+    p.style.animationDuration = 2.5 + Math.random() * 5 + 's';
+    p.style.animationDelay = -Math.random() * 8 + 's';
+    return p;
+  }));
 }
 
 // la foto más cerca del centro de la pantalla coge color

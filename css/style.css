@@ -36,7 +36,8 @@ nav { display: grid; grid-template-columns: 1fr auto auto auto 1fr; gap: 0 2.2em
 .ascii { position: relative; font-family: var(--braille); line-height: 1.15; color: var(--dim); pointer-events: none; user-select: none; width: max-content; }
 .ascii pre, .wing { margin: 0; font: inherit; }
 .ascii pre + pre { position: absolute; inset: 0; }
-/* (el ritmo y el reparto de cada carga los cambia js/main.js; esto, sin JS) */
+/* (con JS, js/main.js reparte cada dibujo en muchas más capas, al azar y cada una a su
+   ritmo: cada carácter parpadea por su cuenta. Esto es lo que se ve sin JS) */
 .ascii pre { animation: luces 6s ease-in-out infinite; }
 .ascii pre:nth-child(2) { animation-duration: 8s; animation-delay: -3s; }
 .ascii pre:nth-child(3) { animation-duration: 10s; animation-delay: -7s; }
