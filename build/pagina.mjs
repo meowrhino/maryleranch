@@ -25,13 +25,14 @@ const favicon = (color, ch = '✦') =>
 
 // Antes de pintar: .js, el tema guardado y, si se llega desde otra página de la web
 // (o con atrás), la página nace tapada para que la transición la destape
-// (js/transicion.js; es el trozo de la casa, el de almarbra).
+// (js/transicion.js; es el trozo de la casa, el de almarbra). Y el color del apagón
+// (js/apagon.js), para que la rejilla que la tapa sea del mismo que la de la página de antes.
 const HEAD = `{const html=document.documentElement;html.classList.add('js');
 try{const t=localStorage.getItem('theme');if(t)html.dataset.theme=t}catch{}
 let back=false;
 try{const d=JSON.parse(sessionStorage.getItem('transicion'));
 back=!d&&performance.getEntriesByType('navigation')[0]?.type==='back_forward';
-if(back||d)html.classList.add('tapada')}catch{}
+if(back||d)html.classList.add('tapada');if(d?.carga)html.style.setProperty('--carga',d.carga)}catch{}
 window.revelada='onpagereveal' in window?new Promise((done)=>addEventListener('pagereveal',(e)=>{
 const vt=e.viewTransition;
 if(vt&&back&&html.classList.contains('tapada')){html.classList.add('tapando');done(vt)}
@@ -91,6 +92,7 @@ ${site.shop ? `<a class="n-shop" href="${esc(site.shop)}" target="_blank" rel="n
 </span>
 <a class="n-blog" href="${rel}blog/">${t('blog')}</a>
 </nav>
+<script src="${rel}${v('js/apagon.js')}" defer></script>
 <script src="${rel}${v('js/transicion.js')}" defer></script>
 <script src="${rel}${v('js/main.js')}" defer></script>
 </body>

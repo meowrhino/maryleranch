@@ -22,8 +22,10 @@ build/build.mjs       valida y escribe dist/        npm run dev → http://local
   El fondo sale entero y centrado, lo más grande que quepa. Todo el código de dibujos, en `build/dibujos.mjs`.
 - **Luces**: `js/main.js` mete cada carácter de cada dibujo en un `<i>` y cada 150 ms apaga unos pocos al azar
   (`.ascii i.off`), que vuelven al rato. Cada uno va por su cuenta; sin JS, el dibujo se ve quieto.
-- **Transición**: la de la casa (`css/transicion.css`, `js/transicion.js`, copiados de almarbra), un fundido al fondo;
-  el loader, un pajarito braille que aletea (`css/style.css`).
+- **Transición**: la de la casa (`css/transicion.css`, `js/transicion.js`, copiados de almarbra) con su dibujo,
+  el **apagón** (`js/apagon.js`): al irse, la pantalla se llena de `⣿` que se encienden al azar, del color de adonde
+  se va; al llegar, se apagan. Tapada, es una rejilla de puntos cada 8 px, la misma en el canvas y en el CSS
+  (`.tapada body::before`, con `--carga` del `<head>`). El loader, un pajarito braille en un hueco de la rejilla.
 - **Galería**: tamaños, lado y solapes salen del nombre del proyecto (no cambian entre visitas);
   en el JSON solo va la lista de fotos. Un vídeo en bucle es `N.webm` (+ `N.poster.webp`) y se pone igual.
 - **Árbol**: el título de cada proyecto cae en una rama por su orden en `site.json` (`BRANCHES` en el build).
