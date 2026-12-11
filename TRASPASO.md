@@ -24,7 +24,7 @@ patrones §10b y receta, fase 3).
 ## Antes
 
 - [ ] `main` al día y sin cambios a medias (`git status` limpio), y `npm run build` sin ✗.
-- [ ] Falta en el repo antes de pasarlo: `GUIA.md`, JSON Schema y la vista previa (README).
+- [ ] Falta en el repo antes de pasarlo: la vista previa (README).
 - [ ] Trae el ordenador con **VS Code y git** (Mac: `xcode-select --install`; `git --version` lo comprueba).
 - [ ] Tiene cuenta de GitHub. Su usuario: `<su-usuario>`.
 - [ ] Su cuenta de Cloudflare, con su dominio dentro (el DNS) si ya lo tiene.

@@ -127,10 +127,16 @@ async function publicar(req, env) {
     key = `${d.slice(0, 4)}/${d.slice(5, 7)}/${crypto.randomUUID()}.${ext}`;
     await env.MEDIA.put(key, await img.arrayBuffer(), { httpMetadata: { contentType: img.type } });
   }
-  const fila = await (await db(env))
-    .prepare('INSERT INTO posts (text, image_key, image_width, image_height) VALUES (?, ?, ?, ?) RETURNING *')
-    .bind(text, key, w, h).first();
-  return Response.json(comoPost(fila), { status: 201 });
+  try {
+    const fila = await (await db(env))
+      .prepare('INSERT INTO posts (text, image_key, image_width, image_height) VALUES (?, ?, ?, ?) RETURNING *')
+      .bind(text, key, w, h).first();
+    return Response.json(comoPost(fila), { status: 201 });
+  } catch (e) {
+    // sin post, la foto no la usa nadie: fuera de R2
+    if (key) await env.MEDIA.delete(key).catch(() => {});
+    throw e;
+  }
 }
 
 // borrar es borrado blando: el post y su foto se quedan, y salen en /api/export
@@ -183,8 +189,9 @@ export default {
       if (id && m === 'DELETE') return borrar(id, env);
       return texto('no está', 404);
     } catch (e) {
+      // el detalle, solo en Workers → maryleranch → Logs: hacia fuera no se cuenta qué ha fallado
       console.error(e);
-      return texto(`error del blog: ${e.message}`, 500);
+      return texto('error del blog: no ha salido; vuelve a probar en un rato', 500);
     }
   },
 };

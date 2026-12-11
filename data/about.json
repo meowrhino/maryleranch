@@ -1,4 +1,5 @@
 {
+  "$schema": "../schema/about.json",
   "text": {
     "es": [
       "Mary LeRanch es una artista transdisciplinar cuya práctica opera en la intersección del diseño, la escultura y la performance. Su obra construye narrativas distópicas que emergen de la tensión entre la vulnerabilidad del cuerpo biológico y la omnipresencia de los avances tecnológicos.",

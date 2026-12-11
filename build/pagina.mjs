@@ -5,8 +5,12 @@ import crypto from 'node:crypto';
 import { at, DIST, site, L } from './sitio.mjs';
 import { esc } from './texto.mjs';
 
-export const noindex = !site.url || !!process.env.GITHUB_ACTIONS;
-const hash = (f) => crypto.createHash('md5').update(fs.readFileSync(at(f))).digest('hex').slice(0, 8);
+// en la Action de meowrhino/maryleranch se publica en github.io/<repo>/, sin indexar
+export const ghPages = !!process.env.GITHUB_ACTIONS;
+export const BASE = ghPages ? `/${process.env.GITHUB_REPOSITORY.split('/')[1]}/` : '/';
+export const noindex = !site.url || ghPages;
+const hashes = new Map();
+const hash = (f) => hashes.get(f) ?? hashes.set(f, crypto.createHash('md5').update(fs.readFileSync(at(f))).digest('hex').slice(0, 8)).get(f);
 const v = (f) => `${f}?v=${hash(f)}`;
 export const langPath = (lang) => (lang === site.lang ? '' : `${lang}/`);
 const langLabel = (l) => (l === 'ca' ? 'cat' : l);
@@ -38,9 +42,11 @@ function write(file, html) {
   fs.writeFileSync(path.join(DIST, file), html);
 }
 
-export function page({ lang, url, cls, title, description, color = site.color, og, body, hidden = false, oneLang = false }) {
+// `root` y `file`, para una página que se sirve en cualquier dirección (el 404):
+// sus enlaces, desde la raíz de la web, y no relativos
+export function page({ lang, url, cls, title, description, color = site.color, og, body, hidden = false, oneLang = false, root, file }) {
   const depth = (langPath(lang) + url).split('/').filter(Boolean).length;
-  const rel = '../'.repeat(depth) || './';
+  const rel = root ?? ('../'.repeat(depth) || './');
   // una página sin idiomas (el blog): los idiomas de arriba llevan a la portada de cada uno
   const here = (l) => rel + langPath(l) + (oneLang ? '' : url);
   const abs = (l) => `${site.url}/${langPath(l)}${url}`;
@@ -90,7 +96,7 @@ ${site.shop ? `<a class="n-shop" href="${esc(site.shop)}" target="_blank" rel="n
 </body>
 </html>
 `;
-  write(`${langPath(lang)}${url}index.html`, html);
+  write(file ?? `${langPath(lang)}${url}index.html`, html);
 }
 
 export const contactHtml = (lang) => `<address class="contact">

@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/project.json",
   "title": "02 CRISÁLIDA",
   "color": "#0000ff",
   "subtitle": {

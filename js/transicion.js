@@ -7,7 +7,7 @@
    fotos de la primera pantalla ya llegadas (como mucho WAIT). Lo que el
    dibujo necesita para seguir (colores, sentido) pasa a la página nueva
    por sessionStorage, y el <head> de esta la tapa antes de pintar
-   (.tapada; build/paginas.mjs). Si la espera en blanco pasa de medio
+   (.tapada; el <head> lo pone el build). Si la espera en blanco pasa de medio
    segundo, sale el loader, y si este script no llega, la página se
    destapa sola a los 5 s (css/transicion.css).
 

@@ -1,0 +1,7 @@
+{
+  // Sync: si en GitHub hay un commit que aquí no está (la copia del blog del
+  // domingo, o uno nuestro), el suyo se pone encima sin preguntar. Y no bajar
+  // etiquetas: git se queja si una se mueve.
+  "git.rebaseWhenSync": true,
+  "git.pullTags": false
+}

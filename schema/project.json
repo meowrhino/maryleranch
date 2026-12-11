@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "projects/<slug>/project.json: un proyecto",
+  "description": "projects/<slug>/project.json: un proyecto. Este fichero lo lee VS Code (por el \"$schema\" de arriba del JSON) para autocompletar, explicar cada campo y subrayar lo que está mal; el build valida con él mismo.",
+  "type": "object",
+  "required": [
+    "title",
+    "photos"
+  ],
+  "additionalProperties": false,
+  "patternProperties": {
+    "^_": {
+      "type": "string",
+      "description": "Una nota para quien edita. No sale en la web."
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "description": "El título, igual en todos los idiomas. Sale en el árbol, en su página, en Google y al compartir."
+    },
+    "color": {
+      "type": "string",
+      "description": "Su color (#hex): el del título, el cursor, el rastro y el navicon. Si no está, el de la web."
+    },
+    "subtitle": {
+      "$ref": "#/$defs/texto",
+      "description": "Opcional: la línea gris encima de la ficha."
+    },
+    "description": {
+      "$ref": "#/$defs/texto",
+      "description": "Opcional: la frase de Google y al compartir. Si no está, el principio del primer párrafo."
+    },
+    "text": {
+      "$ref": "#/$defs/parrafos",
+      "description": "El texto de arriba, junto a la primera foto."
+    },
+    "details": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "es": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "en": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ca": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "La ficha, por idioma, una línea por dato: { \"es\": [\"Performance, 2025\", \"Sala X, Barcelona\"] }."
+    },
+    "credits": {
+      "type": "array",
+      "description": "Los créditos, una persona por línea: { \"role\": { \"es\": \"Fotografía\", \"en\": \"Photography\", \"ca\": \"Fotografia\" }, \"name\": \"…\", \"url\": \"https://…\" }.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "$ref": "#/$defs/texto",
+            "description": "Qué hizo, igual en todos los idiomas o por idioma."
+          },
+          "name": {
+            "type": "string",
+            "description": "Su nombre."
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://",
+            "description": "Opcional: su web o su Instagram, la dirección entera."
+          }
+        }
+      }
+    },
+    "cover": {
+      "type": "string",
+      "pattern": "^[0-9]+$",
+      "description": "La portada: la foto al compartir. \"3\" es img/3.webp."
+    },
+    "photos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]+$",
+        "description": "El número de la foto, sin .webp y entre comillas: \"3\" es img/3.webp (o img/3.webm, un vídeo)."
+      },
+      "description": "Las fotos, en orden, por su número: [\"1\", \"2\", \"3\"]. La primera sale grande, junto al texto."
+    },
+    "writing": {
+      "$ref": "#/$defs/parrafos",
+      "description": "Opcional: un texto o poema al final, debajo de las fotos."
+    }
+  },
+  "$defs": {
+    "texto": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "es": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            },
+            "ca": {
+              "type": "string"
+            }
+          }
+        }
+      ],
+      "description": "Un texto, igual en todos los idiomas (\"…\") o por idioma: { \"es\": \"…\", \"en\": \"…\", \"ca\": \"…\" }. Si falta uno, sale el español."
+    },
+    "parrafo": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ],
+      "description": "Un párrafo (\"…\"), o un poema como lista de versos ([\"verso\", \"verso\"])."
+    },
+    "parrafos": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "es": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parrafo"
+          }
+        },
+        "en": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parrafo"
+          }
+        },
+        "ca": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/parrafo"
+          }
+        }
+      },
+      "description": "Un texto largo por idioma, cada uno una lista de párrafos: { \"es\": [\"primero\", \"segundo\"], \"en\": […], \"ca\": […] }. Dentro, **negrita**, *cursiva* y [enlace](https://…). Si falta uno, sale el español."
+    }
+  }
+}

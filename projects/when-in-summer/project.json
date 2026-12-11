@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/project.json",
   "title": "WHEN IN SUMMER I FORGET ABOUT THE WINTER",
   "color": "#888888",
   "subtitle": {

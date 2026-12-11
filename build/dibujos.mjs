@@ -2,6 +2,7 @@
 // Un dibujo es un .txt: los generales, en assets/ascii/; el de un proyecto, en su carpeta.
 import fs from 'node:fs';
 import path from 'node:path';
+import { esc } from './texto.mjs';
 
 const DIR = path.resolve(import.meta.dirname, '..', 'assets', 'ascii');
 export const drawing = (name) => fs.readFileSync(path.join(DIR, `${name}.txt`), 'utf8').trimEnd();
@@ -23,7 +24,7 @@ export function rng(seed) {
 export function ascii(text, cls) {
   const rows = text.replace(/\n+$/, '').split('\n');
   const cols = Math.max(...rows.map((r) => [...r].length));
-  return `<div class="ascii ${cls}" style="--cols:${cols};--rows:${rows.length}" aria-hidden="true"><pre>${rows.join('\n')}</pre></div>`;
+  return `<div class="ascii ${cls}" style="--cols:${cols};--rows:${rows.length}" aria-hidden="true"><pre>${esc(rows.join('\n'))}</pre></div>`;
 }
 
 function stars(seed, cols = 110, rows = 56) {

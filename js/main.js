@@ -62,11 +62,15 @@ addEventListener('pointermove', (e) => {
   document.body.append(s);
 });
 
-// el navicon: una estrellita que va cambiando
+// el navicon: una estrellita que va cambiando. El SVG es el del build (build/pagina.mjs,
+// favicon), con su color: aquí solo se cambia el carácter
 const icon = document.querySelector('link[rel="icon"]');
 const ESTRELLAS = ['✦', '✧', '⋆', '·', '⋆', '✧'];
 let n = 0;
-if (icon) setInterval(() => {
-  const c = getComputedStyle(root).getPropertyValue('--c').trim() || '#00f';
-  icon.href = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='78' font-size='90' text-anchor='middle' fill='${c}'>${ESTRELLAS[++n % ESTRELLAS.length]}</text></svg>`);
-}, 900);
+if (icon) {
+  const svg = decodeURIComponent(icon.href.slice(icon.href.indexOf(',') + 1));
+  setInterval(() => {
+    if (document.hidden) return;
+    icon.href = 'data:image/svg+xml,' + encodeURIComponent(svg.replace(/>[^<]*<\/text>/, `>${ESTRELLAS[++n % ESTRELLAS.length]}</text>`));
+  }, 900);
+}

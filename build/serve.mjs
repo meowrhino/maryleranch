@@ -25,16 +25,18 @@ const TYPES = {
   '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
   '.png': 'image/png',
+  '.webm': 'video/webm',
+  '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
   '.txt': 'text/plain; charset=utf-8',
 };
 
 createServer(async (req, res) => {
-  const url = decodeURIComponent(req.url.split('?')[0]);
-  // normalize + join: nada de salirse del proyecto con ../
-  const path = normalize(url).replace(/^(\.\.[/\\])+/, '');
-
   try {
+    // dentro del try: una dirección con un % mal escrito da 404, no tumba el servidor
+    const url = decodeURIComponent(req.url.split('?')[0]);
+    // normalize + join: nada de salirse del proyecto con ../
+    const path = normalize(url).replace(/^(\.\.[/\\])+/, '');
     let file = join(DIST, path);
     if (statSync(file).isDirectory()) file = join(file, 'index.html');
     const type = TYPES[extname(file).toLowerCase()] || 'application/octet-stream';

@@ -10,3 +10,7 @@ node_modules/
 # Las fotos pequeñas del mapa y las imágenes para compartir: las hace el build (sharp)
 .cache/
 
+
+# VS Code: solo los ajustes de la web (el Sync de la GUIA)
+.vscode/*
+!.vscode/settings.json

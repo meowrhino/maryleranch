@@ -8,9 +8,11 @@ HTML estático generado en `dist/`, publicado por la Action en
 data/site.json        lo general, el menú y la lista de proyectos, en orden
 data/about.json       bio y CV, por idioma
 projects/<slug>/      project.json + img/1.webp… (imgToWeb)
+schema/               un JSON Schema por tipo: VS Code avisa y el build valida con él (build/validar.mjs)
 assets/ascii/         los dibujos braille (alas, ornamento, gato, enredadera, lirio, mariposas), como texto
 fonts/braille.woff2   el braille como puntos, igual en todos los sistemas (manus/fuente-braille.py)
 build/build.mjs       valida y escribe dist/        npm run dev → http://localhost:8000
+.cache/               lo que hace sharp (fotos de 800 y 1200 px para srcset, og), fuera de git
 ```
 
 - **Fondos**: home y contacto, estrellas y alas; proyectos, el árbol; about, el gato (los cuatro, del Figma).
@@ -32,5 +34,5 @@ build/build.mjs       valida y escribe dist/        npm run dev → http://local
   se escriben desde `/admin/` con una contraseña. `tools/copia.mjs` los baja al repo cada domingo.
   En local: `.dev.vars` con `PASSWORD=…` y `npx wrangler dev`. Los secretos, en `TRASPASO.md`.
 
-Falta para la entrega: `GUIA.md`, JSON Schema, vista previa con Live Server
-y el enlace de la tienda (`shop` en `site.json`). El traspaso, en `TRASPASO.md`.
+Lo que edita Mary, en `GUIA.md`; si el build falla, `CLAUDE.md`. Falta para la entrega: vista previa
+con Live Server y el enlace de la tienda (`shop` en `site.json`). El traspaso, en `TRASPASO.md`.

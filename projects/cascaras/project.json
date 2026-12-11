@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/project.json",
   "title": "01 CÁSCARAS",
   "color": "#0000ff",
   "subtitle": {

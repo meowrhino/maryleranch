@@ -7,17 +7,20 @@
 //   texto.mjs    texto → HTML (y un post del blog: lo usa también worker/index.mjs)
 import fs from 'node:fs';
 import path from 'node:path';
-import { at, DIST, site, about, blog, projects, sharp, L } from './sitio.mjs';
+import { at, DIST, site, about, blog, projects, sharp, fresh, L } from './sitio.mjs';
 import { esc, md, paras, post } from './texto.mjs';
 import { ascii, drawing, starsHtml, wingsHtml } from './dibujos.mjs';
-import { still, background, gallery } from './galeria.mjs';
-import { noindex, langPath, pages, page, contactHtml } from './pagina.mjs';
+import { still, background, gallery, measure } from './galeria.mjs';
+import { noindex, BASE, langPath, pages, page, contactHtml } from './pagina.mjs';
 
 // Las ramas del árbol: dónde cae el título de cada proyecto, en orden. Cinco por
 // dibujo; con más proyectos el dibujo se repite hacia abajo y las ramas con él.
 // [lado al que se agarra, «top» en vw] (el dibujo mide lo que mide el ancho).
 const BRANCHES = [['left:6.5%', 7.8], ['right:2.2%', 34.5], ['left:4.5%', 63.3], ['right:3.4%', 86.6], ['left:28.4%', 112.5]];
-const ORNAMENT_H = 133.2; // vw: 37 filas × 1.15 × 3.13vw (css/style.css, .tree .ascii)
+// el tamaño de letra del árbol (vw) y el alto de un dibujo: filas × 1.15 (line-height) × letra.
+// Los dos pasan al CSS (--tf, --oh): aquí está el único sitio donde se cambian
+const TREE_FONT = 3.13;
+const ORNAMENT_H = drawing('ornament').split('\n').length * 1.15 * TREE_FONT;
 const branch = (i) => {
   const [side, top] = BRANCHES[i % BRANCHES.length];
   return `${side};top:${(top + Math.floor(i / BRANCHES.length) * ORNAMENT_H).toFixed(1)}vw`;
@@ -32,9 +35,15 @@ fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 for (const p of projects) {
   fs.cpSync(at('projects', p.slug, 'img'), path.join(DIST, 'projects', p.slug, 'img'), { recursive: true });
   p.bg = background(p);
+  await measure(p);
   if (sharp && p.cover) {
-    fs.mkdirSync(path.join(DIST, 'og'), { recursive: true });
-    await sharp(at('projects', p.slug, 'img', still(p, p.cover))).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 80 }).toFile(path.join(DIST, 'og', `${p.slug}.jpg`));
+    // la imagen al compartir, 1200×630, en .cache/og/ (se rehace si cambia la portada)
+    const src = at('projects', p.slug, 'img', still(p, p.cover)), og = at('.cache', 'og', `${p.slug}.jpg`);
+    if (!fresh(og, src)) {
+      fs.mkdirSync(path.dirname(og), { recursive: true });
+      await sharp(src).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 80 }).toFile(og);
+    }
+    fs.cpSync(og, path.join(DIST, 'og', `${p.slug}.jpg`));
   }
 }
 const homeOg = sharp && projects[0]?.cover ? projects[0].slug : '';
@@ -46,7 +55,7 @@ ${wingsHtml()}
 <h1>${esc(site.title)}</h1>` });
 
   page({ lang, url: 'proyectos/', cls: 'projects', title: L(site.menu.projects, lang), og: homeOg, body: (rel, base) => `<h1 class="sr">${esc(L(site.menu.projects, lang))}</h1>
-<div class="tree" style="--copies:${copies}">
+<div class="tree" style="--copies:${copies};--tf:${TREE_FONT}vw;--oh:${ORNAMENT_H.toFixed(2)}vw">
 ${ascii(Array(copies + 1).fill(drawing('ornament')).join('\n'), 'ornament')}
 <ul>
 ${projects.map((p, i) => `<li style="${branch(i)};--c:${p.color || site.color}"><a href="${base}${p.slug}/">${esc(p.title)}</a></li>`).join('\n')}
@@ -73,7 +82,6 @@ ${contactHtml(lang)}` });
 
   for (const p of projects) {
     const text = L(p.text, lang), details = L(p.details, lang), writing = L(p.writing, lang);
-    const first = await gallery(p, '{rel}', 0, 1), rest = await gallery(p, '{rel}', 1, Infinity);
     page({ lang, url: `${p.slug}/`, cls: 'project', title: p.title, color: p.color, og: p.cover ? p.slug : '',
       description: L(p.description, lang) || (Array.isArray(text?.[0]) ? text[0].join(' ') : text?.[0] || '').slice(0, 160),
       body: (rel, base) => `${p.bg}
@@ -82,7 +90,7 @@ ${contactHtml(lang)}` });
 ${paras(text)}
 </div>
 <div class="gallery">
-${first.replaceAll('{rel}', rel)}
+${gallery(p, rel, 0, 1)}
 </div>
 <div class="sheet">
 ${p.subtitle ? `<h2>${md(L(p.subtitle, lang))}</h2>` : ''}
@@ -90,7 +98,7 @@ ${details?.length ? `<p>${details.map(md).join('<br>')}</p>` : ''}
 ${p.credits?.length ? `<p>${p.credits.map((c) => `${esc(L(c.role, lang))}: ${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}`).join('<br>')}</p>` : ''}
 </div>
 <div class="gallery">
-${rest.replaceAll('{rel}', rel)}
+${gallery(p, rel, 1, Infinity)}
 </div>
 ${writing?.length ? `<div class="text writing">\n${paras(writing)}\n</div>` : ''}
 <a class="back" href="${base}proyectos/">${esc(L(site.menu.back, lang))}</a>` });
@@ -126,11 +134,9 @@ page({ ...one, url: 'login/', cls: 'blog admin', title: 'entrar', hidden: true, 
 <p><span class="y"></span><button>entrar</button></p>
 </form>` });
 
-// una dirección que no existe: 404, no la portada
-page({ lang: site.lang, url: '404/', cls: 'contact-page', title: '404', hidden: true, body: () => `${ascii(drawing('lily'), 'bg')}\n<h1>404</h1>` });
-fs.writeFileSync(path.join(DIST, '404.html'), fs.readFileSync(path.join(DIST, '404', 'index.html'), 'utf8')
-  .replaceAll('"../', `"${process.env.GITHUB_ACTIONS ? '/maryleranch/' : '/'}`));
-fs.rmSync(path.join(DIST, '404'), { recursive: true });
+// una dirección que no existe: 404, no la portada. Se sirve en cualquier dirección,
+// así que sus enlaces van desde la raíz de la web (BASE)
+page({ lang: site.lang, url: '', file: '404.html', root: BASE, cls: 'contact-page', title: '404', hidden: true, body: () => `${ascii(drawing('lily'), 'bg')}\n<h1>404</h1>` });
 
 if (site.url && !noindex) {
   fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>

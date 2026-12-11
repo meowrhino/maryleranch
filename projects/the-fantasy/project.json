@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schema/project.json",
   "title": "THE FANTASY",
   "color": "#ff00ff",
   "subtitle": {

@@ -2,6 +2,7 @@
 // demás módulos del build. Si algo está mal, para aquí con el aviso en castellano.
 import fs from 'node:fs';
 import path from 'node:path';
+import { leerJSON, validar } from './validar.mjs';
 
 export const ROOT = path.resolve(import.meta.dirname, '..');
 export const DIST = path.join(ROOT, 'dist');
@@ -9,14 +10,18 @@ export const at = (...p) => path.join(ROOT, ...p);
 
 // ── leer y validar ──────────────────────────────────────────────────────────
 const errors = [];
-function readJSON(file) {
+const schema = (type) => JSON.parse(fs.readFileSync(at('schema', `${type}.json`), 'utf8'));
+// lee un JSON y lo comprueba con schema/<tipo>.json; si algo está mal, lo apunta y sigue
+function readJSON(file, type) {
   if (!fs.existsSync(at(file))) return errors.push(`✗ falta el archivo ${file}`), null;
+  let data;
   try {
-    return JSON.parse(fs.readFileSync(at(file), 'utf8'));
+    data = leerJSON(fs.readFileSync(at(file), 'utf8'), file);
   } catch (e) {
-    errors.push(`✗ ${file}: no se puede leer. Casi siempre es una coma o unas comillas (${e.message})`);
-    return null;
+    return errors.push(`✗ ${e.message}`), null;
   }
+  if (type) errors.push(...validar(data, schema(type), file).map((m) => `✗ ${m}`));
+  return data;
 }
 function stop() {
   if (!errors.length) return;
@@ -25,30 +30,41 @@ function stop() {
   process.exit(1);
 }
 
-export const site = readJSON('data/site.json');
-export const about = readJSON('data/about.json');
+export const site = readJSON('data/site.json', 'site');
+export const about = readJSON('data/about.json', 'about');
 // los posts de ejemplo: los de verdad los pone el Worker (worker/index.mjs) en Cloudflare
 export const blog = readJSON('data/blog-ejemplo.json') || [];
 stop();
 
-const RESERVED = ['proyectos', 'about', 'contact', 'blog', 'admin', 'login', 'api', 'media', 'css', 'js', 'og', 'img', ...site.langs];
+// las carpetas que ya usa la web en dist/: un proyecto no se puede llamar así
+const RESERVED = ['proyectos', 'about', 'contact', 'blog', 'admin', 'login', 'api', 'media', 'css', 'js', 'fonts', 'og', 'img', 'projects', '404', ...site.langs];
 export const projects = [];
 for (const slug of site.projects) {
   const file = `projects/${slug}/project.json`;
   if (RESERVED.includes(slug)) errors.push(`✗ el proyecto «${slug}» se llama igual que una página de la web: cámbiale el nombre a la carpeta`);
-  const p = readJSON(file);
+  const p = readJSON(file, 'project');
   if (!p) continue;
   p.slug = slug;
   p.media = {};
+  if (!fs.existsSync(at('projects', slug, 'img'))) {
+    errors.push(`✗ falta la carpeta projects/${slug}/img/, con sus fotos (1.webp, 2.webp…, de imgToWeb)`);
+    continue;
+  }
   for (const n of new Set([...(p.photos || []), p.cover].filter(Boolean))) {
     const kind = ['webp', 'webm'].find((ext) => fs.existsSync(at('projects', slug, 'img', `${n}.${ext}`)));
     if (!kind) errors.push(`✗ ${file}: no existe la foto projects/${slug}/img/${n}.webp`);
     p.media[n] = kind;
   }
-  if (!p.title) errors.push(`✗ ${file}: falta «title»`);
   projects.push(p);
 }
+// una carpeta que no está en la lista no sale: puede ser a propósito, pero se avisa
+for (const d of fs.readdirSync(at('projects'))) {
+  if (fs.existsSync(at('projects', d, 'project.json')) && !site.projects.includes(d)) console.warn(`⚠ projects/${d}/ no está en data/site.json → "projects": no sale en la web`);
+}
 stop();
+
+// lo que hace sharp va a .cache/, fuera de git, y se rehace solo si la foto de la que sale ha cambiado
+export const fresh = (out, src) => fs.existsSync(out) && fs.statSync(out).mtimeMs >= fs.statSync(src).mtimeMs;
 
 export let sharp = null;
 try {
