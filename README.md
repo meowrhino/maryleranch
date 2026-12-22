@@ -11,7 +11,11 @@ projects/<slug>/      project.json + img/1.webp… (imgToWeb)
 schema/               un JSON Schema por tipo: VS Code avisa y el build valida con él (build/validar.mjs)
 assets/ascii/         los dibujos braille (alas, ornamento, gato, enredadera, lirio, mariposas), como texto
 fonts/braille.woff2   el braille como puntos, igual en todos los sistemas (manus/fuente-braille.py)
-build/build.mjs       valida y escribe dist/        npm run dev → http://localhost:8000
+build/build.mjs       lee el disco, hace las fotos pequeñas y escribe dist/   npm run dev → http://localhost:8000
+build/preview.mjs     la vista previa con Live Server (index.html): pinta ?p=/en/about/ sin build
+build/datos.mjs       lee y comprueba los datos; build/paginas.mjs, las páginas. Los dos de arriba usan
+                      los mismos: ningún módulo salvo build.mjs (y serve.mjs) toca el disco
+_headers              la caché, en Cloudflare
 .cache/               lo que hace sharp (fotos de 800 y 1200 px para srcset, og), fuera de git
 ```
 
@@ -28,7 +32,7 @@ build/build.mjs       valida y escribe dist/        npm run dev → http://local
   (`.tapada body::before`, con `--carga` del `<head>`). El loader, un pajarito braille en un hueco de la rejilla.
 - **Galería**: tamaños, lado y solapes salen del nombre del proyecto (no cambian entre visitas);
   en el JSON solo va la lista de fotos. Un vídeo en bucle es `N.webm` (+ `N.poster.webp`) y se pone igual.
-- **Árbol**: el título de cada proyecto cae en una rama por su orden en `site.json` (`BRANCHES` en el build).
+- **Árbol**: el título de cada proyecto cae en una rama por su orden en `site.json` (`BRANCHES`, en `build/paginas.mjs`).
 - **Color**: `color` en cada `project.json`: título, cursor, rastro y navicon.
 
 - **Blog**: como el de lasadcum (JAMstack, patrones §10b). En github.io salen los posts de
@@ -36,5 +40,5 @@ build/build.mjs       valida y escribe dist/        npm run dev → http://local
   se escriben desde `/admin/` con una contraseña. `tools/copia.mjs` los baja al repo cada domingo.
   En local: `.dev.vars` con `PASSWORD=…` y `npx wrangler dev`. Los secretos, en `TRASPASO.md`.
 
-Lo que edita Mary, en `GUIA.md`; si el build falla, `CLAUDE.md`. Falta para la entrega: vista previa
-con Live Server y el enlace de la tienda (`shop` en `site.json`). El traspaso, en `TRASPASO.md`.
+Lo que edita Mary, en `GUIA.md`; si el build falla, `CLAUDE.md`. Falta para la entrega: el enlace
+de la tienda (`shop` en `site.json`). El traspaso, en `TRASPASO.md`.

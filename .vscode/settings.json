@@ -3,5 +3,9 @@
   // domingo, o uno nuestro), el suyo se pone encima sin preguntar. Y no bajar
   // etiquetas: git se queja si una se mueve.
   "git.rebaseWhenSync": true,
-  "git.pullTags": false
+  "git.pullTags": false,
+  // es una lista: no puede llevar "$schema" dentro, y se dice aquí
+  "json.schemas": [
+    { "fileMatch": ["data/blog-ejemplo.json"], "url": "./schema/blog-ejemplo.json" }
+  ]
 }

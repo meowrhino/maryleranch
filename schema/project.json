@@ -24,7 +24,8 @@
     },
     "color": {
       "type": "string",
-      "description": "Su color (#hex): el del título, el cursor, el rastro y el navicon. Si no está, el de la web."
+      "pattern": "^(#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}))?$",
+      "description": "Su color, con almohadilla: \"#0000ff\": el del título, el cursor, el rastro y el navicon. Si no está, el de la web."
     },
     "subtitle": {
       "$ref": "#/$defs/texto",

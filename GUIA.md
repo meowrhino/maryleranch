@@ -28,6 +28,15 @@ arregles (abajo, en *Si algo va mal*).
    con tu cuenta → elige `maryleranch` → elige una carpeta de tu ordenador
    (no dentro de Google Drive ni de iCloud) → **Open**. Si te pide instalar
    Git, acepta.
+5. Dile a Git quién eres (si no, el primer **Commit** se para): en VS Code,
+   *Terminal* → *New Terminal*, y estas dos líneas, con tu nombre y el correo de
+   tu cuenta de GitHub:
+   `git config --global user.name "Tu Nombre"` y
+   `git config --global user.email "tu@correo.com"`.
+6. Instala **Live Server**, para ver los cambios antes de subirlos: a la
+   izquierda, el icono de los cuadraditos (**Extensions**) → busca
+   `Live Server` (el de Ritwick Dey) → **Install**. Abajo a la derecha sale
+   un botón **Go Live**.
 
 A partir de aquí, la web es esa carpeta: cada vez que abras VS Code, se abre
 ahí.
@@ -70,15 +79,19 @@ espacios (con guiones: `nuevo-proyecto`).
    `projects/cascaras/project.json`) y cambia lo que quieras. Guarda con
    **Cmd+S**. Si algo sale **subrayado en rojo**, hay una coma o unas
    comillas mal: arréglalo antes de seguir (punto 7).
-3. A la izquierda, el icono de las ramas (**Source Control**): escribe en una
+3. **Míralo antes de subirlo**: pulsa **Go Live**, abajo a la derecha. Se abre
+   la web en tu navegador con tus cambios, y se recarga sola cada vez que
+   guardas. Si algo está mal, te dice qué es en vez de enseñarte la página.
+   Esto solo lo ves tú.
+4. A la izquierda, el icono de las ramas (**Source Control**): escribe en una
    línea qué has cambiado ("texto de cáscaras") y pulsa **Commit**.
-4. Pulsa **Sync Changes** (el mismo botón azul).
+5. Pulsa **Sync Changes** (el mismo botón azul).
 
 Ya está: en 2-3 minutos sale en la web.
 
 **Para añadir fotos**: arrastra los archivos a su carpeta `img/` (por ejemplo
 `projects/cascaras/img/`) en la columna de la izquierda de VS Code, y luego
-los pasos 3 y 4.
+los pasos 3, 4 y 5.
 
 ---
 
@@ -138,7 +151,8 @@ https://meowrhino.github.io/videoToWeb/ (en Chrome o Firefox), con la opción
 **fotograma** activada: salen dos archivos, el vídeo (`5.webm`) y su fotograma
 (`5.poster.webp`), que es lo que se ve mientras llega. Los dos van a `img/`, y
 en `photos` se pone `"5"` como con una foto. En la web se ve en bucle y sin
-sonido. Cuanto más corto, mejor: un trozo de unos segundos.
+sonido. Cuanto más corto, mejor: un trozo de unos segundos. Si lo pones de
+portada (`cover`), el fotograma es obligatorio.
 
 ### Cambiar el orden de los proyectos
 
@@ -193,7 +207,7 @@ queda lo que eligió.
 4. **Los textos**: abre su `project.json` y cámbialo (abajo, uno mínimo).
 5. **Que salga**: en `data/site.json`, añade `"nuevo-proyecto"` a `projects`,
    donde quieras que salga.
-6. **Commit** y **Sync Changes** (punto 2).
+6. Míralo con **Go Live** y, si está bien, **Commit** y **Sync Changes** (punto 2).
 
 Un `project.json` mínimo:
 
@@ -232,7 +246,10 @@ El blog **no se toca en VS Code**: se escribe desde la web.
 3. **publicar**. Sale al momento en `tuweb.com/blog/`.
 
 Para quitar un post, **borrar** al lado de su fecha. Cada domingo la web guarda
-una copia de los posts en tu repositorio (`data/blog.json`), por si acaso.
+una copia de los posts en tu repositorio (`data/blog.json`), por si acaso: por eso
+los lunes VS Code puede decir que hay algo nuevo, y **Sync** lo baja. Si te llega
+un correo de que la copia ha fallado, la web sigue igual: en GitHub, *Actions* →
+«copia del blog» → *Run workflow* la vuelve a lanzar. Si falla otra vez, escríbenos.
 
 ---
 
@@ -241,7 +258,7 @@ una copia de los posts en tu repositorio (`data/blog.json`), por si acaso.
 | campo | qué es | ejemplo |
 |---|---|---|
 | `title` | el título, igual en los tres idiomas | `"01 CÁSCARAS"` |
-| `color` | su color: el del título, el cursor y el rastro | `"#0000ff"` |
+| `color` | su color, con la almohadilla: el del título, el cursor y el rastro | `"#0000ff"` |
 | `text` | el texto de arriba, lista de párrafos por idioma | `{ "es": ["Uno.", "Dos."] }` |
 | `subtitle` | *(opcional)* la línea gris encima de la ficha | `{ "es": "Crisálida, 2026" }` |
 | `details` | la ficha, una línea por dato, por idioma | `{ "es": ["Performance, 2025"] }` |
@@ -279,13 +296,15 @@ la lista de archivos) sale un círculo:
 - 🟢 verde: publicado.
 - 🟡 amarillo: publicándose (2-3 minutos).
 - 🔴 rojo: no se ha publicado, y **la web sigue como estaba**. Pulsa en él →
-  **Details**, y verás una línea con ✗ que dice qué pasa y dónde. Por ejemplo:
+  **Details**, y verás una línea con ✗ que dice qué pasa y dónde. También te
+  llega por correo, y en la vista previa (**Go Live**) sale lo mismo. Por ejemplo:
 
   ```
   ✗ projects/cascaras/project.json no es un JSON válido (línea 12, columna 5). …
   ✗ projects/cascaras/project.json: "titel" no es un campo de aquí (¿mal escrito?). Los que hay: …
   ✗ projects/cascaras/project.json: no existe la foto projects/cascaras/img/9.webp
-  ✗ falta la carpeta projects/nuevo-proyecto/img/, con sus fotos (1.webp, 2.webp…, de imgToWeb)
+  ✗ projects/cascaras/img/3.webp no es un webp de verdad: pásala por imgToWeb y vuelve a subirla
+  ✗ projects/nuevo-proyecto/project.json: no encuentro ninguna de sus fotos en projects/nuevo-proyecto/img/ (1.webp, 2.webp…, de imgToWeb)
   ✗ falta el archivo projects/cascara/project.json
   ```
 

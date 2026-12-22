@@ -53,6 +53,7 @@ export function validar(dato, esquema, fichero) {
     if (Array.isArray(v)) {
       if (s.maxItems != null && v.length > s.maxItems) e.push(`${donde}: como mucho ${s.maxItems}`);
       if (s.minItems != null && v.length < s.minItems) e.push(`${donde}: hace falta al menos ${s.minItems}${pista}`);
+      if (s.uniqueItems) for (const x of new Set(v.filter((y, i) => v.indexOf(y) !== i))) e.push(`${donde}: "${x}" está repetido`);
       if (s.items) v.forEach((x, i) => e.push(...mirar(x, s.items, [...camino, String(i + 1)])));
     } else if (tipo(v) === 'object') {
       for (const r of s.required || []) if (!(r in v)) e.push(`falta "${r}"${camino.length ? ` en ${donde}` : ''}`);

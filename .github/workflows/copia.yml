@@ -32,7 +32,7 @@ jobs:
         shell: bash
       - name: commit si algo ha cambiado
         run: |
-          git add -A data/blog.json assets/img/blog
+          git add -A data assets   # las carpetas, que existen siempre: sin fotos no hay assets/img/blog
           if git diff --cached --quiet; then echo "nada nuevo esta semana"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

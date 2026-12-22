@@ -7,10 +7,10 @@
 //
 //   node tools/copia.mjs [web]     (por defecto, la url de data/site.json)
 import { mkdir, readFile, readdir, rm, writeFile, access } from 'node:fs/promises';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import assert from 'node:assert/strict';
 
-const raiz = new URL('..', import.meta.url).pathname;
+const raiz = resolve(import.meta.dirname, '..');
 const site = JSON.parse(await readFile(join(raiz, 'data/site.json'), 'utf8'));
 const web = (process.argv[2] || site.url || '').replace(/\/$/, '');
 if (!web) throw new Error('falta la dirección de la web: pon "url" en data/site.json, o pásala: node tools/copia.mjs https://…');
@@ -20,8 +20,14 @@ const ruta = (src) => `assets/img/blog/${src.replace(/^\/media\//, '')}`;
 const r = await fetch(`${web}/api/posts`);
 if (!r.ok) throw new Error(`${web}/api/posts: ${r.status}`);
 const posts = (await r.json()).sort((a, b) => a.id - b.id);   // por id: el diff no cambia al cambiar el orden de la web
-// nada vacío: si la web falla y da una lista vacía, no se borra la copia
-if (!posts.length) throw new Error('la web no ha dado ningún post: no toco la copia');
+// un blog sin estrenar no tiene nada que copiar. Si ya había copia, una lista vacía es
+// que algo falla en la web: no se borra
+if (!posts.length) {
+  const antes = JSON.parse(await readFile(join(raiz, 'data/blog.json'), 'utf8').catch(() => '[]'));
+  if (antes.length) throw new Error(`la web no ha dado ningún post y la copia tiene ${antes.length}: no la toco`);
+  console.log('el blog está vacío: nada que copiar');
+  process.exit(0);
+}
 
 // los párrafos, como en la web (build/texto.mjs → post): separados por una línea en blanco
 const json = posts.map((p) => ({

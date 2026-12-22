@@ -7,6 +7,7 @@
     "title",
     "lang",
     "langs",
+    "color",
     "description",
     "menu",
     "projects"
@@ -73,7 +74,8 @@
     },
     "color": {
       "type": "string",
-      "description": "El color de la web (#hex): el de las páginas que no son de un proyecto."
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+      "description": "El color de la web, con almohadilla: \"#0000ff\": el de las páginas que no son de un proyecto."
     },
     "theme": {
       "enum": [
@@ -109,6 +111,7 @@
     },
     "projects": {
       "type": "array",
+      "uniqueItems": true,
       "items": {
         "type": "string",
         "pattern": "^[a-z0-9-]+$",

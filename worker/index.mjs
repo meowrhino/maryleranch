@@ -15,7 +15,7 @@
    las del build (build/texto.mjs): un post sale igual aquí que en
    github.io. Hecho como el de lasadcum (JAMstack, patrones §10b).
    ============================================================ */
-import { post } from '../build/texto.mjs';
+import { posts as pintar } from '../build/texto.mjs';
 
 const SESION = 'mary';
 const DIAS = 60;
@@ -40,7 +40,7 @@ function db(env) {
   return preparada.then(() => env.DB);
 }
 
-/** Un post con la forma de data/blog-ejemplo.json, la que pinta post(). */
+/** Un post con la forma de data/blog-ejemplo.json, la que pinta build/texto.mjs. */
 const comoPost = (r) => ({
   id: r.id, created_at: r.created_at, text: r.text,
   ...(r.image_key && { image: { src: `/media/${r.image_key}`, width: r.image_width, height: r.image_height } }),
@@ -160,34 +160,38 @@ async function media(key, env) {
   return new Response(o.body, { headers });
 }
 
+async function ruta(req, env) {
+  const url = new URL(req.url);
+  const p = url.pathname, m = req.method;
+  if (p === '/blog/') return rellenar(req, env, 'ol.posts', async () => pintar(await posts(env)));
+  // las claves (2026/11/<uuid>.webp) no llevan nada que descodificar
+  if (p.startsWith('/media/') && (m === 'GET' || m === 'HEAD')) return media(p.slice(7), env);
+  if (p === '/api/posts' && m === 'GET') return Response.json(await posts(env));
+  if (p === '/api/login' && m === 'POST') return login(req, env);
+  if (p === '/api/logout' && m === 'POST') return ir('/', { 'set-cookie': cookie('', 0) });
+
+  // a partir de aquí, con la contraseña
+  const ok = await dentro(req, env);
+  if (p === '/admin/') return ok
+    ? rellenar(req, env, 'ol.posts', async () => pintar(await posts(env), { del: true }))
+    : ir('/login/');
+  if (!p.startsWith('/api/')) return env.ASSETS.fetch(req);
+  if (!ok) return texto('hay que entrar con la contraseña (vuelve a /admin/)', 401);
+  if (p === '/api/export' && m === 'GET') {
+    const tot = (await (await db(env)).prepare('SELECT * FROM posts ORDER BY id').all()).results;
+    return Response.json(tot, { headers: { 'content-disposition': `attachment; filename="blog-${new Date().toISOString().slice(0, 10)}.json"` } });
+  }
+  if (!deAqui(req)) return texto('no', 403);
+  if (p === '/api/posts' && m === 'POST') return publicar(req, env);
+  const id = /^\/api\/posts\/(\d+)$/.exec(p)?.[1];
+  if (id && m === 'DELETE') return borrar(id, env);
+  return texto('no está', 404);
+}
+
 export default {
   async fetch(req, env) {
-    const url = new URL(req.url);
-    const p = url.pathname, m = req.method;
     try {
-      if (p === '/blog/') return rellenar(req, env, 'ol.posts', async () => (await posts(env)).map((x) => post(x)).join('\n'));
-      // las claves (2026/11/<uuid>.webp) no llevan nada que descodificar
-      if (p.startsWith('/media/') && (m === 'GET' || m === 'HEAD')) return media(p.slice(7), env);
-      if (p === '/api/posts' && m === 'GET') return Response.json(await posts(env));
-      if (p === '/api/login' && m === 'POST') return login(req, env);
-      if (p === '/api/logout' && m === 'POST') return ir('/', { 'set-cookie': cookie('', 0) });
-
-      // a partir de aquí, con la contraseña
-      const ok = await dentro(req, env);
-      if (p === '/admin/') return ok
-        ? rellenar(req, env, 'ol.posts', async () => (await posts(env)).map((x) => post(x, { del: true })).join('\n'))
-        : ir('/login/');
-      if (!p.startsWith('/api/')) return env.ASSETS.fetch(req);
-      if (!ok) return texto('hay que entrar con la contraseña (vuelve a /admin/)', 401);
-      if (p === '/api/export' && m === 'GET') {
-        const tot = (await (await db(env)).prepare('SELECT * FROM posts ORDER BY id').all()).results;
-        return Response.json(tot, { headers: { 'content-disposition': `attachment; filename="blog-${new Date().toISOString().slice(0, 10)}.json"` } });
-      }
-      if (!deAqui(req)) return texto('no', 403);
-      if (p === '/api/posts' && m === 'POST') return publicar(req, env);
-      const id = /^\/api\/posts\/(\d+)$/.exec(p)?.[1];
-      if (id && m === 'DELETE') return borrar(id, env);
-      return texto('no está', 404);
+      return await ruta(req, env);   // con await: sin él, lo que falle dentro no llega al catch
     } catch (e) {
       // el detalle, solo en Workers → maryleranch → Logs: hacia fuera no se cuenta qué ha fallado
       console.error(e);

@@ -1,11 +1,6 @@
-// Los dibujos de texto de la web (braille y estrellas) y sus «luces de Navidad».
+// Los dibujos de texto de la web (braille y estrellas): texto → HTML.
 // Un dibujo es un .txt: los generales, en assets/ascii/; el de un proyecto, en su carpeta.
-import fs from 'node:fs';
-import path from 'node:path';
 import { esc } from './texto.mjs';
-
-const DIR = path.resolve(import.meta.dirname, '..', 'assets', 'ascii');
-export const drawing = (name) => fs.readFileSync(path.join(DIR, `${name}.txt`), 'utf8').trimEnd();
 
 // azar que no cambia entre visitas: sale del nombre (del proyecto, de la página)
 export function rng(seed) {
@@ -27,16 +22,17 @@ export function ascii(text, cls) {
   return `<div class="ascii ${cls}" style="--cols:${cols};--rows:${rows.length}" aria-hidden="true"><pre>${esc(rows.join('\n'))}</pre></div>`;
 }
 
-function stars(seed, cols = 110, rows = 56) {
+// Un cielo de estrellas; `seed` decide dónde caen. Los huecos, en braille vacío: mide
+// siempre lo mismo y las estrellas llenan la pantalla.
+export function stars(seed, cols = 110, rows = 56) {
   const r = rng(seed), chars = '✦*°,..··';
-  return Array.from({ length: rows }, () =>
-    Array.from({ length: cols }, () => (r() < 0.012 ? chars[Math.floor(r() * chars.length)] : ' ')).join('')).join('\n');
+  const row = () => Array.from({ length: cols }, () => (r() < 0.012 ? chars[Math.floor(r() * chars.length)] : '⠀')).join('');
+  return ascii(Array.from({ length: rows }, row).join('\n'), 'stars');
 }
-// los huecos, en braille vacío: mide siempre lo mismo y las estrellas llenan la pantalla
-export const starsHtml = (seed) => ascii(stars(seed).replaceAll(' ', '⠀'), 'stars');
 
-export function wingsHtml() {
-  const WINGS = drawing('wings').split('\n'), half = WINGS[0].length / 2;
-  const wing = (side, rows) => ascii(rows.join('\n'), `wing wing-${side}`);
-  return `<div class="wings" aria-hidden="true">${wing('l', WINGS.map((r) => r.slice(0, half)))}${wing('r', WINGS.map((r) => r.slice(half)))}</div>`;
+// Las alas, partidas por la mitad: cada una aletea por su lado (css/style.css).
+export function wings(drawing) {
+  const rows = drawing.split('\n'), half = rows[0].length / 2;
+  const wing = (side, part) => ascii(rows.map(part).join('\n'), `wing wing-${side}`);
+  return `<div class="wings" aria-hidden="true">${wing('l', (r) => r.slice(0, half))}${wing('r', (r) => r.slice(half))}</div>`;
 }

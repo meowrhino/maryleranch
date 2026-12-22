@@ -24,7 +24,6 @@ patrones §10b y receta, fase 3).
 ## Antes
 
 - [ ] `main` al día y sin cambios a medias (`git status` limpio), y `npm run build` sin ✗.
-- [ ] Falta en el repo antes de pasarlo: la vista previa (README).
 - [ ] Trae el ordenador con **VS Code y git** (Mac: `xcode-select --install`; `git --version` lo comprueba).
 - [ ] Tiene cuenta de GitHub. Su usuario: `<su-usuario>`.
 - [ ] Su cuenta de Cloudflare, con su dominio dentro (el DNS) si ya lo tiene.
@@ -44,8 +43,9 @@ patrones §10b y receta, fase 3).
       git push https://github.com/<su-usuario>/maryleranch.git main
       ```
       (si pide permiso, que nos añada antes como colaboradores, paso 5). Nada de `push --mirror`.
-- [ ] En su copia, `.github/workflows/deploy.yml` no hace nada (solo corre en `meowrhino`): se
-      puede dejar.
+- [ ] En su copia, `.github/workflows/deploy.yml` no publica: revisa el build y, si falla, abre un
+      issue que le llega por correo. Probarlo una vez: una coma quitada adrede → llega el correo
+      → se arregla → se cierra solo.
 
 ## 2. Workers Builds, en su Cloudflare
 
@@ -94,6 +94,7 @@ patrones §10b y receta, fase 3).
 Con ella delante, siguiendo `GUIA.md`:
 
 - [ ] Clona **su** repo, en una carpeta **fuera de iCloud, Drive o Dropbox**.
+- [ ] Instala **Live Server** y abre la vista previa (*Go Live*).
 - [ ] Su nombre para git: `git config --global user.name "…"` y `git config --global user.email "…"`.
 - [ ] El cambio del `url` (paso 4), Commit → Sync, y en GitHub la bolita verde de Cloudflare.
 
