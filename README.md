@@ -35,7 +35,9 @@ _headers              la caché, en Cloudflare
   hasta quedar en blanco, y la nueva sale igual. A otra
   página y de claro a oscuro, en onda desde el punto que se toca; al cambiar de idioma, de izquierda a derecha. El loader,
   la mariposa del about (`butterfly`) rompiéndose a saltos, en `css/style.css`.
-- **Cabecera**: un icono (luna o sol) para claro y oscuro, y el idioma en el que se está; al pulsarlo, el siguiente.
+- **Cabecera**, igual en todos los tamaños: a la izquierda, un icono (luna o sol) para claro y oscuro; en el centro,
+  el nombre; a la derecha, el idioma en el que se está; al pulsarlo, el siguiente. El menú, abajo a la derecha,
+  menos en los proyectos, que acaban en «volver».
   El blog es una sola página, con los posts en el idioma en que se escriban, pero su cabecera y su menú salen en
   el último idioma en que se estuvo (`localStorage`, `js/main.js`); el tema, igual en toda la web.
 - **Aire**: `--aire` (arriba y abajo de lo que se lee, como en estructuras3000) y `--entre` (entre foto y foto),
@@ -43,7 +45,8 @@ _headers              la caché, en Cloudflare
 - **Galería**: una foto debajo de otra, centradas: las apaisadas, de lado a lado; las verticales, enteras (85 % del alto);
   en el JSON solo va la lista de fotos. Un vídeo en bucle es `N.webm` (+ `N.poster.webp`) y se pone igual.
 - **Árbol**: el título de cada proyecto cae en una rama por su orden en `site.json` (`BRANCHES`, en `build/paginas.mjs`).
-- **Color**: `color` en cada `project.json`: título, cursor, rastro y navicon.
+- **Color**: `color` en cada `project.json`: título, cursor, rastro y navicon (la mariposa del loader;
+  sin proyecto, negra o blanca, según la pestaña).
 
 - **Blog**: como el de lasadcum (JAMstack, patrones §10b). En github.io salen los posts de
   `data/blog-ejemplo.json`; en Cloudflare, `worker/index.mjs` pone los de verdad (D1 y fotos en R2), que

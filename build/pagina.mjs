@@ -7,8 +7,17 @@ const ICONS = `<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d=
 const MODO = { es: 'claro u oscuro', en: 'light or dark', ca: 'clar o fosc' };
 const svgUrl = (svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
 const cursor = (color) => `url("${svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M5 2v17l4.2-4 2.9 6.6 2.6-1.1-2.9-6.5H17z' fill='${color}' stroke='white' stroke-width='1.2' stroke-linejoin='round'/></svg>`)}") 5 2, auto`;
-// (js/main.js le va cambiando la estrella)
-const favicon = (color) => svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='78' font-size='90' text-anchor='middle' fill='${color}'>✦</text></svg>`);
+// Los puntos de un dibujo braille, en rayitas de un <path>: cada letra son 2×4 puntos, y el
+// código dice cuáles lleva
+const BIT = [[0, 3], [1, 4], [2, 5], [6, 7]];   // por fila, el de la izquierda y el de la derecha
+const puntos = (text) => text.split('\n').flatMap((l, r) => BIT.map((bits, f) => {
+  const fila = [...l].flatMap((ch) => bits.map((b) => ch.charCodeAt(0) >> b & 1)).join('');
+  return [...fila.matchAll(/1+/g)].map((m) => `M${m.index} ${r * 4 + f}h${m[0].length - 1}`).join('');
+})).join('');
+// El navicon: la mariposa del loader, punto por punto; con 32 de lado, cada punto cae en un píxel
+// de una pantalla retina. Del color del proyecto, aclarado si la pestaña es oscura (como --k); sin
+// proyecto, negra o blanca. El aleteo, js/main.js, que cambia scale(1 1)
+const favicon = (dibujo, color) => svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='-16.675 -2.675 32 32'><style>path{fill:none;stroke:${color || '#000'};stroke-width:1.35;stroke-linecap:square}@media (prefers-color-scheme:dark){path{stroke:${color ? `color-mix(in srgb,${color} 50%,#fff)` : '#fff'}}}</style><path transform='scale(1 1) translate(-14 0)' d='${puntos(dibujo)}'/></svg>`);
 
 // Antes de pintar: .js, el tema guardado y, si se llega desde otra página de la web
 // (o con atrás), la página nace tapada para que la transición la destape
@@ -82,7 +91,7 @@ ${oneLang ? '' : site.langs.map((l) => `<link rel="alternate" hreflang="${l}" hr
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(desc)}">
 ${ogUrl ? `<meta property="og:image" content="${ogUrl}">\n<meta name="twitter:card" content="summary_large_image">` : ''}
-<link rel="icon" href="${favicon(c)}">
+<link rel="icon" href="${favicon(w.drawings.butterfly, cls === 'project' && c)}">
 <link rel="preload" href="${rel}fonts/braille.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset('css/transicion.css')}">
 <link rel="stylesheet" href="${asset('css/style.css')}">
@@ -96,9 +105,9 @@ ${header(lang)}
 <main>
 ${body({ rel, to, asset })}
 </main>
-<nav>
+${cls === 'project' ? '' : `<nav>
 ${nav(lang)}
-</nav>
+</nav>`}
 ${idiomas ? `<script type="application/json" id="idiomas">${idiomas}</script>` : ''}
 <script src="${asset('js/glitch.js')}" defer></script>
 <script src="${asset('js/transicion.js')}" defer></script>

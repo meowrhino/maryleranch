@@ -95,15 +95,10 @@ addEventListener('pointermove', (e) => {
   document.body.append(s);
 });
 
-// el navicon: una estrellita que va cambiando. El SVG es el del build (build/pagina.mjs,
-// favicon), con su color: aquí solo se cambia el carácter
+// el navicon: la mariposa aletea. El SVG es el del build (build/pagina.mjs, favicon); aquí solo
+// se estrecha y se ensancha
 const icon = document.querySelector('link[rel="icon"]');
-const ESTRELLAS = ['✦', '✧', '⋆', '·', '⋆', '✧'];
-let n = 0;
 if (icon) {
-  const svg = decodeURIComponent(icon.href.slice(icon.href.indexOf(',') + 1));
-  setInterval(() => {
-    if (document.hidden) return;
-    icon.href = 'data:image/svg+xml,' + encodeURIComponent(svg.replace(/>[^<]*<\/text>/, `>${ESTRELLAS[++n % ESTRELLAS.length]}</text>`));
-  }, 900);
+  const abierta = icon.href, cerrada = abierta.replace(encodeURIComponent('scale(1 1)'), encodeURIComponent('scale(.55 1)'));
+  setInterval(() => { if (!document.hidden) icon.href = icon.href === abierta ? cerrada : abierta; }, 900);
 }

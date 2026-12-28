@@ -28,7 +28,13 @@ h1, h2 { font-weight: normal; margin: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 header, nav, h1, h2, .back, .tree a, .contact { font-family: var(--times); font-size: clamp(1.15rem, 2.2vw, 1.7rem); }
-header { display: flex; justify-content: center; gap: 3em; white-space: nowrap; align-items: center; padding: 2rem 1rem; position: relative; z-index: 2; }
+/* la cabecera: el modo a la izquierda, el nombre en el centro y el idioma a la derecha, con el
+   mismo margen que los textos */
+header { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1em; white-space: nowrap; align-items: center; padding: 2rem clamp(1rem, 4vw, 4rem); position: relative; z-index: 2; }
+header > * { grid-row: 1; }
+#theme { grid-column: 1; justify-self: start; }
+header .marca { grid-column: 2; }
+header [hreflang] { grid-column: 3; justify-self: end; }
 .marca { font-family: "New Rocker", var(--times); }
 header button { all: unset; cursor: pointer; }
 /* más sitio para el dedo, sin mover nada: el margen se come el relleno */
@@ -37,11 +43,9 @@ header button:focus-visible { outline: auto; }
 header button:hover { color: var(--k); }
 header svg { display: block; width: .95em; height: .95em; fill: currentColor; }
 [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
-/* el menú: proyectos a la izquierda, blog a la derecha y lo del centro, en el centro de
-   verdad (dos columnas iguales a los lados), con el mismo hueco que la cabecera */
-nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 2rem; position: relative; z-index: 2; }
-.n-mid { display: flex; gap: 3em; }
-.n-blog { justify-self: end; }
+/* el menú: todo junto, a la derecha */
+nav, .n-mid { display: flex; justify-content: flex-end; gap: 1.2em; }
+nav { padding: 1.5rem clamp(1rem, 4vw, 4rem); position: relative; z-index: 2; }
 
 /* ── los dibujos. Luces de Navidad: js/main.js mete cada carácter en un <i> y va
    apagando (.off) unos pocos al azar, cada uno por su cuenta ── */
@@ -154,17 +158,8 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 2rem; positio
 
 @media (max-width: 700px) {
   :root { --aire: 18vh; --entre: 12vh; }
-  /* la cabecera: el modo a la izquierda, el nombre en el centro y el idioma a la derecha; el menú, a la derecha */
-  header { display: grid; grid-template-columns: 1fr auto 1fr; padding-inline: 4vw; }
-  header > * { grid-row: 1; }
-  #theme { grid-column: 1; justify-self: start; }
-  header .marca { grid-column: 2; }
-  header [hreflang] { grid-column: 3; justify-self: end; }
-  nav { display: flex; justify-content: flex-end; gap: 1.2em; padding: 1.5rem 4vw; }
   .tree { --u: .92vw; }
   .writing { grid-template-columns: 1fr; }
-  header { gap: clamp(.7em, 5vw, 2em); }
-  .n-mid { gap: 1.2em; }
 }
 
 /* ── la transición: la de la casa (css/transicion.css), con el glitch (js/glitch.js) de dibujo ── */
