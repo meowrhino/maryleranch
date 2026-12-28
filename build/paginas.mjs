@@ -75,8 +75,7 @@ ${sheet(w, p, lang)}
 <div class="gallery">
 ${others.join('\n')}
 </div>
-${writing.length ? `<div class="writing"${otro ? ` lang="${otro}"` : ''}>\n${parts.map((t) => `<div class="text">\n${paras(t)}\n</div>`).join('\n')}\n</div>` : ''}
-<a class="back" href="${to('proyectos/')}">${esc(L(site.menu.back, lang))}</a>`;
+${writing.length ? `<div class="writing"${otro ? ` lang="${otro}"` : ''}>\n${parts.map((t) => `<div class="text">\n${paras(t)}\n</div>`).join('\n')}\n</div>` : ''}`;
 }
 
 /** Las páginas, en orden: { path, hidden, html() }. `path` es la dirección ('en/about/').
@@ -108,7 +107,7 @@ ${wings(drawings.wings)}
     add({ lang, url: 'proyectos/', cls: 'projects', title, body: ({ to }) => `<h1 class="sr">${esc(title)}</h1>
 ${tree(w, to)}` });
 
-    add({ lang, url: 'about/', cls: 'about', title: L(site.menu.about, lang), description: summary(L(about.text, lang)?.[0]), body: () => `<h1 class="sr">${esc(site.title)}</h1>
+    add({ lang, url: 'about/', cls: 'about', volver: '', title: L(site.menu.about, lang), description: summary(L(about.text, lang)?.[0]), body: () => `<h1 class="sr">${esc(site.title)}</h1>
 <div class="cols">
 <div class="bio">
 ${paras(L(about.text, lang))}
@@ -123,12 +122,12 @@ ${cv(w, lang)}
 </div>
 <p class="firma">web: <a href="https://meowrhino.studio" target="_blank" rel="noopener">meowrhino.studio</a></p>` });
 
-    add({ lang, url: 'contact/', cls: 'contact-page', title: L(site.menu.contact, lang), body: () => `<h1 class="sr">${esc(site.title)}</h1>
+    add({ lang, url: 'contact/', cls: 'contact-page', volver: '', title: L(site.menu.contact, lang), body: () => `<h1 class="sr">${esc(site.title)}</h1>
 ${stars('contact')}
 ${wings(drawings.wings)}
 ${contact(w, lang)}` });
 
-    for (const p of projects) add({ lang, url: `${p.slug}/`, cls: 'project', title: p.title, color: p.color, og: p.cover ? p.slug : '',
+    for (const p of projects) add({ lang, url: `${p.slug}/`, cls: 'project', volver: 'proyectos/', title: p.title, color: p.color, og: p.cover ? p.slug : '',
       description: L(p.description, lang) || summary(L(p.text, lang)?.[0]), body: (ctx) => project(w, p, lang, ctx) });
   }
 

@@ -37,7 +37,7 @@ _headers              la caché, en Cloudflare
   la mariposa del about (`butterfly`) rompiéndose a saltos, en `css/style.css`.
 - **Cabecera**, igual en todos los tamaños: a la izquierda, un icono (luna o sol) para claro y oscuro; en el centro,
   el nombre; a la derecha, el idioma en el que se está; al pulsarlo, el siguiente. El menú, abajo a la derecha,
-  menos en los proyectos, que acaban en «volver».
+  menos en los proyectos, el about y el contacto, que acaban en «volver» (`volver` en `build/paginas.mjs`).
   El blog es una sola página, con los posts en el idioma en que se escriban, pero su cabecera y su menú salen en
   el último idioma en que se estuvo (`localStorage`, `js/main.js`); el tema, igual en toda la web.
 - **Aire**: `--aire` (arriba y abajo de lo que se lee, como en estructuras3000) y `--entre` (entre foto y foto),

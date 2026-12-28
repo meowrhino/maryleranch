@@ -3,7 +3,7 @@
 Se le pasa una copia del repositorio a su cuenta de GitHub, y la publica **Workers Builds en su
 Cloudflare**: la web (`dist/`) y el Worker del blog (`worker/index.mjs`), con sus posts en D1 y
 sus fotos en R2, todo en su cuenta. El de meowrhino se queda de archivo en
-`meowrhino.github.io/maryleranch/` (sin indexar, con los posts de ejemplo). Desde el traspaso son
+`meowrhino.github.io/maryleranch/` (sin indexar, con el blog vacío). Desde el traspaso son
 dos repositorios separados: los cambios, en el suyo.
 
 Tiempo: unos 30 minutos, más lo que tarden los DNS. Hecho como el de lasadcum (JAMstack,
@@ -103,4 +103,4 @@ Con ella delante, siguiendo `GUIA.md`:
 - [ ] Search Console con su cuenta de Google: su dominio como **propiedad de dominio** y enviar
       `sitemap.xml`.
 - [ ] Fila de maryleranch en `JAMstack/inventario.md` con las dos direcciones.
-- [ ] Nuestra copia sigue en github.io con `noindex` y los posts de ejemplo.
+- [ ] Nuestra copia sigue en github.io con `noindex` y el blog vacío.

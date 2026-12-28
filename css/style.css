@@ -108,7 +108,7 @@ nav { padding: 1.5rem clamp(1rem, 4vw, 4rem); position: relative; z-index: 2; }
 .firma a { text-decoration: underline; }
 
 /* ── un proyecto ── */
-.project main { padding: var(--aire) 4vw 3rem; }
+.project main { padding: var(--aire) 4vw 0; }
 .project h1 { color: var(--k); margin-bottom: 2.5rem; }
 /* título y texto a la izquierda; la foto principal, centrada; la ficha, alineada a la derecha */
 .text { max-width: min(100%, 46em); }
@@ -116,7 +116,8 @@ nav { padding: 1.5rem clamp(1rem, 4vw, 4rem); position: relative; z-index: 2; }
 .sheet { margin: var(--entre) 0; text-align: right; }
 .sheet h2 { font-size: inherit; color: var(--dim); margin-bottom: 1.1em; }
 .writing { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; margin-top: var(--entre); }
-.back { display: block; text-align: center; margin: var(--entre) 0 0; }
+.back { display: block; width: max-content; margin: 0 auto; padding: 1.5rem; }
+.project .back { margin-top: calc(var(--entre) - 1.5rem); }
 
 /* la galería: centradas, sin pisarse. Las apaisadas, de lado a lado; las
    verticales, enteras en la pantalla (--r, su proporción, del build) */
@@ -149,6 +150,7 @@ nav { padding: 1.5rem clamp(1rem, 4vw, 4rem); position: relative; z-index: 2; }
 .admin main button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 .admin main button:disabled { color: var(--dim); cursor: wait; }
 .publish .error { color: red; }
+.publish [hidden] { display: none; }   /* gana al display: grid de arriba */
 .borrar { margin-left: 1em; }
 .logout { margin-top: 4rem; }
 
@@ -172,6 +174,8 @@ nav { padding: 1.5rem clamp(1rem, 4vw, 4rem); position: relative; z-index: 2; }
   width: max-content; height: auto; background: var(--carga, var(--k)); -webkit-background-clip: text; background-clip: text; color: transparent;
   font: 12px/1.15 var(--braille); white-space: pre;
 }
+/* con atrás, la página que llega se pinta sobre blanco mientras se tapa: en oscuro, un fogonazo */
+.tapando { background: var(--bg); }
 .tapando body::after { content: none; }
 /* con transform: translate ya la usa la de la casa para centrarla */
 @keyframes romper {

@@ -4,6 +4,7 @@ import { esc } from './texto.mjs';
 const langLabel = (l) => (l === 'ca' ? 'cat' : l);
 // el botón de claro y oscuro: en claro, la luna; en oscuro, el sol (css/style.css enseña uno)
 const ICONS = `<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1A11 11 0 1 0 23 15 9.5 9.5 0 0 1 13 1z"/><path d="M18.5 2.5l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l1.6 8.1 4.9-2.6-2.6 4.9L24 12l-8.1 1.6 2.6 4.9-4.9-2.6L12 24l-1.6-8.1-4.9 2.6 2.6-4.9L0 12l8.1-1.6-2.6-4.9 4.9 2.6z"/></svg>`;
+const IDIOMA = { es: 'español', en: 'English', ca: 'català' };
 const MODO = { es: 'claro u oscuro', en: 'light or dark', ca: 'clar o fosc' };
 const svgUrl = (svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
 const cursor = (color) => `url("${svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M5 2v17l4.2-4 2.9 6.6 2.6-1.1-2.9-6.5H17z' fill='${color}' stroke='white' stroke-width='1.2' stroke-linejoin='round'/></svg>`)}") 5 2, auto`;
@@ -44,9 +45,10 @@ else{vt?.ready.catch(()=>{});vt?.skipTransition();done(null)}},{once:true})):Pro
                    y el menú de los demás, y js/main.js pone los del último idioma en que se estuvo
       root         la raíz de la web, para una que se sirve en cualquier dirección (el 404);
                    sin ella, sus enlaces son relativos
+      volver       a dónde lleva el «volver» que va en vez del menú de abajo; sin él, el menú
       body(ctx)    lo de dentro de <main>. ctx: rel (la raíz, para fotos y scripts) y
                    to(url), la dirección de otra página en el mismo idioma */
-export function molde(w, { lang, url, cls, title, description, color, og, hidden, oneLang, root, body }) {
+export function molde(w, { lang, url, cls, title, description, color, og, hidden, oneLang, root, volver, body }) {
   const { site, L, langPath } = w;
   const depth = (langPath(lang) + url).split('/').filter(Boolean).length;
   const rel = w.preview ? './' : root ?? ('../'.repeat(depth) || './');
@@ -63,7 +65,7 @@ export function molde(w, { lang, url, cls, title, description, color, og, hidden
     const next = site.langs[(site.langs.indexOf(l) + 1) % site.langs.length];
     return `${cls === 'home' ? '' : `<a class="marca" href="${en(l)('')}">${esc(site.title)}</a>`}
 <button type="button" id="theme" aria-label="${MODO[l] || MODO.es}">${ICONS}</button>
-${next === l ? '' : `<a href="${en(next)(oneLang ? '' : url)}" hreflang="${next}" aria-label="${langLabel(l)} → ${langLabel(next)}">${langLabel(l)}</a>`}`;
+${next === l ? '' : `<a href="${en(next)(oneLang ? '' : url)}" hreflang="${next}" aria-label="${langLabel(l)} → ${IDIOMA[next] || next}">${langLabel(l)}</a>`}`;
   };
   const nav = (l) => {
     const menu = (k) => esc(L(site.menu[k], l));
@@ -105,9 +107,9 @@ ${header(lang)}
 <main>
 ${body({ rel, to, asset })}
 </main>
-${cls === 'project' ? '' : `<nav>
+${volver == null ? `<nav>
 ${nav(lang)}
-</nav>`}
+</nav>` : `<footer><a class="back" href="${to(volver)}">${esc(L(site.menu.back, lang))}</a></footer>`}
 ${idiomas ? `<script type="application/json" id="idiomas">${idiomas}</script>` : ''}
 <script src="${asset('js/glitch.js')}" defer></script>
 <script src="${asset('js/transicion.js')}" defer></script>

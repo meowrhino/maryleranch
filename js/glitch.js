@@ -80,7 +80,7 @@ window.dibujo = (() => {
       for (const c of bloques) if (t < 1 ? (c.p < mitad) === on : on) ctx.fillRect(c.x, c.y, W, H);
       for (const c of brillos) {
         if (c.p < cola || c.p >= punta) continue;
-        const f = Math.sin(Math.PI * (punta - c.p) / (punta - cola));   // 1 en mitad de la onda, 0 en los bordes
+        const f = Math.sin(Math.PI * ((punta - c.p) / (punta - cola)));   // 1 en mitad de la onda, 0 en los bordes
         ctx.fillStyle = c.color;
         ctx.font = `${11 + Math.floor(c.s * 20)}px Times, serif`;
         ctx.fillText('··⋆✧✦'[Math.min(4, Math.floor(f * 5))], c.x, c.y);
@@ -130,7 +130,9 @@ window.dibujo = (() => {
   return {
     // `carga` es el color del loader: el de los brillos o, si son varios, un degradado
     datos(de, a, enlace) {
-      const brillos = colores(enlace || document.documentElement);
+      // con atrás a la lista, los del proyecto del que se viene: los de su enlace en el árbol
+      const viene = de && [...document.querySelectorAll('.tree a')].find((l) => l.href === String(de));
+      const brillos = colores(enlace || viene || document.documentElement);
       return {
         url: enlace && a.href,   // con atrás y adelante ya se está en ella
         brillos,
