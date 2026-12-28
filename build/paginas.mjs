@@ -60,6 +60,8 @@ function project(w, p, lang, { rel, to }) {
   const [first, ...others] = gallery(p, { rel, resized: w.resized });
   // el poema del principio, a la izquierda; desde el primer párrafo, a la derecha
   const writing = L(p.writing, lang) || [], prose = writing.findIndex((t) => typeof t === 'string');
+  // si falta en este idioma sale en otro: se dice en cuál, para los lectores de pantalla
+  const otro = p.writing && !p.writing[lang]?.length && Object.keys(p.writing).find((l) => p.writing[l] === writing);
   const parts = prose > 0 ? [writing.slice(0, prose), writing.slice(prose)] : [writing];
   return `${ascii(p.background ?? drawings.butterflies, 'bg')}
 <h1>${esc(p.title)}</h1>
@@ -73,7 +75,7 @@ ${sheet(w, p, lang)}
 <div class="gallery">
 ${others.join('\n')}
 </div>
-${writing.length ? `<div class="writing">\n${parts.map((t) => `<div class="text">\n${paras(t)}\n</div>`).join('\n')}\n</div>` : ''}
+${writing.length ? `<div class="writing"${otro ? ` lang="${otro}"` : ''}>\n${parts.map((t) => `<div class="text">\n${paras(t)}\n</div>`).join('\n')}\n</div>` : ''}
 <a class="back" href="${to('proyectos/')}">${esc(L(site.menu.back, lang))}</a>`;
 }
 
@@ -121,7 +123,8 @@ ${cv(w, lang)}
 </div>
 <p class="firma">web: <a href="https://meowrhino.studio" target="_blank" rel="noopener">meowrhino.studio</a></p>` });
 
-    add({ lang, url: 'contact/', cls: 'contact-page', title: L(site.menu.contact, lang), body: () => `${stars('contact')}
+    add({ lang, url: 'contact/', cls: 'contact-page', title: L(site.menu.contact, lang), body: () => `<h1 class="sr">${esc(site.title)}</h1>
+${stars('contact')}
 ${wings(drawings.wings)}
 ${contact(w, lang)}` });
 

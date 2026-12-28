@@ -4,6 +4,7 @@ import { esc } from './texto.mjs';
 const langLabel = (l) => (l === 'ca' ? 'cat' : l);
 // el botón de claro y oscuro: en claro, la luna; en oscuro, el sol (css/style.css enseña uno)
 const ICONS = `<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1A11 11 0 1 0 23 15 9.5 9.5 0 0 1 13 1z"/><path d="M18.5 2.5l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l1.6 8.1 4.9-2.6-2.6 4.9L24 12l-8.1 1.6 2.6 4.9-4.9-2.6L12 24l-1.6-8.1-4.9 2.6 2.6-4.9L0 12l8.1-1.6-2.6-4.9 4.9 2.6z"/></svg>`;
+const MODO = { es: 'claro u oscuro', en: 'light or dark', ca: 'clar o fosc' };
 const svgUrl = (svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
 const cursor = (color) => `url("${svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M5 2v17l4.2-4 2.9 6.6 2.6-1.1-2.9-6.5H17z' fill='${color}' stroke='white' stroke-width='1.2' stroke-linejoin='round'/></svg>`)}") 5 2, auto`;
 // (js/main.js le va cambiando la estrella)
@@ -72,7 +73,7 @@ ${ogUrl ? `<meta property="og:image" content="${ogUrl}">\n<meta name="twitter:ca
 <body class="${cls}">
 <header>
 ${cls === 'home' ? '' : `<a class="marca" href="${to('')}">${esc(site.title)}</a>`}
-<button type="button" id="theme" aria-label="light/dark">${ICONS}</button>
+<button type="button" id="theme" aria-label="${MODO[lang] || MODO.es}">${ICONS}</button>
 ${next === lang ? '' : `<a href="${link(langPath(next) + (oneLang ? '' : url))}" hreflang="${next}" aria-label="${langLabel(lang)} → ${langLabel(next)}">${langLabel(lang)}</a>`}
 </header>
 <main>

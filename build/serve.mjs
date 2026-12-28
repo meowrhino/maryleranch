@@ -41,7 +41,7 @@ createServer(async (req, res) => {
     if (statSync(file).isDirectory()) file = join(file, 'index.html');
     const type = TYPES[extname(file).toLowerCase()] || 'application/octet-stream';
     if (SLOW && type.startsWith('text/html')) await new Promise((r) => setTimeout(r, SLOW));
-    res.writeHead(200, { 'content-type': type, 'cache-control': 'no-cache' });
+    res.writeHead(200, { 'content-type': type, 'cache-control': SLOW ? 'max-age=60' : 'no-cache' });
     createReadStream(file).pipe(res);
   } catch {
     res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' });

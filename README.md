@@ -30,14 +30,14 @@ _headers              la caché, en Cloudflare
 - **Luces**: `js/main.js` mete cada carácter de cada dibujo en un `<i>` y cada 150 ms apaga unos pocos al azar
   (`.ascii i.off`), que vuelven al rato. Cada uno va por su cuenta; sin JS, el dibujo se ve quieto.
 - **Transición**: la de la casa (`css/transicion.css`, `js/transicion.js`, copiados de almarbra) con su dibujo,
-  el **glitch** (`js/glitch.js`): la página se borra a bloques, con el borde encendido del color del proyecto,
+  el **glitch** (`js/glitch.js`): la página se borra a bloques, con brillos del color del proyecto por el borde,
   hasta quedar en blanco, y la nueva sale igual. A otra
   página y de claro a oscuro, en onda desde el punto que se toca; al cambiar de idioma, de izquierda a derecha. El loader,
-  la mariposa del about (`butterfly`) rompiéndose a saltos, en `css/style.css`. Para comparar cómo se colorea el borde,
+  la mariposa del about (`butterfly`) rompiéndose a saltos, en `css/style.css`. Para comparar mariposas, velocidades y bordes,
   `manus/prueba/`, que sale en `/prueba/` (no va en la copia de Mary).
 - **Cabecera**: un icono (luna o sol) para claro y oscuro, y el idioma en el que se está; al pulsarlo, el siguiente.
 - **Aire**: `--aire` (arriba y abajo de lo que se lee, como en estructuras3000) y `--entre` (entre foto y foto),
-  al principio de `css/style.css`; en el móvil, la mitad.
+  al principio de `css/style.css`; en el móvil, menos.
 - **Galería**: una foto debajo de otra, centradas: las apaisadas, de lado a lado; las verticales, enteras (85 % del alto);
   en el JSON solo va la lista de fotos. Un vídeo en bucle es `N.webm` (+ `N.poster.webp`) y se pone igual.
 - **Árbol**: el título de cada proyecto cae en una rama por su orden en `site.json` (`BRANCHES`, en `build/paginas.mjs`).

@@ -1,8 +1,8 @@
 /* El dibujo de la transición (js/transicion.js, la de la casa, lo usa si está):
    el glitch. Al irse, la página se borra a bloques, del color del fondo, hasta
    quedar en blanco (en negro, si está en oscuro); al llegar, los bloques se van
-   igual. El borde de la onda va encendido, del color del proyecto: cada bloque pasa
-   por él antes de quedarse en blanco o de irse. Si la espera en blanco se alarga, sale el loader (css/style.css).
+   igual. Por el borde van brillos del color del proyecto, los del rastro del ratón
+   (js/main.js), que crecen y se apagan a su paso. Si la espera en blanco se alarga, sale el loader (css/style.css).
 
    El orden de los bloques dice qué cambia (ORDEN), siempre con el borde roto,
    porque cada uno se adelanta o se atrasa un poco al azar:
@@ -12,7 +12,8 @@
 window.dibujo = (() => {
   const W = 16, H = 32;                 // px de un bloque
   const TAPAR = 900, DESTAPAR = 1100;   // ms
-  const FILO = 0.16;                    // qué parte de ese tiempo está encendido un bloque
+  const FILO = 0.3;                     // qué parte de ese tiempo dura un brillo
+  const ESPERA = 2500;                  // ms que se espera, como mucho, a que llegue la página nueva
 
   const veil = document.createElement('canvas');
   veil.className = 'veil';
@@ -29,42 +30,56 @@ window.dibujo = (() => {
     idioma: (x) => x / innerWidth + Math.random() * 0.3,
   };
 
-  let cols = 0, encendido = false;   // encendido: el canvas tapa algo, o está en ello
-  function size() {
-    const d = devicePixelRatio || 1;
-    veil.width = innerWidth * d;
-    veil.height = innerHeight * d;
-    ctx.setTransform(d, 0, 0, d, 0, 0);
-    cols = Math.ceil(innerWidth / W);
-    return cols * Math.ceil(innerHeight / H);
+  // La pantalla en casillas de ancho×alto, cada una con su puesto `p` (de 0 a 1) en el orden de
+  // `d.tipo` y su azar fijo `s`
+  function rejilla(ancho, alto, d) {
+    const l = [];
+    for (let y = 0; y < innerHeight; y += alto) for (let x = 0; x < innerWidth; x += ancho) l.push({ x, y, s: Math.random(), t: ORDEN[d.tipo](x, y, d) });
+    l.sort((a, b) => a.t - b.t).forEach((c, i) => { c.p = i / l.length; });
+    return l;
   }
 
+  // de 0 a 1, despacio, deprisa, despacio
+  const curva = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+
+  let encendido = false;   // el canvas tapa algo, o está en ello
+  let cambiando = false;   // de claro a oscuro: no se atiende ningún clic hasta que acabe
+
   // se ponen (on) o se quitan todos los bloques, en `ms`. `d`, los datos: tipo (de ORDEN),
-  // x e y (de dónde sale la onda) bg (el fondo, si no es el de ahora)
-  // y carga (el color del borde; sin él, no hay borde)
+  // x e y (de dónde sale la onda), bg (el fondo, si no es el de ahora) y carga (el color de los
+  // brillos; sin él, no hay)
   function run(on, d, ms) {
     encendido = true;
-    const n = size(), cuando = ORDEN[d.tipo];
-    const turno = Array.from({ length: n }, (_, i) => cuando((i % cols) * W, Math.floor(i / cols) * H, d));
-    const order = [...turno.keys()].sort((a, b) => turno[a] - turno[b]);
+    const dpr = devicePixelRatio || 1, w = innerWidth, h = innerHeight;
+    veil.width = w * dpr;
+    veil.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.textBaseline = 'top';
     const fondo = d.bg || rgb('var(--bg)'), filo = d.carga ? FILO : 0;
-    ctx.fillStyle = fondo;
-    // quitar empieza con todo tapado, en el mismo instante en que se quita .tapada
-    if (!on) ctx.fillRect(0, 0, innerWidth, innerHeight);
-    const pinta = (i, color) => {   // sin color, lo quita
-      const bloque = [(i % cols) * W, Math.floor(i / cols) * H, W, H];
-      ctx.fillStyle = color;
-      if (color) ctx.fillRect(...bloque); else ctx.clearRect(...bloque);
+    const bloques = rejilla(W, H, d);
+    const brillos = filo ? rejilla(16, 18, d).filter((c) => c.s < 0.42) : [];
+
+    // un cuadro, en el momento `t` (de 0 a 1). La onda va de `cola` a `punta`; los bloques
+    // cambian a mitad y los brillos, por toda ella
+    const cuadro = (t) => {
+      const punta = curva(t / (1 - filo)), cola = curva((t - filo) / (1 - filo)), mitad = (punta + cola) / 2;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = fondo;
+      for (const c of bloques) if (t < 1 ? (c.p < mitad) === on : on) ctx.fillRect(c.x, c.y, W, H);
+      ctx.fillStyle = d.carga;
+      for (const c of brillos) {
+        if (c.p < cola || c.p >= punta) continue;
+        const f = Math.sin(Math.PI * (punta - c.p) / (punta - cola));   // 1 en mitad de la onda, 0 en los bordes
+        ctx.font = `${11 + Math.floor(c.s * 20)}px Times, serif`;
+        ctx.fillText('··⋆✧✦'[Math.min(4, Math.floor(f * 5))], c.x, c.y);
+      }
     };
-    // cuántos bloques tocan ya: despacio, deprisa, despacio
-    const hasta = (t) => { t = Math.max(0, Math.min(1, t)); return Math.round(n * t * t * (3 - 2 * t)); };
-    let lit = 0, done = 0;   // encendidos y acabados: los segundos van detrás, a FILO de distancia
+    cuadro(0);   // al quitar, empieza todo tapado, en el mismo instante en que se quita .tapada
     const t0 = performance.now();
     return new Promise((end) => {
       const frame = (now) => {
-        const t = (now - t0) / ms;
-        if (filo) for (const a = hasta(t / (1 - filo)); lit < a; lit++) pinta(order[lit], d.carga);
-        for (const b = hasta((t - filo) / (1 - filo)); done < b; done++) pinta(order[done], on ? fondo : null);
+        const t = Math.max(0, Math.min(1, (now - t0) / ms));
+        cuadro(t);
         if (t < 1) return requestAnimationFrame(frame);
         if (!on) { veil.width = veil.height = 0; encendido = false; }   // sin nada que tapar, el canvas no ocupa memoria
         end();
@@ -75,7 +90,10 @@ window.dibujo = (() => {
 
   // dónde se ha tocado, en el último clic; null si ha sido con el teclado (detail, 0)
   let toque = null;
-  document.addEventListener('click', (e) => { toque = e.detail ? { x: e.clientX, y: e.clientY } : null; }, true);
+  document.addEventListener('click', (e) => {
+    if (cambiando) { e.preventDefault(); e.stopPropagation(); return; }   // también los del teclado
+    toque = e.detail ? { x: e.clientX, y: e.clientY } : null;
+  }, true);
 
   // de dónde sale la onda: de donde se ha tocado; con el teclado, del centro de lo pulsado (`el`);
   // con atrás y adelante (sin `el`), del centro de la pantalla
@@ -87,14 +105,24 @@ window.dibujo = (() => {
   }
 
   return {
-    // `carga` es el color del borde y del loader: el de adonde se va (el del proyecto, si se pulsa en el
+    // `carga` es el color de los brillos y del loader: el de adonde se va (el del proyecto, si se pulsa en el
     // árbol; si no, el de esta página)
     datos: (de, a, enlace) => ({
+      url: enlace && a.href,   // con atrás y adelante ya se está en ella
       carga: rgb(enlace ? getComputedStyle(enlace).getPropertyValue('--k') : 'var(--k)'),
       tipo: enlace?.hreflang ? 'idioma' : 'onda',
       ...centro(enlace),
     }),
-    tapar: (d) => run(true, d, TAPAR),
+    // La página nueva se pide mientras se tapa, y hasta que llega no se cambia: Safari congela la
+    // pantalla al irse, y el loader (.cargando) no saldría. Si falla, se va igual.
+    async tapar(d) {
+      const llega = d.url && fetch(d.url).then((r) => r.text()).catch(() => {});
+      await run(true, d, TAPAR);
+      if (!llega) return;
+      document.documentElement.style.setProperty('--carga', d.carga);
+      document.documentElement.classList.add('cargando');
+      await Promise.race([llega, new Promise((fin) => setTimeout(fin, ESPERA))]);
+    },
     destapar: (d) => run(false, d, DESTAPAR),
     // De claro a oscuro sin cambiar de página: los bloques salen de donde se toca con el fondo nuevo y,
     // con todo tapado, `cambiar()` lo pone de verdad. A media transición entre páginas, cambia
@@ -107,11 +135,11 @@ window.dibujo = (() => {
       root.dataset.theme = antes === 'dark' ? 'light' : 'dark';
       const d = { tipo: 'onda', ...centro(boton), bg: rgb('var(--bg)') };
       root.dataset.theme = antes;
-      veil.style.pointerEvents = 'auto';   // ni un clic hasta que acabe
+      cambiando = true;
       await run(true, d, TAPAR);
       cambiar();
       await run(false, d, DESTAPAR);
-      veil.style.pointerEvents = '';
+      cambiando = false;
     },
   };
 })();
