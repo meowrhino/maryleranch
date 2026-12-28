@@ -83,7 +83,7 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 2rem; positio
 .bio, .cv { max-width: 46em; }
 .firma { color: var(--dim); font-size: .8rem; margin: var(--entre) 0 0; }
 /* debajo de la bio, el contacto a la izquierda y las mariposas a la derecha */
-.fila { display: flex; justify-content: space-between; align-items: flex-start; margin: 4rem 0; }
+.fila { display: flex; justify-content: space-between; align-items: flex-start; margin: 4rem 0 20vh; }
 .adorno { font-size: 8px; }
 .separa { margin: 2.5rem auto; color: var(--fg); font-size: 6px; }
 /* con sitio, dos columnas: la bio se queda quieta mientras pasa el CV */
@@ -150,8 +150,12 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 2rem; positio
 
 @media (max-width: 700px) {
   :root { --aire: 18vh; --entre: 12vh; }
-  /* la cabecera, a la izquierda; el menú, a la derecha */
-  header { justify-content: flex-start; padding-inline: 4vw; }
+  /* la cabecera: el modo a la izquierda, el nombre en el centro y el idioma a la derecha; el menú, a la derecha */
+  header { display: grid; grid-template-columns: 1fr auto 1fr; padding-inline: 4vw; }
+  header > * { grid-row: 1; }
+  #theme { grid-column: 1; justify-self: start; }
+  header .marca { grid-column: 2; }
+  header [hreflang] { grid-column: 3; justify-self: end; }
   nav { display: flex; justify-content: flex-end; gap: 1.2em; padding: 1.5rem 4vw; }
   .tree { --u: .92vw; }
   .writing { grid-template-columns: 1fr; }
@@ -164,7 +168,7 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 2rem; positio
    assets/ascii/butterfly.txt), del color de adonde se va */
 :root { --carga-anim: aletear .32s steps(4) .5s infinite alternate; }
 .tapada body::after, .cargando body::after {
-  content: "⢠⣤⣤⣀⠀⢄⠀⠀⡠⠀⣀⣤⣤⡄\a ⢸⣿⡀⠙⢷⣄⢣⡜⣠⡾⠋⢀⣿⡇\a ⠀⠙⢿⣦⣾⣿⣿⣿⣿⣷⣴⡿⠋⠀\a ⠀⠀⠀⣨⣽⣿⣿⣿⣿⣯⣅⠀⠀⠀\a ⠀⠀⠸⣯⣬⡿⠛⠛⢿⣥⣽⠇⠀⠀\a ⠀⠀⠀⠙⠋⠁⠀⠀⠈⠙⠋⠀⠀⠀";
+  content: "⢻⠙⠢⡀⠀⠀⠀⠀⠀⠀⠤⡲⠫⣹\a ⠈⣣⠀⢌⢂⠀⠀⠀⣰⠎⠁⠀⠀⡌\a ⠀⡧⡀⠀⠹⣇⠀⣰⠃⠀⠀⠀⠘⠐\a ⠀⠈⡘⡦⣀⠈⢶⠓⠂⠀⢀⣠⣖⡁\a ⠀⠀⢣⠀⠀⠀⢨⡀⠀⠀⠀⠀⢰⠹\a ⠀⠀⠀⠳⣄⠀⡆⠘⢆⠀⠀⠀⢀⡆\a ⠀⠀⠀⠀⠘⠛⠀⠀⠈⠙⠦⠴⠃⠀";
   width: max-content; height: auto; background: none; color: var(--carga, var(--k));
   font: 12px/1.15 var(--braille); white-space: pre;
 }
