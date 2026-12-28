@@ -20,7 +20,7 @@ _headers              la caché, en Cloudflare
 .cache/               lo que hace sharp (fotos de 800 y 1200 px para srcset, og), fuera de git
 ```
 
-- **Fondos**: home y contacto, estrellas y alas; proyectos, el árbol (los tres, del Figma);
+- **Fondos**: home, estrellas y alas; contacto, estrellas y mariposas que vuelan (`bandada`); proyectos, el árbol (menos las mariposas, del Figma);
   about, las mariposas (`butterflies`), pequeñas, y una mariposita
   (`butterfly`) entre los apartados del CV. Blog, la enredadera (`vine`); 404, el destello (`sparkle`); cada proyecto, el suyo, que mandó
   Mary, en `projects/<slug>/background.txt`; si no tiene, las mariposas.
@@ -31,7 +31,7 @@ _headers              la caché, en Cloudflare
   (`.ascii i.off`), que vuelven al rato. Cada uno va por su cuenta; sin JS, el dibujo se ve quieto.
 - **Transición**: la de la casa (`css/transicion.css`, `js/transicion.js`, copiados de almarbra) con su dibujo,
   el **glitch** (`js/glitch.js`): la página se borra a bloques, con brillos por el borde (del color del proyecto al
-  entrar o salir de uno; en lo demás, de los colores de todos),
+  entrar o salir de uno; en lo demás, de los colores de todos; de claro a oscuro, blancos y negros),
   hasta quedar en blanco, y la nueva sale igual. A otra
   página y de claro a oscuro, en onda desde el punto que se toca; al cambiar de idioma, de izquierda a derecha. El loader,
   la mariposa del about (`butterfly`) rompiéndose a saltos, en `css/style.css`.

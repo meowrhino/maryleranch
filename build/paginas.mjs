@@ -1,7 +1,7 @@
 // Las páginas de la web: los datos (datos.mjs) → qué páginas hay y qué lleva cada una.
 // Lo usan el build, que las escribe en dist/, y la vista previa, que pinta la que se pide.
 import { esc, md, paras, posts, summary } from './texto.mjs';
-import { ascii, stars, wings } from './dibujos.mjs';
+import { ascii, bandada, stars, wings } from './dibujos.mjs';
 import { gallery } from './galeria.mjs';
 import { molde } from './pagina.mjs';
 
@@ -124,7 +124,7 @@ ${cv(w, lang)}
 
     add({ lang, url: 'contact/', cls: 'contact-page', volver: '', title: L(site.menu.contact, lang), body: () => `<h1 class="sr">${esc(site.title)}</h1>
 ${stars('contact')}
-${wings(drawings.wings)}
+${bandada(drawings.butterfly, 'contact')}
 ${contact(w, lang)}` });
 
     for (const p of projects) add({ lang, url: `${p.slug}/`, cls: 'project', volver: 'proyectos/', title: p.title, color: p.color, og: p.cover ? p.slug : '',

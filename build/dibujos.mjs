@@ -36,3 +36,11 @@ export function wings(drawing) {
   const wing = (side, part) => ascii(rows.map(part).join('\n'), `wing wing-${side}`);
   return `<div class="wings" aria-hidden="true">${wing('l', (r) => r.slice(0, half))}${wing('r', (r) => r.slice(half))}</div>`;
 }
+
+// Un dibujo repetido por la pantalla, cada uno en su sitio y a su tamaño (de 5 a 9 px por
+// letra); `seed` decide cuáles. js/main.js los echa a volar; sin JS, se ven quietos.
+export function bandada(drawing, seed, n = 12) {
+  const r = rng(seed), entre = (a, b) => (a + r() * (b - a)).toFixed(1);
+  const uno = () => `<pre style="left:${entre(5, 95)}%;top:${entre(15, 85)}%;font-size:${entre(5, 9)}px">${esc(drawing.replace(/\n+$/, ''))}</pre>`;
+  return `<div class="bandada" aria-hidden="true">${Array.from({ length: n }, uno).join('')}</div>`;
+}

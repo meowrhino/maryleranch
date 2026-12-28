@@ -80,6 +80,46 @@ if (figs.length) {
   color();
 }
 
+// Las mariposas del contacto (bandada, build/dibujos.mjs): cada una vuela hacia un punto al azar
+// y, al llegar, a otro. Aletean estrechándose y se inclinan hacia donde van; si pasan por donde
+// el texto o por donde el ratón, se apartan
+const texto = document.querySelector('.contact');
+const bandada = [...document.querySelectorAll('.bandada pre')].filter((el) => el.offsetWidth);
+if (bandada.length) {
+  const azar = (a, b) => a + Math.random() * (b - a);
+  const destino = (m) => { m.tx = azar(40, innerWidth - 40); m.ty = azar(100, innerHeight - 60); };
+  const vuelan = bandada.map((el) => {
+    const m = { el, x0: el.offsetLeft, y0: el.offsetTop, vx: 0, vy: 0, f: azar(0, 9) };   // f, para que no aleteen a la vez
+    m.x = m.x0; m.y = m.y0;
+    destino(m);
+    return m;
+  });
+  let raton = null, antes = 0;
+  addEventListener('pointermove', (e) => { raton = e.pointerType === 'mouse' ? [e.clientX, e.clientY] : null; });
+  const cuadro = (t) => {
+    const s = Math.min(50, t - antes) / 1000;   // segundos desde el cuadro de antes
+    antes = t;
+    const r = texto.getBoundingClientRect();
+    const evita = [[r.left + r.width / 2, r.top + r.height / 2, 120], ...(raton ? [[...raton, 90]] : [])];   // x, y, radio
+    for (const m of vuelan) {
+      const lejos = Math.hypot(m.tx - m.x, m.ty - m.y);
+      if (lejos < 20) destino(m);
+      m.vx += ((m.tx - m.x) / (lejos || 1) * 110 - m.vx) * s * 1.6 + azar(-9, 9);
+      m.vy += ((m.ty - m.y) / (lejos || 1) * 80 - m.vy) * s * 1.6 + azar(-9, 9);
+      for (const [x, y, radio] of evita) {
+        const d = Math.hypot(m.x - x, m.y - y) || 1;
+        if (d < radio) { m.vx += (m.x - x) / d * 500 * s; m.vy += (m.y - y) / d * 500 * s; }
+      }
+      m.x += m.vx * s;
+      m.y += m.vy * s;
+      const giro = Math.max(-22, Math.min(22, m.vx / 5)), ala = [1, .62, .3, .62][Math.floor(t / 110 + m.f) % 4];
+      m.el.style.transform = `translate(${m.x - m.x0}px, ${m.y - m.y0}px) rotate(${giro}deg) scaleX(${ala})`;
+    }
+    requestAnimationFrame(cuadro);
+  };
+  requestAnimationFrame(cuadro);
+}
+
 // el ratón deja un rastro de burbujitas y estrellitas (solo con ratón)
 const BURBUJAS = ['°', '·', '✦', '✧', '⋆', 'o', '*'];
 let last = [0, 0];

@@ -3,7 +3,7 @@
    quedar en blanco (en negro, si está en oscuro); al llegar, los bloques se van
    igual. Por el borde van brillos, los del rastro del ratón (js/main.js), que crecen
    y se apagan a su paso: del color del proyecto al entrar o salir de uno y, en lo
-   demás, de los colores de todos. Si la espera en blanco se alarga, sale el loader (css/style.css).
+   demás, de los colores de todos; de claro a oscuro, blancos y negros. Si la espera en blanco se alarga, sale el loader (css/style.css).
 
    El orden de los bloques dice qué cambia (ORDEN), siempre con el borde roto,
    porque cada uno se adelanta o se atrasa un poco al azar:
@@ -81,7 +81,8 @@ window.dibujo = (() => {
       for (const c of brillos) {
         if (c.p < cola || c.p >= punta) continue;
         const f = Math.sin(Math.PI * ((punta - c.p) / (punta - cola)));   // 1 en mitad de la onda, 0 en los bordes
-        ctx.fillStyle = c.color;
+        // de claro a oscuro, los que van por delante pisan aún el fondo de antes: del color del nuevo
+        ctx.fillStyle = on && d.bg && c.p >= mitad ? d.bg : c.color;
         ctx.font = `${11 + Math.floor(c.s * 20)}px Times, serif`;
         ctx.fillText('··⋆✧✦'[Math.min(4, Math.floor(f * 5))], c.x, c.y);
       }
@@ -152,13 +153,14 @@ window.dibujo = (() => {
       await Promise.race([llega, new Promise((fin) => setTimeout(fin, ESPERA))]);
     },
     destapar: (d) => run(false, d, DESTAPAR),
-    // De claro a oscuro: los bloques salen de donde se toca, ya con el fondo nuevo
+    // De claro a oscuro: los bloques salen de donde se toca, ya con el fondo nuevo, y los brillos,
+    // al contrario de lo que tienen debajo: blancos sobre negro y negros sobre blanco
     modo(boton, cambiar) {
       const root = document.documentElement;
       // el fondo nuevo: se pone el modo, se lee y se quita, sin que llegue a pintarse
       const antes = root.dataset.theme;
       root.dataset.theme = antes === 'dark' ? 'light' : 'dark';
-      const d = { tipo: 'onda', ...centro(boton), bg: rgb('var(--bg)') };
+      const d = { tipo: 'onda', ...centro(boton), bg: rgb('var(--bg)'), brillos: [rgb('var(--fg)')] };
       root.dataset.theme = antes;
       return aqui(d, cambiar);
     },
