@@ -28,24 +28,29 @@ h1, h2 { font-weight: normal; margin: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 header, nav, h1, h2, .back, .tree a, .contact { font-family: var(--times); font-size: clamp(1.15rem, 2.2vw, 1.7rem); }
+/* la cabecera, el menú y «volver»: pequeños y en gris, y del color del texto al pasar por encima;
+   el nombre, siempre del color del texto y algo mayor */
+header, nav, .back { font-size: 1.07rem; color: var(--dim); }
+header a:hover, header button:hover, nav a:hover, .back:hover { color: var(--fg); }
 /* la cabecera: el modo a la izquierda, el nombre en el centro y el idioma a la derecha, con el
    mismo margen que los textos */
-header { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1em; white-space: nowrap; align-items: center; padding: 2rem clamp(1rem, 4vw, 4rem); position: relative; z-index: 2; }
+header { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1em; white-space: nowrap; align-items: center; padding: 1.4rem clamp(1rem, 4vw, 4rem); position: relative; z-index: 2; }
 header > * { grid-row: 1; }
 #theme { grid-column: 1; justify-self: start; }
 header .marca { grid-column: 2; }
 header [hreflang] { grid-column: 3; justify-self: end; }
 .marca { font-family: "New Rocker", var(--times); }
+header .marca { font-size: 1.25rem; color: var(--fg); }
 header button { all: unset; cursor: pointer; }
 /* más sitio para el dedo, sin mover nada: el margen se come el relleno */
-header button, header [hreflang] { padding: .7em; margin: -.7em; }
+header button, header [hreflang] { padding: .9rem; margin: -.9rem; }
+nav a { padding: .7rem .5em; margin: -.7rem -.5em; }
 header button:focus-visible { outline: auto; }
-header button:hover { color: var(--k); }
 header svg { display: block; width: .95em; height: .95em; fill: currentColor; }
 [data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
 /* el menú: todo junto, a la derecha */
 nav, .n-mid { display: flex; justify-content: flex-end; gap: 1.2em; }
-nav { padding: 1.5rem clamp(1rem, 4vw, 4rem); position: relative; z-index: 2; }
+nav { padding: 1.2rem clamp(1rem, 4vw, 4rem); position: relative; z-index: 2; }
 
 /* ── los dibujos. Luces de Navidad: js/main.js mete cada carácter en un <i> y va
    apagando (.off) unos pocos al azar, cada uno por su cuenta ── */

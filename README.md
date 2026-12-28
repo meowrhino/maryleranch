@@ -35,7 +35,7 @@ _headers              la caché, en Cloudflare
   hasta quedar en blanco, y la nueva sale igual. A otra
   página y de claro a oscuro, en onda desde el punto que se toca; al cambiar de idioma, de izquierda a derecha. El loader,
   la mariposa del about (`butterfly`) rompiéndose a saltos, en `css/style.css`.
-- **Cabecera**, igual en todos los tamaños: a la izquierda, un icono (luna o sol) para claro y oscuro; en el centro,
+- **Cabecera**, pequeña y en gris (menos el nombre), igual en todos los tamaños: a la izquierda, un icono (luna o sol) para claro y oscuro; en el centro,
   el nombre; a la derecha, el idioma en el que se está; al pulsarlo, el siguiente. El menú, abajo a la derecha,
   menos en los proyectos, el about y el contacto, que acaban en «volver» (`volver` en `build/paginas.mjs`).
   El blog es una sola página, con los posts en el idioma en que se escriban, pero su cabecera y su menú salen en
