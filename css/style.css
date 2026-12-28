@@ -1,10 +1,15 @@
-/* mary leranch — títulos y botones en Times, el resto en Helvetica; los dibujos, en braille */
+/* mary leranch: su nombre en New Rocker, títulos y botones en Times, el resto en Helvetica;
+   los dibujos, en braille */
 :root { --bg: #fff; --fg: #000; --dim: #888; --faint: #c4c4c4; --c: #00f;
   --times: "Times New Roman", Times, serif;
+  /* el aire: hueco vacío antes y después de lo que se lee, y entre foto y foto */
+  --aire: 35vh; --entre: 18vh;
   --braille: braille, "Segoe UI Symbol", "DejaVu Sans", monospace; }
 /* el braille, con fuente propia: cada sistema lo pinta distinto (manus/fuente-braille.py).
    Un carácter mide 0.7em de ancho; con line-height 1.15, la rejilla del Figma */
 @font-face { font-family: braille; src: url("../fonts/braille.woff2") format("woff2"); font-display: block; }
+/* New Rocker (OFL, fonts/new-rocker-OFL.txt), recortada al alfabeto latino */
+@font-face { font-family: "New Rocker"; src: url("../fonts/new-rocker.woff2") format("woff2"); font-display: swap; }
 [data-theme="dark"] { --bg: #000; --fg: #fff; --faint: #4a4a4a; }
 /* --k: el color del proyecto para la letra. Sobre negro, aclarado: el azul puro no se lee.
    (se calcula donde se define --c: en la página y en cada rama del árbol) */
@@ -14,7 +19,7 @@
 * { box-sizing: border-box; }
 /* el cambio de claro a oscuro, fundido */
 html { transition: background-color .6s, color .6s; }
-html { background: var(--bg); color: var(--fg); font: 15px/1.3 Helvetica, "Helvetica Neue", Arial, sans-serif; }
+html { background: var(--bg); color: var(--fg); font: 15px/1.5 Helvetica, "Helvetica Neue", Arial, sans-serif; }
 body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: hidden; }
 main { flex: 1; position: relative; }
 a { color: inherit; text-decoration: none; }
@@ -24,14 +29,15 @@ h1, h2 { font-weight: normal; margin: 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 header, nav, h1, h2, .back, .tree a, .contact { font-family: var(--times); font-size: clamp(1.15rem, 2.2vw, 1.7rem); }
-header { display: flex; justify-content: center; gap: 3em; white-space: nowrap; padding: 1rem; position: relative; z-index: 2; }
+header { display: flex; justify-content: center; gap: 3em; white-space: nowrap; align-items: baseline; padding: 2rem 1rem; position: relative; z-index: 2; }
+.marca { font-family: "New Rocker", var(--times); }
 header button { all: unset; cursor: pointer; }
 header button:focus-visible { outline: auto; }
 header button:hover { color: var(--k); }
 .langs b { font-weight: normal; color: var(--dim); }
 /* el menú: proyectos a la izquierda, blog a la derecha y lo del centro, en el centro de
    verdad (dos columnas iguales a los lados), con el mismo hueco que la cabecera */
-nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 1rem 2rem; position: relative; z-index: 2; }
+nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 2rem; position: relative; z-index: 2; }
 .n-mid { display: flex; gap: 3em; }
 .n-blog { justify-self: end; }
 
@@ -43,7 +49,9 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 1rem 2rem; po
 .ascii i.off { opacity: .1; }
 
 .stars { position: fixed; inset: 0; width: auto; overflow: hidden; z-index: -1; font-family: braille, "Times New Roman", serif; color: var(--faint); font-size: clamp(13px, 1.9vw, 26px); }
-.bg { position: fixed; inset: 0; width: auto; overflow: hidden; z-index: -1; display: grid; place-content: center; color: var(--faint); opacity: .55; 
+.bg { position: fixed; inset: 0; width: auto; overflow: hidden; z-index: -1; display: grid; place-content: center; color: var(--dim);
+  /* cuantas más filas, más finos los puntos: más tinta para que se vean igual */
+  opacity: min(1, var(--rows) / 75);
   /* un carácter mide 0.7em × 1.15em: el dibujo, entero y lo más grande que quepa en la pantalla */
   font-size: min(calc(100vw / (var(--cols) * .7)), calc(100vh / (var(--rows) * 1.15))); }
 
@@ -56,6 +64,7 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 1rem 2rem; po
 
 /* ── portada y contacto ── */
 .home main, .contact-page main { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; }
+.home .marca { font-size: clamp(2.6rem, 9vw, 8rem); line-height: 1; text-align: center; }
 .contact { font-style: normal; display: flex; flex-direction: column; align-items: center; }
 
 /* ── proyectos: el árbol; cada título en una rama ── */
@@ -67,50 +76,49 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 1rem 2rem; po
 .projects header, .projects nav { position: absolute; left: 0; right: 0; }
 .projects nav { bottom: 0; }
 /* (en pantallas estrechas los títulos bajan un poco para no chocar con la cabecera) */
-.tree ul { list-style: none; margin: 0; padding: 0; position: absolute; inset: max(0px, 3.2rem - 5vw) 0 0; }
+.tree ul { list-style: none; margin: 0; padding: 0; position: absolute; inset: max(0px, 5.2rem - 5vw) 0 0; }
 .tree li { position: absolute; max-width: max(31vw, 9.5em); text-align: center; }
 .tree a { color: var(--k); font-size: clamp(15px, 2.8vw, 36px); }
 .tree a:hover { color: var(--fg); }
 
 /* ── about ── */
-.about main { padding: 1rem clamp(1rem, 1.9vw, 2rem) 2rem; }
-/* el gato, quieto en el centro: el texto le pasa por encima */
-.about .cat { position: fixed; top: 50%; left: 50%; translate: -50% -50%; z-index: -1; color: var(--faint); font-size: clamp(2vh, 3.12vw, 4.7vh); }
-/* (en una pantalla alta no se queda pequeño: crece y lo que sobra se corta por los dos lados) */
-.bio, .cv { max-width: 945px; }
+.about main { padding: var(--aire) clamp(1rem, 4vw, 4rem); }
+.bio, .cv { max-width: 46em; }
+.cv { margin-top: 4rem; }
 .cv h2 { font-size: inherit; color: var(--dim); text-transform: uppercase; }
 .cv ul { margin: 0; padding-left: 1.2em; }
-.about .contact { align-items: flex-start; margin: 4rem 0 2rem; }
+.about .contact { align-items: flex-start; margin: 6rem 0 2rem; }
 .firma { color: var(--dim); font-size: .8rem; margin: 0; }
 .firma a { text-decoration: underline; }
 
 /* ── un proyecto ── */
-.project main { padding: 1rem 4vw 2rem; }
-.project h1 { color: var(--k); margin-bottom: 1rem; }
-/* título y texto a la izquierda; la foto principal a la derecha; la ficha, a todo el ancho y alineada a la derecha */
+.project main { padding: var(--aire) 4vw; }
+.project h1 { color: var(--k); margin-bottom: 2.5rem; }
+/* título y texto a la izquierda; la foto principal, centrada; la ficha, alineada a la derecha */
 .text { max-width: min(100%, 46em); }
 .text a, .sheet a { text-decoration: underline; }
-.sheet { margin: 1.5rem 0 3rem; text-align: right; }
+.sheet { margin: var(--entre) 0; text-align: right; }
 .sheet h2 { font-size: inherit; color: var(--dim); margin-bottom: 1.1em; }
-.writing { max-width: 38em; margin: 5rem auto 0; }
-.back { display: block; text-align: center; margin: 5rem 0 0; }
+.writing { max-width: 38em; margin: var(--entre) auto 0; }
+.back { display: block; text-align: center; margin: var(--entre) 0 0; }
 
-/* la galería: el build le da a cada foto su ancho (--w), su lado (--x) y su solape (--o) */
-.gallery figure { --ww: var(--w); position: relative; margin: var(--o) 0 0 calc((100% - var(--ww)) * var(--x)); width: var(--ww); }
+/* la galería: centradas, enteras en la pantalla (--r, su proporción, del build) y sin pisarse */
+.gallery figure { margin: 0 auto; width: min(100%, 85vh * var(--r, 1.5)); }
+.gallery figure + figure { margin-top: var(--entre); }
+.text + .gallery { margin-top: var(--entre); }
 .gallery img, .gallery video { display: block; width: 100%; height: auto; box-shadow: 0 .5vw 2vw rgb(0 0 0 / .3); }
 /* en gris hasta que llega al centro de la pantalla (o pasa el ratón); sin JS, en color */
 .js .gallery img, .js .gallery video { filter: grayscale(1); transition: filter .9s; }
 .js .gallery figure.on img, .js .gallery figure.on video { filter: none; }
-.gallery figure.on { z-index: 1; }
 @media (hover: hover) {
   .js .gallery figure:hover img, .js .gallery figure:hover video { filter: none; }
-  .gallery figure:hover { z-index: 2; }
 }
 
 /* ── el blog: una columna estrecha en el centro; texto, foto y la fecha en gris ── */
-.blog main { padding: 1rem clamp(1rem, 4vw, 4rem) 3rem; }
+.blog main { padding: var(--aire) clamp(1rem, 4vw, 4rem); }
+.admin main { padding-block: 3rem; }
 .posts { list-style: none; margin: 0 auto; padding: 0; max-width: 560px; }
-.posts li + li { margin-top: 4rem; }
+.posts li + li { margin-top: var(--entre); }
 .posts .empty { color: var(--dim); text-align: center; }
 .posts img { display: block; max-width: 100%; max-height: 80vh; width: auto; height: auto; margin-bottom: 1em; box-shadow: 0 .5vw 2vw rgb(0 0 0 / .3); }
 .posts .d { color: var(--dim); font-family: var(--times); }
@@ -132,10 +140,10 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 1rem 2rem; po
 @keyframes rastro { to { opacity: 0; transform: translateY(-20px) scale(1.5); } }
 
 @media (max-width: 700px) {
-  nav { padding: 1rem; }
+  :root { --aire: 18vh; --entre: 12vh; }
+  nav { padding: 1.5rem 1rem; }
   header { gap: clamp(.7em, 5vw, 2em); }
   .n-mid { gap: 2em; }
-  .gallery figure { --ww: min(100%, calc(var(--w) * 1.3 + 16%)); }
 }
 
 /* ── la transición: la de la casa (css/transicion.css), con el apagón (js/apagon.js) de dibujo.

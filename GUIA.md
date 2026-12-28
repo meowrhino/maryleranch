@@ -121,21 +121,21 @@ texto puedes poner `**negrita**`, `*cursiva*` y `[un enlace](https://…)`.
 
 ### Cambiar el orden de las fotos, o quitar una
 
-En `photos`, el orden es el de la galería: **la primera sale grande, junto al
-texto**. Para cambiar el orden, mueve los números; para quitar una, bórrala de
+En `photos`, el orden es el de la galería: **la primera sale justo
+después del texto, antes de la ficha**. Para cambiar el orden, mueve los números; para quitar una, bórrala de
 la lista (la foto puede quedarse en `img/`, no pasa nada):
 
 ```json
 "photos": ["1", "2", "4", "3", "5"]
 ```
 
-Dónde cae cada foto (a un lado o al otro, más grande o más pequeña) lo decide
-la web, y es siempre igual para cada proyecto.
+Las fotos salen una debajo de otra, centradas y enteras: del tamaño se encarga
+la web.
 
 ### Añadir fotos a un proyecto
 
 1. Pásalas por imgToWeb. **Ojo**: imgToWeb las numera desde el 1. Si el
-   proyecto ya tiene 16 fotos, cámbiales el nombre a 17, 18… antes de subirlas,
+   proyecto ya tiene 6 fotos, cámbiales el nombre a 7, 8… antes de subirlas,
    o pasa por imgToWeb **todas** las fotos del proyecto otra vez (en el orden
    que quieras) y súbelas todas, sustituyendo las de antes.
 2. Súbelas a su carpeta `img/`.
@@ -169,12 +169,12 @@ que salen en el árbol (el primero, en la rama de arriba).
 
 ### El dibujo de fondo de un proyecto
 
-Si no le pones nada, cada proyecto lleva de fondo las mariposas. Para que
-lleve el suyo, crea en su carpeta un archivo `background.txt` y pega dentro un
-dibujo de texto: de [imgToBraille](https://meowrhino.github.io/imgToBraille/)
+Cada proyecto lleva el suyo, en el archivo `background.txt` de su carpeta. Para
+cambiarlo, borra lo que hay y pega dentro otro dibujo de texto: de [imgToBraille](https://meowrhino.github.io/imgToBraille/)
 (convierte una imagen en braille), de
 [emojicombos](https://emojicombos.com/ascii-art) o hecho a mano. Sale entero,
-centrado y lo más grande que quepa.
+centrado y lo más grande que quepa. Si un proyecto no tiene ese archivo, salen
+las mariposas.
 
 ### Cambiar el about, tu email, tu Instagram o la tienda
 
@@ -203,7 +203,8 @@ queda lo que eligió.
 2. **La carpeta**: en VS Code, **copia la carpeta de otro proyecto** (por
    ejemplo `projects/bloody-mary/`: clic derecho → Copy, y Paste sobre
    `projects/`) y cámbiale el nombre a `nuevo-proyecto`.
-3. **Las fotos**: borra las de su `img/` y arrastra ahí las del zip.
+3. **Las fotos**: borra las de su `img/` y arrastra ahí las del zip. Cambia
+   también su `background.txt` (el dibujo de fondo), o bórralo.
 4. **Los textos**: abre su `project.json` y cámbialo (abajo, uno mínimo).
 5. **Que salga**: en `data/site.json`, añade `"nuevo-proyecto"` a `projects`,
    donde quieras que salga.

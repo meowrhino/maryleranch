@@ -68,7 +68,7 @@ ${ogUrl ? `<meta property="og:image" content="${ogUrl}">\n<meta name="twitter:ca
 </head>
 <body class="${cls}">
 <header>
-${cls === 'home' ? '' : `<a href="${to('')}">${esc(site.title)}</a>`}
+${cls === 'home' ? '' : `<a class="marca" href="${to('')}">${esc(site.title)}</a>`}
 <button type="button" id="theme">light/dark</button>
 <span class="langs">${site.langs.map((l) => (l === lang ? `<b>${langLabel(l)}</b>` : `<a href="${link(langPath(l) + (oneLang ? '' : url))}" hreflang="${l}">${langLabel(l)}</a>`)).join('/')}</span>
 </header>

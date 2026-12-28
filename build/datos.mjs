@@ -9,7 +9,7 @@
 // puede estar a medias: no se pinta.
 import { leerJSON, validar } from './validar.mjs';
 
-const DRAWINGS = ['wings', 'ornament', 'cat', 'vine', 'lily', 'butterflies'];
+const DRAWINGS = ['wings', 'ornament', 'vine', 'sparkle', 'butterflies'];
 // las carpetas que ya usa la web en dist/: un proyecto no se puede llamar así
 const RESERVED = ['proyectos', 'about', 'contact', 'blog', 'admin', 'login', 'api', 'media', 'css', 'js', 'fonts', 'og', 'img', 'projects', '404'];
 

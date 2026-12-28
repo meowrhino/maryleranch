@@ -98,14 +98,13 @@ export function paginas(data, { version = (f) => f, noindex = true, og = false, 
   for (const lang of site.langs) {
     add({ lang, url: '', cls: 'home', body: () => `${stars('home')}
 ${wings(drawings.wings)}
-<h1>${esc(site.title)}</h1>` });
+<h1 class="marca">${esc(site.title)}</h1>` });
 
     const title = L(site.menu.projects, lang);
     add({ lang, url: 'proyectos/', cls: 'projects', title, body: ({ to }) => `<h1 class="sr">${esc(title)}</h1>
 ${tree(w, to)}` });
 
-    add({ lang, url: 'about/', cls: 'about', title: L(site.menu.about, lang), description: summary(L(about.text, lang)?.[0]), body: () => `${ascii(drawings.cat, 'cat')}
-<h1 class="sr">${esc(site.title)}</h1>
+    add({ lang, url: 'about/', cls: 'about', title: L(site.menu.about, lang), description: summary(L(about.text, lang)?.[0]), body: () => `<h1 class="sr">${esc(site.title)}</h1>
 <div class="bio">
 ${paras(L(about.text, lang))}
 </div>
@@ -150,6 +149,6 @@ ${list(rel, true)}
   // una dirección que no existe: 404, no la portada. Se sirve en cualquier dirección,
   // así que sus enlaces van desde la raíz de la web
   pages.push({ path: '404.html', hidden: true, html: () => molde(w, { lang: site.lang, url: '', root, cls: 'contact-page', title: '404', hidden: true,
-    body: () => `${ascii(drawings.lily, 'bg')}\n<h1>404</h1>` }) });
+    body: () => `${ascii(drawings.sparkle, 'bg')}\n<h1>404</h1>` }) });
   return pages;
 }
