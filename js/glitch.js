@@ -1,7 +1,8 @@
 /* El dibujo de la transición (js/transicion.js, la de la casa, lo usa si está):
    el glitch. Al irse, la página se borra a bloques, del color del fondo, hasta
    quedar en blanco (en negro, si está en oscuro); al llegar, los bloques se van
-   igual. Si la espera en blanco se alarga, sale el loader (css/style.css).
+   igual. El borde de la onda va encendido, del color del proyecto: cada bloque pasa
+   por él antes de quedarse en blanco o de irse. Si la espera en blanco se alarga, sale el loader (css/style.css).
 
    El orden de los bloques dice qué cambia (ORDEN), siempre con el borde roto,
    porque cada uno se adelanta o se atrasa un poco al azar:
@@ -11,6 +12,7 @@
 window.dibujo = (() => {
   const W = 16, H = 32;                 // px de un bloque
   const TAPAR = 900, DESTAPAR = 1100;   // ms
+  const FILO = 0.16;                    // qué parte de ese tiempo está encendido un bloque
 
   const veil = document.createElement('canvas');
   veil.className = 'veil';
@@ -38,25 +40,31 @@ window.dibujo = (() => {
   }
 
   // se ponen (on) o se quitan todos los bloques, en `ms`. `d`, los datos: tipo (de ORDEN),
-  // x e y (de dónde sale la onda) y bg (el fondo, si no es el de ahora)
+  // x e y (de dónde sale la onda) bg (el fondo, si no es el de ahora)
+  // y carga (el color del borde; sin él, no hay borde)
   function run(on, d, ms) {
     encendido = true;
     const n = size(), cuando = ORDEN[d.tipo];
     const turno = Array.from({ length: n }, (_, i) => cuando((i % cols) * W, Math.floor(i / cols) * H, d));
     const order = [...turno.keys()].sort((a, b) => turno[a] - turno[b]);
-    ctx.fillStyle = d.bg || rgb('var(--bg)');
+    const fondo = d.bg || rgb('var(--bg)'), filo = d.carga ? FILO : 0;
+    ctx.fillStyle = fondo;
     // quitar empieza con todo tapado, en el mismo instante en que se quita .tapada
     if (!on) ctx.fillRect(0, 0, innerWidth, innerHeight);
-    let done = 0;
+    const pinta = (i, color) => {   // sin color, lo quita
+      const bloque = [(i % cols) * W, Math.floor(i / cols) * H, W, H];
+      ctx.fillStyle = color;
+      if (color) ctx.fillRect(...bloque); else ctx.clearRect(...bloque);
+    };
+    // cuántos bloques tocan ya: despacio, deprisa, despacio
+    const hasta = (t) => { t = Math.max(0, Math.min(1, t)); return Math.round(n * t * t * (3 - 2 * t)); };
+    let lit = 0, done = 0;   // encendidos y acabados: los segundos van detrás, a FILO de distancia
     const t0 = performance.now();
     return new Promise((end) => {
       const frame = (now) => {
-        const t = Math.max(0, Math.min(1, (now - t0) / ms));
-        const upto = Math.round(n * t * t * (3 - 2 * t));   // despacio, deprisa, despacio
-        for (; done < upto; done++) {
-          const x = (order[done] % cols) * W, y = Math.floor(order[done] / cols) * H;
-          if (on) ctx.fillRect(x, y, W, H); else ctx.clearRect(x, y, W, H);
-        }
+        const t = (now - t0) / ms;
+        if (filo) for (const a = hasta(t / (1 - filo)); lit < a; lit++) pinta(order[lit], d.carga);
+        for (const b = hasta((t - filo) / (1 - filo)); done < b; done++) pinta(order[done], on ? fondo : null);
         if (t < 1) return requestAnimationFrame(frame);
         if (!on) { veil.width = veil.height = 0; encendido = false; }   // sin nada que tapar, el canvas no ocupa memoria
         end();
@@ -79,7 +87,7 @@ window.dibujo = (() => {
   }
 
   return {
-    // `carga` es el color del loader: el de adonde se va (el del proyecto, si se pulsa en el
+    // `carga` es el color del borde y del loader: el de adonde se va (el del proyecto, si se pulsa en el
     // árbol; si no, el de esta página)
     datos: (de, a, enlace) => ({
       carga: rgb(enlace ? getComputedStyle(enlace).getPropertyValue('--k') : 'var(--k)'),

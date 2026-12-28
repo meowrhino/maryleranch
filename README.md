@@ -30,7 +30,8 @@ _headers              la caché, en Cloudflare
 - **Luces**: `js/main.js` mete cada carácter de cada dibujo en un `<i>` y cada 150 ms apaga unos pocos al azar
   (`.ascii i.off`), que vuelven al rato. Cada uno va por su cuenta; sin JS, el dibujo se ve quieto.
 - **Transición**: la de la casa (`css/transicion.css`, `js/transicion.js`, copiados de almarbra) con su dibujo,
-  el **glitch** (`js/glitch.js`): la página se borra a bloques hasta quedar en blanco y la nueva sale igual. A otra
+  el **glitch** (`js/glitch.js`): la página se borra a bloques, con el borde encendido del color del proyecto,
+  hasta quedar en blanco, y la nueva sale igual. A otra
   página y de claro a oscuro, en onda desde el punto que se toca; al cambiar de idioma, de izquierda a derecha. El loader,
   la mariposa del about (`butterfly`) rompiéndose a saltos, en `css/style.css`. Para comparar loaders y velocidades,
   `manus/prueba/`, que sale en `/prueba/` (no va en la copia de Mary).
