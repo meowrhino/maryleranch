@@ -43,7 +43,7 @@ window.dibujo = (() => {
   const curva = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 
   let encendido = false;   // el canvas tapa algo, o está en ello
-  let cambiando = false;   // de claro a oscuro: no se atiende ningún clic hasta que acabe
+  let cambiando = false;   // un cambio sin salir de la página (aqui): no se atiende ningún clic hasta que acabe
 
   // se ponen (on) o se quitan todos los bloques, en `ms`. `d`, los datos: tipo (de ORDEN),
   // x e y (de dónde sale la onda), bg (el fondo, si no es el de ahora) y carga (el color de los
@@ -88,6 +88,17 @@ window.dibujo = (() => {
     });
   }
 
+  // Un cambio sin salir de la página: se tapa, `cambiar()` y se destapa. A media transición
+  // entre páginas, cambia sin dibujo.
+  async function aqui(d, cambiar) {
+    if (encendido || document.documentElement.classList.contains('tapada')) return cambiar();
+    cambiando = true;
+    await run(true, d, TAPAR);
+    cambiar();
+    await run(false, d, DESTAPAR);
+    cambiando = false;
+  }
+
   // dónde se ha tocado, en el último clic; null si ha sido con el teclado (detail, 0)
   let toque = null;
   document.addEventListener('click', (e) => {
@@ -124,22 +135,17 @@ window.dibujo = (() => {
       await Promise.race([llega, new Promise((fin) => setTimeout(fin, ESPERA))]);
     },
     destapar: (d) => run(false, d, DESTAPAR),
-    // De claro a oscuro sin cambiar de página: los bloques salen de donde se toca con el fondo nuevo y,
-    // con todo tapado, `cambiar()` lo pone de verdad. A media transición entre páginas, cambia
-    // sin dibujo.
-    async modo(boton, cambiar) {
+    // De claro a oscuro: los bloques salen de donde se toca, ya con el fondo nuevo
+    modo(boton, cambiar) {
       const root = document.documentElement;
-      if (encendido || root.classList.contains('tapada')) return cambiar();
       // el fondo nuevo: se pone el modo, se lee y se quita, sin que llegue a pintarse
       const antes = root.dataset.theme;
       root.dataset.theme = antes === 'dark' ? 'light' : 'dark';
       const d = { tipo: 'onda', ...centro(boton), bg: rgb('var(--bg)') };
       root.dataset.theme = antes;
-      cambiando = true;
-      await run(true, d, TAPAR);
-      cambiar();
-      await run(false, d, DESTAPAR);
-      cambiando = false;
+      return aqui(d, cambiar);
     },
+    // El idioma en una página que es la misma para todos (el blog)
+    idioma: (cambiar) => aqui({ tipo: 'idioma', carga: rgb('var(--k)') }, cambiar),
   };
 })();

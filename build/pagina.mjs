@@ -31,7 +31,8 @@ else{vt?.ready.catch(()=>{});vt?.skipTransition();done(null)}},{once:true})):Pro
       cls          la clase del <body>
       title, description, color, og    lo suyo; si faltan, lo de la web
       hidden       noindex y fuera del sitemap
-      oneLang      sin idiomas (el blog): los de arriba llevan a la portada de cada uno
+      oneLang      una sola página para todos los idiomas (el blog, el 404): lleva dentro la cabecera
+                   y el menú de los demás, y js/main.js pone los del último idioma en que se estuvo
       root         la raíz de la web, para una que se sirve en cualquier dirección (el 404);
                    sin ella, sus enlaces son relativos
       body(ctx)    lo de dentro de <main>. ctx: rel (la raíz, para fotos y scripts) y
@@ -41,13 +42,29 @@ export function molde(w, { lang, url, cls, title, description, color, og, hidden
   const depth = (langPath(lang) + url).split('/').filter(Boolean).length;
   const rel = w.preview ? './' : root ?? ('../'.repeat(depth) || './');
   const link = (path) => (w.preview ? `?p=/${path}` : rel + path);
-  const to = (u) => link(langPath(lang) + u);
+  const en = (l) => (u) => link(langPath(l) + u);   // la dirección de una página en el idioma `l`
+  const to = en(lang);
   const asset = (f) => rel + w.version(f);
   const abs = (l) => `${site.url}/${langPath(l)}${url}`;
-  const menu = (k) => esc(L(site.menu[k], lang));
   const c = color || site.color;
-  // el idioma en el que se está; al pulsarlo, el siguiente
-  const next = site.langs[(site.langs.indexOf(lang) + 1) % site.langs.length];
+  const header = (l) => {
+    // el idioma en el que se está; al pulsarlo, el siguiente
+    const next = site.langs[(site.langs.indexOf(l) + 1) % site.langs.length];
+    return `${cls === 'home' ? '' : `<a class="marca" href="${en(l)('')}">${esc(site.title)}</a>`}
+<button type="button" id="theme" aria-label="${MODO[l] || MODO.es}">${ICONS}</button>
+${next === l ? '' : `<a href="${en(next)(oneLang ? '' : url)}" hreflang="${next}" aria-label="${langLabel(l)} → ${langLabel(next)}">${langLabel(l)}</a>`}`;
+  };
+  const nav = (l) => {
+    const menu = (k) => esc(L(site.menu[k], l));
+    return `<a class="n-projects" href="${en(l)('proyectos/')}">${menu('projects')}</a>
+<span class="n-mid">
+<a class="n-about" href="${en(l)('about/')}">${menu('about')}</a>
+<a class="n-contact" href="${en(l)('contact/')}">${menu('contact')}</a>
+${site.shop ? `<a class="n-shop" href="${esc(site.shop)}" target="_blank" rel="noopener">${menu('shop')}</a>` : ''}
+</span>
+<a class="n-blog" href="${link('blog/')}">${menu('blog')}</a>`;
+  };
+  const idiomas = oneLang && JSON.stringify(Object.fromEntries(site.langs.map((l) => [l, { header: header(l), nav: nav(l) }]))).replaceAll('<', '\\u003c');
   const fullTitle = title ? `${title} · ${site.title}` : site.title;
   const desc = description || L(site.description, lang);
   const ogUrl = og && w.og ? `${site.url ? `${site.url}/` : rel}og/${og}.jpg` : '';
@@ -72,22 +89,15 @@ ${ogUrl ? `<meta property="og:image" content="${ogUrl}">\n<meta name="twitter:ca
 </head>
 <body class="${cls}">
 <header>
-${cls === 'home' ? '' : `<a class="marca" href="${to('')}">${esc(site.title)}</a>`}
-<button type="button" id="theme" aria-label="${MODO[lang] || MODO.es}">${ICONS}</button>
-${next === lang ? '' : `<a href="${link(langPath(next) + (oneLang ? '' : url))}" hreflang="${next}" aria-label="${langLabel(lang)} → ${langLabel(next)}">${langLabel(lang)}</a>`}
+${header(lang)}
 </header>
 <main>
 ${body({ rel, to, asset })}
 </main>
 <nav>
-<a class="n-projects" href="${to('proyectos/')}">${menu('projects')}</a>
-<span class="n-mid">
-<a class="n-about" href="${to('about/')}">${menu('about')}</a>
-<a class="n-contact" href="${to('contact/')}">${menu('contact')}</a>
-${site.shop ? `<a class="n-shop" href="${esc(site.shop)}" target="_blank" rel="noopener">${menu('shop')}</a>` : ''}
-</span>
-<a class="n-blog" href="${link('blog/')}">${menu('blog')}</a>
+${nav(lang)}
 </nav>
+${idiomas ? `<script type="application/json" id="idiomas">${idiomas}</script>` : ''}
 <script src="${asset('js/glitch.js')}" defer></script>
 <script src="${asset('js/transicion.js')}" defer></script>
 <script src="${asset('js/main.js')}" defer></script>

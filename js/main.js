@@ -1,11 +1,44 @@
 // Lo poco que hace falta en el navegador. Sin esto la web se lee igual.
 const root = document.documentElement;
 
-// claro / oscuro, con su transición (js/glitch.js)
-document.getElementById('theme')?.addEventListener('click', (e) => window.dibujo.modo(e.currentTarget, () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-}));
+// El idioma. Cada página apunta el suyo; el blog y el 404, que son los mismos para todos, ponen
+// la cabecera y el menú del último en que se estuvo (vienen en #idiomas, build/pagina.mjs), y
+// ahí el botón del idioma los cambia sin salir de la página.
+const header = document.querySelector('header'), nav = document.querySelector('nav');
+const idiomas = JSON.parse(document.getElementById('idiomas')?.textContent || 'null');
+const guarda = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const guardado = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+function pon(lang) {
+  for (const [el, html] of [[header, idiomas[lang].header], [nav, idiomas[lang].nav]]) { el.innerHTML = html; el.lang = lang; }
+}
+function recuerda() {
+  if (!idiomas) guarda('lang', root.lang);
+  else if (Object.hasOwn(idiomas, guardado('lang'))) pon(guardado('lang'));
+}
+recuerda();
+// con atrás, el navegador puede devolver la página tal como se dejó: se pone al día, y el tema también
+addEventListener('pageshow', (e) => {
+  if (!e.persisted) return;
+  root.dataset.theme = guardado('theme') || root.dataset.theme;
+  recuerda();
+});
+
+header.addEventListener('click', (e) => {
+  // claro / oscuro, con su transición (js/glitch.js)
+  const tema = e.target.closest('#theme');
+  if (tema) window.dibujo.modo(tema, () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    guarda('theme', root.dataset.theme);
+  });
+  const otro = idiomas && e.target.closest('a[hreflang]')?.hreflang;
+  if (!otro || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();   // y js/transicion.js no se va
+  window.dibujo.idioma(() => {
+    pon(otro);
+    guarda('lang', otro);
+    header.querySelector('a[hreflang]').focus({ preventScroll: true });   // el botón es otro: que el teclado siga ahí
+  });
+});
 
 // Los dibujos, como luces de Navidad: cada carácter va en su <i> y es una bombilla.
 // Casi todas están quietas; cada poco se apagan unas cuantas al azar y al rato vuelven

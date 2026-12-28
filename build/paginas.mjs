@@ -132,7 +132,7 @@ ${contact(w, lang)}` });
       description: L(p.description, lang) || summary(L(p.text, lang)?.[0]), body: (ctx) => project(w, p, lang, ctx) });
   }
 
-  // El blog: una sola página, sin idiomas. Aquí salen los posts de ejemplo; en Cloudflare, el
+  // El blog: una sola página para todos los idiomas, con los posts en el que se escriban. Aquí salen los posts de ejemplo; en Cloudflare, el
   // Worker (worker/index.mjs) cambia lo de dentro de <ol class="posts"> por los de verdad.
   // /admin/ y /login/ son suyas: fuera de Cloudflare no hacen nada.
   const one = { lang: site.lang, oneLang: true };
@@ -160,7 +160,7 @@ ${list(rel, true)}
 
   // una dirección que no existe: 404, no la portada. Se sirve en cualquier dirección,
   // así que sus enlaces van desde la raíz de la web
-  pages.push({ path: '404.html', hidden: true, html: () => molde(w, { lang: site.lang, url: '', root, cls: 'contact-page', title: '404', hidden: true,
+  pages.push({ path: '404.html', hidden: true, html: () => molde(w, { lang: site.lang, url: '', root, cls: 'contact-page', title: '404', hidden: true, oneLang: true,
     body: () => `${ascii(drawings.sparkle, 'bg')}\n<h1>404</h1>` }) });
   return pages;
 }

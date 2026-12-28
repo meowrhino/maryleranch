@@ -36,6 +36,8 @@ _headers              la caché, en Cloudflare
   la mariposa del about (`butterfly`) rompiéndose a saltos, en `css/style.css`. Para comparar mariposas, velocidades y bordes,
   `manus/prueba/`, que sale en `/prueba/` (no va en la copia de Mary).
 - **Cabecera**: un icono (luna o sol) para claro y oscuro, y el idioma en el que se está; al pulsarlo, el siguiente.
+  El blog es una sola página, con los posts en el idioma en que se escriban, pero su cabecera y su menú salen en
+  el último idioma en que se estuvo (`localStorage`, `js/main.js`); el tema, igual en toda la web.
 - **Aire**: `--aire` (arriba y abajo de lo que se lee, como en estructuras3000) y `--entre` (entre foto y foto),
   al principio de `css/style.css`; en el móvil, menos.
 - **Galería**: una foto debajo de otra, centradas: las apaisadas, de lado a lado; las verticales, enteras (85 % del alto);
