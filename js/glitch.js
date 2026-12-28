@@ -11,7 +11,7 @@
      idioma   de izquierda a derecha, como se lee */
 window.dibujo = (() => {
   const W = 16, H = 32;                 // px de un bloque
-  const TAPAR = 900, DESTAPAR = 1100;   // ms
+  const TAPAR = 700, DESTAPAR = 900;    // ms
   const FILO = 0.3;                     // qué parte de ese tiempo dura un brillo
   const ESPERA = 2500;                  // ms que se espera, como mucho, a que llegue la página nueva
 

@@ -83,8 +83,8 @@ fs.rmSync(DIST, { recursive: true, force: true });
 // _headers, la caché: solo lo lee Cloudflare
 for (const f of ['css', 'js', 'fonts', '_headers', ...projects.map((p) => `projects/${p.slug}/img`)]) fs.cpSync(at(f), path.join(DIST, f), { recursive: true });
 for (const [from, to] of derived) fs.cpSync(from, path.join(DIST, to));
-// la página para elegir la transición, en /prueba/; manus/ no va en la copia de Mary
-if (fs.existsSync(at('manus/prueba'))) fs.cpSync(at('manus/prueba'), path.join(DIST, 'prueba'), { recursive: true });
+// la página para elegir el color de la transición, en /prueba2/; manus/ no va en la copia de Mary
+if (fs.existsSync(at('manus/prueba2'))) fs.cpSync(at('manus/prueba2'), path.join(DIST, 'prueba2'), { recursive: true });
 write('.nojekyll', '');
 
 // en la Action de meowrhino/maryleranch se publica en github.io/<repo>/, sin indexar
