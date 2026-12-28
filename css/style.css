@@ -164,13 +164,22 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 2rem; positio
 }
 
 /* ── la transición: la de la casa (css/transicion.css), con el glitch (js/glitch.js) de dibujo ── */
-/* el loader: si la espera en blanco pasa de medio segundo, una mariposa que aletea (la de
-   assets/ascii/butterfly.txt), del color de adonde se va */
-:root { --carga-anim: aletear .32s steps(4) .5s infinite alternate; }
+/* el loader: si la espera en blanco pasa de medio segundo, una mariposa que se rompe a saltos (la
+   de assets/ascii/butterfly.txt), del color de adonde se va */
+:root { --carga-anim: romper 1.4s steps(1) .5s infinite; }
 .tapada body::after, .cargando body::after {
   content: "⢻⠙⠢⡀⠀⠀⠀⠀⠀⠀⠤⡲⠫⣹\a ⠈⣣⠀⢌⢂⠀⠀⠀⣰⠎⠁⠀⠀⡌\a ⠀⡧⡀⠀⠹⣇⠀⣰⠃⠀⠀⠀⠘⠐\a ⠀⠈⡘⡦⣀⠈⢶⠓⠂⠀⢀⣠⣖⡁\a ⠀⠀⢣⠀⠀⠀⢨⡀⠀⠀⠀⠀⢰⠹\a ⠀⠀⠀⠳⣄⠀⡆⠘⢆⠀⠀⠀⢀⡆\a ⠀⠀⠀⠀⠘⠛⠀⠀⠈⠙⠦⠴⠃⠀";
   width: max-content; height: auto; background: none; color: var(--carga, var(--k));
   font: 12px/1.15 var(--braille); white-space: pre;
 }
 .tapando body::after { content: none; }
-@keyframes aletear { to { scale: .25 1; } }
+/* con transform: translate ya la usa la de la casa para centrarla */
+@keyframes romper {
+  0%, 44%, 100% { transform: none; clip-path: none; }
+  48% { transform: translateX(9px); clip-path: inset(0 0 55% 0); }
+  54% { transform: translateX(-9px); clip-path: inset(45% 0 0 0); }
+  60% { transform: none; clip-path: none; }
+  68% { transform: translateX(-5px); clip-path: inset(30% 0 30% 0); }
+  74% { transform: translateX(12px); clip-path: inset(0 0 70% 0); }
+  80% { transform: none; clip-path: none; }
+}

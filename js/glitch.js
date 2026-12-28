@@ -5,12 +5,12 @@
 
    El orden de los bloques dice qué cambia (ORDEN), siempre con el borde roto,
    porque cada uno se adelanta o se atrasa un poco al azar:
-     onda     de donde se ha pulsado hacia fuera: a otra página y al cambiar de
+     onda     del punto que se ha tocado hacia fuera: a otra página y al cambiar de
               claro a oscuro, que no cambia de página (lo llama js/main.js)
      idioma   de izquierda a derecha, como se lee */
 window.dibujo = (() => {
   const W = 16, H = 32;                 // px de un bloque
-  const TAPAR = 450, DESTAPAR = 600;    // ms
+  const TAPAR = 900, DESTAPAR = 1100;   // ms
 
   const veil = document.createElement('canvas');
   veil.className = 'veil';
@@ -65,9 +65,15 @@ window.dibujo = (() => {
     });
   }
 
-  // el centro de lo que se ha pulsado; con atrás y adelante, el de la pantalla
+  // dónde se ha tocado, en el último clic; null si ha sido con el teclado (detail, 0)
+  let toque = null;
+  document.addEventListener('click', (e) => { toque = e.detail ? { x: e.clientX, y: e.clientY } : null; }, true);
+
+  // de dónde sale la onda: de donde se ha tocado; con el teclado, del centro de lo pulsado (`el`);
+  // con atrás y adelante (sin `el`), del centro de la pantalla
   function centro(el) {
     if (!el) return { x: innerWidth / 2, y: innerHeight / 2 };
+    if (toque) return toque;
     const r = el.getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   }
@@ -82,7 +88,7 @@ window.dibujo = (() => {
     }),
     tapar: (d) => run(true, d, TAPAR),
     destapar: (d) => run(false, d, DESTAPAR),
-    // De claro a oscuro sin cambiar de página: los bloques salen del botón con el fondo nuevo y,
+    // De claro a oscuro sin cambiar de página: los bloques salen de donde se toca con el fondo nuevo y,
     // con todo tapado, `cambiar()` lo pone de verdad. A media transición entre páginas, cambia
     // sin dibujo.
     async modo(boton, cambiar) {
