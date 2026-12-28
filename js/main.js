@@ -1,11 +1,11 @@
 // Lo poco que hace falta en el navegador. Sin esto la web se lee igual.
 const root = document.documentElement;
 
-// claro / oscuro
-document.getElementById('theme')?.addEventListener('click', () => {
+// claro / oscuro, con su transición (js/apagon.js)
+document.getElementById('theme')?.addEventListener('click', (e) => window.dibujo.modo(e.currentTarget, () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-});
+}));
 
 // Los dibujos, como luces de Navidad: cada carácter va en su <i> y es una bombilla.
 // Casi todas están quietas; cada poco se apagan unas cuantas al azar y al rato vuelven

@@ -7,21 +7,20 @@ import { molde } from './pagina.mjs';
 
 // Las ramas del árbol: dónde cae el título de cada proyecto, en orden. Cinco por
 // dibujo; con más proyectos el dibujo se repite hacia abajo y las ramas con él.
-// [lado al que se agarra, «top» en vw] (el dibujo mide lo que mide el ancho).
-const BRANCHES = [['left:6.5%', 7.8], ['right:2.2%', 34.5], ['left:4.5%', 63.3], ['right:3.4%', 86.6], ['left:28.4%', 112.5]];
-// el tamaño de letra del árbol (vw). Pasa al CSS (--tf) con el alto del dibujo (--oh):
-// aquí está el único sitio donde se cambia
-const TREE_FONT = 3.13;
+// [lado al que se agarra, «top»], en % del ancho del dibujo (--u, en css/style.css).
+const BRANCHES = [['left:6.5%', 18.6], ['right:2.2%', 44.6], ['left:4.5%', 72.5], ['right:3.4%', 95.2], ['left:28.4%', 120.3]];
 
 function tree({ projects, drawings, site }, to) {
-  const height = drawings.ornament.split('\n').length * 1.15 * TREE_FONT;   // filas × line-height × letra
+  const rows = drawings.ornament.split('\n');
+  const font = 100 / (rows[0].length * 0.7);     // un carácter mide 0.7em × 1.15em: el dibujo, a todo el ancho
+  const height = rows.length * 1.15 * font;
   const copies = Math.max(1, Math.ceil(projects.length / BRANCHES.length));
   const branch = (i) => {
     const [side, top] = BRANCHES[i % BRANCHES.length];
-    return `${side};top:${(top + Math.floor(i / BRANCHES.length) * height).toFixed(1)}vw`;
+    return `${side};top:calc(${(top + Math.floor(i / BRANCHES.length) * height).toFixed(1)} * var(--u))`;
   };
-  return `<div class="tree" style="--copies:${copies};--tf:${TREE_FONT}vw;--oh:${height.toFixed(2)}vw">
-${ascii(Array(copies + 1).fill(drawings.ornament).join('\n'), 'ornament')}
+  return `<div class="tree" style="--tf:${font.toFixed(3)};--h:${(copies * height).toFixed(2)}">
+${ascii(Array(copies).fill(drawings.ornament).join('\n'), 'ornament')}
 <ul>
 ${projects.map((p, i) => `<li style="${branch(i)};--c:${p.color || site.color}"><a href="${to(`${p.slug}/`)}">${esc(p.title)}</a></li>`).join('\n')}
 </ul>
@@ -58,7 +57,9 @@ ${p.credits?.length ? `<p>${p.credits.map(credit).join('<br>')}</p>` : ''}
 function project(w, p, lang, { rel, to }) {
   const { L, site, drawings } = w;
   const [first, ...others] = gallery(p, { rel, resized: w.resized });
-  const writing = L(p.writing, lang);
+  // el poema del principio, a la izquierda; desde el primer párrafo, a la derecha
+  const writing = L(p.writing, lang) || [], prose = writing.findIndex((t) => typeof t === 'string');
+  const parts = prose > 0 ? [writing.slice(0, prose), writing.slice(prose)] : [writing];
   return `${ascii(p.background ?? drawings.butterflies, 'bg')}
 <h1>${esc(p.title)}</h1>
 <div class="text">
@@ -71,7 +72,7 @@ ${sheet(w, p, lang)}
 <div class="gallery">
 ${others.join('\n')}
 </div>
-${writing?.length ? `<div class="text writing">\n${paras(writing)}\n</div>` : ''}
+${writing.length ? `<div class="writing">\n${parts.map((t) => `<div class="text">\n${paras(t)}\n</div>`).join('\n')}\n</div>` : ''}
 <a class="back" href="${to('proyectos/')}">${esc(L(site.menu.back, lang))}</a>`;
 }
 
@@ -105,10 +106,15 @@ ${wings(drawings.wings)}
 ${tree(w, to)}` });
 
     add({ lang, url: 'about/', cls: 'about', title: L(site.menu.about, lang), description: summary(L(about.text, lang)?.[0]), body: () => `<h1 class="sr">${esc(site.title)}</h1>
+<div class="cols">
 <div class="bio">
 ${paras(L(about.text, lang))}
+${ascii(drawings.butterflies, 'adorno')}
 </div>
+<div>
 ${cv(w, lang)}
+</div>
+</div>
 ${contact(w, lang)}
 <p class="firma">web: <a href="https://meowrhino.studio" target="_blank" rel="noopener">meowrhino.studio</a></p>` });
 

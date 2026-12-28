@@ -17,8 +17,6 @@
 [data-theme="dark"], [data-theme="dark"] .tree li { --k: color-mix(in srgb, var(--c) 50%, #fff); }
 
 * { box-sizing: border-box; }
-/* el cambio de claro a oscuro, fundido */
-html { transition: background-color .6s, color .6s; }
 html { background: var(--bg); color: var(--fg); font: 15px/1.5 Helvetica, "Helvetica Neue", Arial, sans-serif; }
 body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-x: hidden; }
 main { flex: 1; position: relative; }
@@ -68,23 +66,32 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 2rem; positio
 .contact { font-style: normal; display: flex; flex-direction: column; align-items: center; }
 
 /* ── proyectos: el árbol; cada título en una rama ── */
-/* el dibujo mide --oh de alto y se repite cada cinco proyectos (--copies); los dos, del build (TREE_FONT) */
-.tree { position: relative; height: calc(var(--copies) * var(--oh) - 5vw); min-height: 100vh; min-height: 100dvh; overflow: hidden; }
-.tree .ascii { position: absolute; left: 0; top: -11.4vw; font-size: var(--tf); }
-/* la cabecera y el menú van encima del árbol, sin fondo: el dibujo pasa por detrás */
-.projects { position: relative; }
-.projects header, .projects nav { position: absolute; left: 0; right: 0; }
-.projects nav { bottom: 0; }
-/* (en pantallas estrechas los títulos bajan un poco para no chocar con la cabecera) */
-.tree ul { list-style: none; margin: 0; padding: 0; position: absolute; inset: max(0px, 5.2rem - 5vw) 0 0; }
+/* --u es el 1 % del ancho del dibujo: con él se miden la letra (--tf), el alto (--h) y las ramas,
+   que vienen del build. Se repite cada cinco proyectos */
+.tree { --u: .8vw; position: relative; width: calc(100 * var(--u)); height: calc(var(--h) * var(--u)); margin: 5vh auto 14vh; }
+.tree .ascii { position: absolute; left: 0; top: 0; color: var(--faint); font-size: calc(var(--tf) * var(--u)); }
+.tree ul { list-style: none; margin: 0; padding: 0; }
 .tree li { position: absolute; max-width: max(31vw, 9.5em); text-align: center; }
-.tree a { color: var(--k); font-size: clamp(15px, 2.8vw, 36px); }
+/* un halo del color del fondo borra los puntos de alrededor de las letras */
+.tree a { --h1: 0 0 .22em var(--bg); color: var(--k); font-size: clamp(15px, 2.8vw, 36px); line-height: 1.25;
+  text-shadow: var(--h1), var(--h1), var(--h1), var(--h1), var(--h1), var(--h1), var(--h1), var(--h1); }
 .tree a:hover { color: var(--fg); }
 
 /* ── about ── */
-.about main { padding: var(--aire) clamp(1rem, 4vw, 4rem); }
+.about main { padding: var(--aire) clamp(1rem, 4vw, 4rem) 3rem; }
 .bio, .cv { max-width: 46em; }
 .cv { margin-top: 4rem; }
+.adorno { margin: 4rem auto; font-size: 8px; }
+/* con sitio, dos columnas: la bio, con las mariposas, se queda quieta mientras pasa el CV;
+   el contacto y la firma cierran en el centro */
+@media (min-width: 900px) {
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6vw; align-items: start; }
+  .bio { position: sticky; top: 12vh; }
+  .adorno { margin: 4rem 0 0; }
+  .cv:first-child { margin-top: 0; }
+  .about main .contact { align-items: center; margin: var(--entre) 0 3rem; }
+  .firma { text-align: center; }
+}
 .cv h2 { font-size: inherit; color: var(--dim); text-transform: uppercase; }
 .cv ul { margin: 0; padding-left: 1.2em; }
 .about .contact { align-items: flex-start; margin: 6rem 0 2rem; }
@@ -92,18 +99,19 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 2rem; positio
 .firma a { text-decoration: underline; }
 
 /* ── un proyecto ── */
-.project main { padding: var(--aire) 4vw; }
+.project main { padding: var(--aire) 4vw 3rem; }
 .project h1 { color: var(--k); margin-bottom: 2.5rem; }
 /* título y texto a la izquierda; la foto principal, centrada; la ficha, alineada a la derecha */
 .text { max-width: min(100%, 46em); }
 .text a, .sheet a { text-decoration: underline; }
 .sheet { margin: var(--entre) 0; text-align: right; }
 .sheet h2 { font-size: inherit; color: var(--dim); margin-bottom: 1.1em; }
-.writing { max-width: 38em; margin: var(--entre) auto 0; }
+.writing { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; margin-top: var(--entre); }
 .back { display: block; text-align: center; margin: var(--entre) 0 0; }
 
-/* la galería: centradas, enteras en la pantalla (--r, su proporción, del build) y sin pisarse */
-.gallery figure { margin: 0 auto; width: min(100%, 85vh * var(--r, 1.5)); }
+/* la galería: centradas, sin pisarse. Las apaisadas, de lado a lado; las
+   verticales, enteras en la pantalla (--r, su proporción, del build) */
+.gallery figure { margin: 0 auto; width: min(100%, 85vh * var(--r, 99)); }
 .gallery figure + figure { margin-top: var(--entre); }
 .text + .gallery { margin-top: var(--entre); }
 .gallery img, .gallery video { display: block; width: 100%; height: auto; box-shadow: 0 .5vw 2vw rgb(0 0 0 / .3); }
@@ -142,6 +150,8 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 2rem; positio
 @media (max-width: 700px) {
   :root { --aire: 18vh; --entre: 12vh; }
   nav { padding: 1.5rem 1rem; }
+  .tree { --u: .92vw; }
+  .writing { grid-template-columns: 1fr; }
   header { gap: clamp(.7em, 5vw, 2em); }
   .n-mid { gap: 2em; }
 }

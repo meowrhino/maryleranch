@@ -21,20 +21,21 @@ _headers              la caché, en Cloudflare
 ```
 
 - **Fondos**: home y contacto, estrellas y alas; proyectos, el árbol (los tres, del Figma);
-  about, ninguno. Blog, la enredadera (`vine`); 404, el destello (`sparkle`); cada proyecto, el suyo, que mandó
-  Mary, en `projects/<slug>/background.txt`; si no tiene, las mariposas (`butterflies`).
+  about, las mariposas (`butterflies`), pequeñas. Blog, la enredadera (`vine`); 404, el destello (`sparkle`); cada proyecto, el suyo, que mandó
+  Mary, en `projects/<slug>/background.txt`; si no tiene, las mariposas.
   Para poner otro: pegar el texto (de [imgToBraille](https://meowrhino.github.io/imgToBraille/),
   [emojicombos](https://emojicombos.com/ascii-art) o hecho a mano) en ese archivo.
   El fondo sale entero y centrado, lo más grande que quepa. Todo el código de dibujos, en `build/dibujos.mjs`.
 - **Luces**: `js/main.js` mete cada carácter de cada dibujo en un `<i>` y cada 150 ms apaga unos pocos al azar
   (`.ascii i.off`), que vuelven al rato. Cada uno va por su cuenta; sin JS, el dibujo se ve quieto.
 - **Transición**: la de la casa (`css/transicion.css`, `js/transicion.js`, copiados de almarbra) con su dibujo,
-  el **apagón** (`js/apagon.js`): al irse, la pantalla se llena de `⣿` que se encienden al azar, del color de adonde
-  se va; al llegar, se apagan. Tapada, es una rejilla de puntos cada 8 px, la misma en el canvas y en el CSS
+  el **apagón** (`js/apagon.js`): al irse, la pantalla se llena de `⣿` que se encienden, del color de adonde
+  se va; al llegar, se apagan. El orden dice qué cambia: página, al azar; idioma, de izquierda a derecha; claro/oscuro,
+  en onda desde el botón. Tapada, es una rejilla de puntos cada 8 px, la misma en el canvas y en el CSS
   (`.tapada body::before`, con `--carga` del `<head>`). El loader, un pajarito braille en un hueco de la rejilla.
 - **Aire**: `--aire` (arriba y abajo de lo que se lee, como en estructuras3000) y `--entre` (entre foto y foto),
   al principio de `css/style.css`; en el móvil, la mitad.
-- **Galería**: una foto debajo de otra, centradas y enteras en la pantalla (85 % del alto como mucho);
+- **Galería**: una foto debajo de otra, centradas: las apaisadas, de lado a lado; las verticales, enteras (85 % del alto);
   en el JSON solo va la lista de fotos. Un vídeo en bucle es `N.webm` (+ `N.poster.webp`) y se pone igual.
 - **Árbol**: el título de cada proyecto cae en una rama por su orden en `site.json` (`BRANCHES`, en `build/paginas.mjs`).
 - **Color**: `color` en cada `project.json`: título, cursor, rastro y navicon.

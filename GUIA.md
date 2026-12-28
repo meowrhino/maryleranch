@@ -129,8 +129,8 @@ la lista (la foto puede quedarse en `img/`, no pasa nada):
 "photos": ["1", "2", "4", "3", "5"]
 ```
 
-Las fotos salen una debajo de otra, centradas y enteras: del tamaño se encarga
-la web.
+Las fotos salen una debajo de otra: las apaisadas, de lado a lado; las
+verticales, centradas y enteras. Del tamaño se encarga la web.
 
 ### Añadir fotos a un proyecto
 
