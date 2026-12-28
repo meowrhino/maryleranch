@@ -1,7 +1,7 @@
 // Lo poco que hace falta en el navegador. Sin esto la web se lee igual.
 const root = document.documentElement;
 
-// claro / oscuro, con su transición (js/apagon.js)
+// claro / oscuro, con su transición (js/glitch.js)
 document.getElementById('theme')?.addEventListener('click', (e) => window.dibujo.modo(e.currentTarget, () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}

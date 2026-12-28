@@ -1,0 +1,103 @@
+/* El dibujo de la transición (js/transicion.js, la de la casa, lo usa si está):
+   el glitch. Al irse, la página se borra a bloques, del color del fondo, hasta
+   quedar en blanco (en negro, si está en oscuro); al llegar, los bloques se van
+   igual. Si la espera en blanco se alarga, sale el loader (css/style.css).
+
+   El orden de los bloques dice qué cambia (ORDEN), siempre con el borde roto,
+   porque cada uno se adelanta o se atrasa un poco al azar:
+     onda     de donde se ha pulsado hacia fuera: a otra página y al cambiar de
+              claro a oscuro, que no cambia de página (lo llama js/main.js)
+     idioma   de izquierda a derecha, como se lee */
+window.dibujo = (() => {
+  const W = 16, H = 32;                 // px de un bloque
+  const TAPAR = 450, DESTAPAR = 600;    // ms
+
+  const veil = document.createElement('canvas');
+  veil.className = 'veil';
+  veil.setAttribute('aria-hidden', 'true');
+  document.body.append(veil);
+  const ctx = veil.getContext('2d');
+
+  // un color de CSS (var(), color-mix…) en rgb: lo que entienden el canvas y la página nueva
+  const rgb = (v) => { veil.style.color = v; return getComputedStyle(veil).color; };
+
+  // cuándo le toca a un bloque (de 0 a 1, más un poco de azar): `x`, `y`, su sitio en px
+  const ORDEN = {
+    onda: (x, y, d) => Math.hypot(x - d.x, y - d.y) / Math.hypot(innerWidth, innerHeight) + Math.random() * 0.12,
+    idioma: (x) => x / innerWidth + Math.random() * 0.3,
+  };
+
+  let cols = 0, encendido = false;   // encendido: el canvas tapa algo, o está en ello
+  function size() {
+    const d = devicePixelRatio || 1;
+    veil.width = innerWidth * d;
+    veil.height = innerHeight * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    cols = Math.ceil(innerWidth / W);
+    return cols * Math.ceil(innerHeight / H);
+  }
+
+  // se ponen (on) o se quitan todos los bloques, en `ms`. `d`, los datos: tipo (de ORDEN),
+  // x e y (de dónde sale la onda) y bg (el fondo, si no es el de ahora)
+  function run(on, d, ms) {
+    encendido = true;
+    const n = size(), cuando = ORDEN[d.tipo];
+    const turno = Array.from({ length: n }, (_, i) => cuando((i % cols) * W, Math.floor(i / cols) * H, d));
+    const order = [...turno.keys()].sort((a, b) => turno[a] - turno[b]);
+    ctx.fillStyle = d.bg || rgb('var(--bg)');
+    // quitar empieza con todo tapado, en el mismo instante en que se quita .tapada
+    if (!on) ctx.fillRect(0, 0, innerWidth, innerHeight);
+    let done = 0;
+    const t0 = performance.now();
+    return new Promise((end) => {
+      const frame = (now) => {
+        const t = Math.max(0, Math.min(1, (now - t0) / ms));
+        const upto = Math.round(n * t * t * (3 - 2 * t));   // despacio, deprisa, despacio
+        for (; done < upto; done++) {
+          const x = (order[done] % cols) * W, y = Math.floor(order[done] / cols) * H;
+          if (on) ctx.fillRect(x, y, W, H); else ctx.clearRect(x, y, W, H);
+        }
+        if (t < 1) return requestAnimationFrame(frame);
+        if (!on) { veil.width = veil.height = 0; encendido = false; }   // sin nada que tapar, el canvas no ocupa memoria
+        end();
+      };
+      requestAnimationFrame(frame);
+    });
+  }
+
+  // el centro de lo que se ha pulsado; con atrás y adelante, el de la pantalla
+  function centro(el) {
+    if (!el) return { x: innerWidth / 2, y: innerHeight / 2 };
+    const r = el.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+
+  return {
+    // `carga` es el color del loader: el de adonde se va (el del proyecto, si se pulsa en el
+    // árbol; si no, el de esta página)
+    datos: (de, a, enlace) => ({
+      carga: rgb(enlace ? getComputedStyle(enlace).getPropertyValue('--k') : 'var(--k)'),
+      tipo: enlace?.hreflang ? 'idioma' : 'onda',
+      ...centro(enlace),
+    }),
+    tapar: (d) => run(true, d, TAPAR),
+    destapar: (d) => run(false, d, DESTAPAR),
+    // De claro a oscuro sin cambiar de página: los bloques salen del botón con el fondo nuevo y,
+    // con todo tapado, `cambiar()` lo pone de verdad. A media transición entre páginas, cambia
+    // sin dibujo.
+    async modo(boton, cambiar) {
+      const root = document.documentElement;
+      if (encendido || root.classList.contains('tapada')) return cambiar();
+      // el fondo nuevo: se pone el modo, se lee y se quita, sin que llegue a pintarse
+      const antes = root.dataset.theme;
+      root.dataset.theme = antes === 'dark' ? 'light' : 'dark';
+      const d = { tipo: 'onda', ...centro(boton), bg: rgb('var(--bg)') };
+      root.dataset.theme = antes;
+      veil.style.pointerEvents = 'auto';   // ni un clic hasta que acabe
+      await run(true, d, TAPAR);
+      cambiar();
+      await run(false, d, DESTAPAR);
+      veil.style.pointerEvents = '';
+    },
+  };
+})();

@@ -33,12 +33,13 @@ ${site.email ? `<a href="mailto:${esc(site.email)}">mail</a>` : ''}
 ${site.instagram ? `<a href="https://www.instagram.com/${esc(site.instagram)}/" target="_blank" rel="noopener">IG</a>` : ''}
 </address>`;
 
-const cv = ({ about, L }, lang) => (about.cv || []).map((s) => `<section class="cv">
+// el CV; entre apartado y apartado, una mariposita
+const cv = ({ about, drawings, L }, lang) => (about.cv || []).map((s) => `<section class="cv">
 <h2>${esc(L(s.title, lang))}</h2>
 <ul>
 ${s.items.map((it) => `<li>${esc(it.date)} | ${md(L(it.text, lang))}</li>`).join('\n')}
 </ul>
-</section>`).join('\n');
+</section>`).join(`\n${ascii(drawings.butterfly, 'separa')}\n`);
 
 // la ficha: el subtítulo, los datos y los créditos
 function sheet({ L }, p, lang) {
@@ -109,13 +110,15 @@ ${tree(w, to)}` });
 <div class="cols">
 <div class="bio">
 ${paras(L(about.text, lang))}
+<div class="fila">
+${contact(w, lang)}
 ${ascii(drawings.butterflies, 'adorno')}
+</div>
 </div>
 <div>
 ${cv(w, lang)}
 </div>
 </div>
-${contact(w, lang)}
 <p class="firma">web: <a href="https://meowrhino.studio" target="_blank" rel="noopener">meowrhino.studio</a></p>` });
 
     add({ lang, url: 'contact/', cls: 'contact-page', title: L(site.menu.contact, lang), body: () => `${stars('contact')}

@@ -82,7 +82,7 @@
         "light",
         "dark"
       ],
-      "description": "Cómo se abre la web: \"light\" (fondo blanco) o \"dark\" (negro). Quien la visita lo cambia con light/dark."
+      "description": "Cómo se abre la web: \"light\" (fondo blanco) o \"dark\" (negro). Quien la visita lo cambia con la luna o el sol de arriba."
     },
     "menu": {
       "type": "object",

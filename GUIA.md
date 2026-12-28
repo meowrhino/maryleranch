@@ -191,7 +191,7 @@ las mariposas.
 ### Que la web se abra en negro
 
 En `data/site.json`, `"theme": "dark"` (en negro) o `"theme": "light"` (en
-blanco). Quien la visita lo puede cambiar con **light/dark**, arriba, y se le
+blanco). Quien la visita lo puede cambiar con la luna (o el sol), arriba, y se le
 queda lo que eligió.
 
 ---

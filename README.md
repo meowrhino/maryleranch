@@ -9,7 +9,7 @@ data/site.json        lo general, el menú y la lista de proyectos, en orden
 data/about.json       bio y CV, por idioma
 projects/<slug>/      project.json + img/1.webp… (imgToWeb)
 schema/               un JSON Schema por tipo: VS Code avisa y el build valida con él (build/validar.mjs)
-assets/ascii/         los dibujos braille (alas, ornamento, enredadera, destello, mariposas), como texto
+assets/ascii/         los dibujos braille (alas, ornamento, enredadera, destello, mariposas, mariposita), como texto
 fonts/                braille.woff2, el braille como puntos, igual en todos los sistemas (manus/fuente-braille.py);
                       new-rocker.woff2 (OFL, alfabeto latino), el nombre de Mary
 build/build.mjs       lee el disco, hace las fotos pequeñas y escribe dist/   npm run dev → http://localhost:8000
@@ -21,7 +21,8 @@ _headers              la caché, en Cloudflare
 ```
 
 - **Fondos**: home y contacto, estrellas y alas; proyectos, el árbol (los tres, del Figma);
-  about, las mariposas (`butterflies`), pequeñas. Blog, la enredadera (`vine`); 404, el destello (`sparkle`); cada proyecto, el suyo, que mandó
+  about, las mariposas (`butterflies`), pequeñas, y una mariposita
+  (`butterfly`) entre los apartados del CV. Blog, la enredadera (`vine`); 404, el destello (`sparkle`); cada proyecto, el suyo, que mandó
   Mary, en `projects/<slug>/background.txt`; si no tiene, las mariposas.
   Para poner otro: pegar el texto (de [imgToBraille](https://meowrhino.github.io/imgToBraille/),
   [emojicombos](https://emojicombos.com/ascii-art) o hecho a mano) en ese archivo.
@@ -29,10 +30,10 @@ _headers              la caché, en Cloudflare
 - **Luces**: `js/main.js` mete cada carácter de cada dibujo en un `<i>` y cada 150 ms apaga unos pocos al azar
   (`.ascii i.off`), que vuelven al rato. Cada uno va por su cuenta; sin JS, el dibujo se ve quieto.
 - **Transición**: la de la casa (`css/transicion.css`, `js/transicion.js`, copiados de almarbra) con su dibujo,
-  el **apagón** (`js/apagon.js`): al irse, la pantalla se llena de `⣿` que se encienden, del color de adonde
-  se va; al llegar, se apagan. El orden dice qué cambia: página, al azar; idioma, de izquierda a derecha; claro/oscuro,
-  en onda desde el botón. Tapada, es una rejilla de puntos cada 8 px, la misma en el canvas y en el CSS
-  (`.tapada body::before`, con `--carga` del `<head>`). El loader, un pajarito braille en un hueco de la rejilla.
+  el **glitch** (`js/glitch.js`): la página se borra a bloques hasta quedar en blanco y la nueva sale igual. A otra
+  página y de claro a oscuro, en onda desde donde se pulsa; al cambiar de idioma, de izquierda a derecha. El loader,
+  la mariposa del about (`butterfly`) aleteando, en `css/style.css`.
+- **Cabecera**: un icono (luna o sol) para claro y oscuro, y el idioma en el que se está; al pulsarlo, el siguiente.
 - **Aire**: `--aire` (arriba y abajo de lo que se lee, como en estructuras3000) y `--entre` (entre foto y foto),
   al principio de `css/style.css`; en el móvil, la mitad.
 - **Galería**: una foto debajo de otra, centradas: las apaisadas, de lado a lado; las verticales, enteras (85 % del alto);

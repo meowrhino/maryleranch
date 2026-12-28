@@ -2,6 +2,8 @@
 import { esc } from './texto.mjs';
 
 const langLabel = (l) => (l === 'ca' ? 'cat' : l);
+// el botón de claro y oscuro: en claro, la luna; en oscuro, el sol (css/style.css enseña uno)
+const ICONS = `<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 1A11 11 0 1 0 23 15 9.5 9.5 0 0 1 13 1z"/><path d="M18.5 2.5l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l1.6 8.1 4.9-2.6-2.6 4.9L24 12l-8.1 1.6 2.6 4.9-4.9-2.6L12 24l-1.6-8.1-4.9 2.6 2.6-4.9L0 12l8.1-1.6-2.6-4.9 4.9 2.6z"/></svg>`;
 const svgUrl = (svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
 const cursor = (color) => `url("${svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M5 2v17l4.2-4 2.9 6.6 2.6-1.1-2.9-6.5H17z' fill='${color}' stroke='white' stroke-width='1.2' stroke-linejoin='round'/></svg>`)}") 5 2, auto`;
 // (js/main.js le va cambiando la estrella)
@@ -9,8 +11,7 @@ const favicon = (color) => svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' viewB
 
 // Antes de pintar: .js, el tema guardado y, si se llega desde otra página de la web
 // (o con atrás), la página nace tapada para que la transición la destape
-// (js/transicion.js; es el trozo de la casa, el de almarbra). Y el color del apagón
-// (js/apagon.js), para que la rejilla que la tapa sea del mismo que la de la página de antes.
+// (js/transicion.js; es el trozo de la casa, el de almarbra). Y el color del loader (--carga).
 // En la vista previa la página se escribe cuando index.html ya se ha revelado: no hay View
 // Transition que esperar.
 const headScript = (preview) => `{const html=document.documentElement;html.classList.add('js');
@@ -44,6 +45,8 @@ export function molde(w, { lang, url, cls, title, description, color, og, hidden
   const abs = (l) => `${site.url}/${langPath(l)}${url}`;
   const menu = (k) => esc(L(site.menu[k], lang));
   const c = color || site.color;
+  // el idioma en el que se está; al pulsarlo, el siguiente
+  const next = site.langs[(site.langs.indexOf(lang) + 1) % site.langs.length];
   const fullTitle = title ? `${title} · ${site.title}` : site.title;
   const desc = description || L(site.description, lang);
   const ogUrl = og && w.og ? `${site.url ? `${site.url}/` : rel}og/${og}.jpg` : '';
@@ -69,8 +72,8 @@ ${ogUrl ? `<meta property="og:image" content="${ogUrl}">\n<meta name="twitter:ca
 <body class="${cls}">
 <header>
 ${cls === 'home' ? '' : `<a class="marca" href="${to('')}">${esc(site.title)}</a>`}
-<button type="button" id="theme">light/dark</button>
-<span class="langs">${site.langs.map((l) => (l === lang ? `<b>${langLabel(l)}</b>` : `<a href="${link(langPath(l) + (oneLang ? '' : url))}" hreflang="${l}">${langLabel(l)}</a>`)).join('/')}</span>
+<button type="button" id="theme" aria-label="light/dark">${ICONS}</button>
+${next === lang ? '' : `<a href="${link(langPath(next) + (oneLang ? '' : url))}" hreflang="${next}" aria-label="${langLabel(lang)} → ${langLabel(next)}">${langLabel(lang)}</a>`}
 </header>
 <main>
 ${body({ rel, to, asset })}
@@ -84,7 +87,7 @@ ${site.shop ? `<a class="n-shop" href="${esc(site.shop)}" target="_blank" rel="n
 </span>
 <a class="n-blog" href="${link('blog/')}">${menu('blog')}</a>
 </nav>
-<script src="${asset('js/apagon.js')}" defer></script>
+<script src="${asset('js/glitch.js')}" defer></script>
 <script src="${asset('js/transicion.js')}" defer></script>
 <script src="${asset('js/main.js')}" defer></script>
 </body>

@@ -32,7 +32,8 @@ header { display: flex; justify-content: center; gap: 3em; white-space: nowrap; 
 header button { all: unset; cursor: pointer; }
 header button:focus-visible { outline: auto; }
 header button:hover { color: var(--k); }
-.langs b { font-weight: normal; color: var(--dim); }
+header svg { display: block; width: .95em; height: .95em; fill: currentColor; translate: 0 .12em; }
+[data-theme="light"] .sun, [data-theme="dark"] .moon { display: none; }
 /* el menú: proyectos a la izquierda, blog a la derecha y lo del centro, en el centro de
    verdad (dos columnas iguales a los lados), con el mismo hueco que la cabecera */
 nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 2rem; position: relative; z-index: 2; }
@@ -80,22 +81,22 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 2rem; positio
 /* ── about ── */
 .about main { padding: var(--aire) clamp(1rem, 4vw, 4rem) 3rem; }
 .bio, .cv { max-width: 46em; }
-.cv { margin-top: 4rem; }
-.adorno { margin: 4rem auto; font-size: 8px; }
-/* con sitio, dos columnas: la bio, con las mariposas, se queda quieta mientras pasa el CV;
-   el contacto y la firma cierran en el centro */
+.firma { color: var(--dim); font-size: .8rem; margin: var(--entre) 0 0; }
+/* debajo de la bio, el contacto a la izquierda y las mariposas a la derecha */
+.fila { display: flex; justify-content: space-between; align-items: flex-start; margin: 4rem 0; }
+.adorno { font-size: 8px; }
+.separa { margin: 2.5rem auto; color: var(--fg); font-size: 6px; }
+/* con sitio, dos columnas: la bio se queda quieta mientras pasa el CV */
 @media (min-width: 900px) {
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6vw; align-items: start; }
   .bio { position: sticky; top: 12vh; }
-  .adorno { margin: 4rem 0 0; }
-  .cv:first-child { margin-top: 0; }
-  .about main .contact { align-items: center; margin: var(--entre) 0 3rem; }
+  .fila { margin-bottom: 0; }
   .firma { text-align: center; }
 }
 .cv h2 { font-size: inherit; color: var(--dim); text-transform: uppercase; }
 .cv ul { margin: 0; padding-left: 1.2em; }
-.about .contact { align-items: flex-start; margin: 6rem 0 2rem; }
-.firma { color: var(--dim); font-size: .8rem; margin: 0; }
+.about .contact { align-items: flex-start; }
+
 .firma a { text-decoration: underline; }
 
 /* ── un proyecto ── */
@@ -149,25 +150,23 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 2rem; positio
 
 @media (max-width: 700px) {
   :root { --aire: 18vh; --entre: 12vh; }
-  nav { padding: 1.5rem 1rem; }
+  /* la cabecera, a la izquierda; el menú, a la derecha */
+  header { justify-content: flex-start; padding-inline: 4vw; }
+  nav { display: flex; justify-content: flex-end; gap: 1.2em; padding: 1.5rem 4vw; }
   .tree { --u: .92vw; }
   .writing { grid-template-columns: 1fr; }
   header { gap: clamp(.7em, 5vw, 2em); }
-  .n-mid { gap: 2em; }
+  .n-mid { gap: 1.2em; }
 }
 
-/* ── la transición: la de la casa (css/transicion.css), con el apagón (js/apagon.js) de dibujo.
-   Mientras la página nueva espera (.tapada), la misma rejilla de puntos en la que acabó el
-   apagón, cada 8 px y del mismo color (--carga, del <head>): el paso de una a otra no se ve ── */
-.tapada body::before { background: radial-gradient(circle, var(--carga, var(--k)) 1.5px, transparent 2px) 0 0 / 8px 8px, var(--bg); }
-
-/* el loader: si la espera pasa de medio segundo, un pajarito braille que aletea, en un hueco
-   de la rejilla: ocho dibujos de 8 caracteres en fila, y se enseña uno cada vez */
-:root { --carga-anim: aletear .9s steps(8) .5s infinite; }
+/* ── la transición: la de la casa (css/transicion.css), con el glitch (js/glitch.js) de dibujo ── */
+/* el loader: si la espera en blanco pasa de medio segundo, una mariposa que aletea (la de
+   assets/ascii/butterfly.txt), del color de adonde se va */
+:root { --carga-anim: aletear .32s steps(4) .5s infinite alternate; }
 .tapada body::after, .cargando body::after {
-  content: "⠉⠒⠤⢄⡠⠤⠒⠉⠒⠒⠤⠤⠤⠤⠒⠒⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠒⠒⠒⠒⠤⠤⣀⠤⠒⠊⠑⠒⠤⣀⠤⠤⠒⠒⠒⠒⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠒⠒⠤⠤⠤⠤⠒⠒";
-  width: 5.6em; height: 1.15em; background: var(--bg); box-shadow: 0 0 0 .5em var(--bg); color: var(--carga, var(--k));
-  font: 34px/1.15 var(--braille); white-space: pre; overflow: hidden;
+  content: "⢠⣤⣤⣀⠀⢄⠀⠀⡠⠀⣀⣤⣤⡄\a ⢸⣿⡀⠙⢷⣄⢣⡜⣠⡾⠋⢀⣿⡇\a ⠀⠙⢿⣦⣾⣿⣿⣿⣿⣷⣴⡿⠋⠀\a ⠀⠀⠀⣨⣽⣿⣿⣿⣿⣯⣅⠀⠀⠀\a ⠀⠀⠸⣯⣬⡿⠛⠛⢿⣥⣽⠇⠀⠀\a ⠀⠀⠀⠙⠋⠁⠀⠀⠈⠙⠋⠀⠀⠀";
+  width: max-content; height: auto; background: none; color: var(--carga, var(--k));
+  font: 12px/1.15 var(--braille); white-space: pre;
 }
 .tapando body::after { content: none; }
-@keyframes aletear { to { text-indent: -44.8em; } }
+@keyframes aletear { to { scale: .25 1; } }
