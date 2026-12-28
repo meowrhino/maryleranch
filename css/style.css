@@ -14,6 +14,7 @@
 /* --k: el color del proyecto para la letra. Sobre negro, aclarado: el azul puro no se lee.
    (se calcula donde se define --c: en la página y en cada rama del árbol) */
 :root, .tree li { --k: var(--c); }
+.tree li { --colores: initial; }   /* al ir a un proyecto, solo el suyo (js/glitch.js) */
 [data-theme="dark"], [data-theme="dark"] .tree li { --k: color-mix(in srgb, var(--c) 50%, #fff); }
 
 * { box-sizing: border-box; }
@@ -168,11 +169,12 @@ nav { display: grid; grid-template-columns: 1fr auto 1fr; padding: 2rem; positio
 
 /* ── la transición: la de la casa (css/transicion.css), con el glitch (js/glitch.js) de dibujo ── */
 /* el loader: si la espera en blanco pasa de medio segundo, una mariposa que se rompe a saltos (la
-   de assets/ascii/butterfly.txt), del color de adonde se va */
+   de assets/ascii/butterfly.txt), del color de los brillos: --carga es un
+   color o, si son varios, un degradado, y se ve a través de la letra */
 :root { --carga-anim: romper 1.4s steps(1) .5s infinite; }
 .tapada body::after, .cargando body::after {
   content: "⢻⠙⠢⡀⠀⠀⠀⠀⠀⠀⠤⡲⠫⣹\a ⠈⣣⠀⢌⢂⠀⠀⠀⣰⠎⠁⠀⠀⡌\a ⠀⡧⡀⠀⠹⣇⠀⣰⠃⠀⠀⠀⠘⠐\a ⠀⠈⡘⡦⣀⠈⢶⠓⠂⠀⢀⣠⣖⡁\a ⠀⠀⢣⠀⠀⠀⢨⡀⠀⠀⠀⠀⢰⠹\a ⠀⠀⠀⠳⣄⠀⡆⠘⢆⠀⠀⠀⢀⡆\a ⠀⠀⠀⠀⠘⠛⠀⠀⠈⠙⠦⠴⠃⠀";
-  width: max-content; height: auto; background: none; color: var(--carga, var(--k));
+  width: max-content; height: auto; background: var(--carga, var(--k)); -webkit-background-clip: text; background-clip: text; color: transparent;
   font: 12px/1.15 var(--braille); white-space: pre;
 }
 .tapando body::after { content: none; }

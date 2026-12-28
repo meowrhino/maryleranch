@@ -30,11 +30,11 @@ _headers              la caché, en Cloudflare
 - **Luces**: `js/main.js` mete cada carácter de cada dibujo en un `<i>` y cada 150 ms apaga unos pocos al azar
   (`.ascii i.off`), que vuelven al rato. Cada uno va por su cuenta; sin JS, el dibujo se ve quieto.
 - **Transición**: la de la casa (`css/transicion.css`, `js/transicion.js`, copiados de almarbra) con su dibujo,
-  el **glitch** (`js/glitch.js`): la página se borra a bloques, con brillos del color del proyecto por el borde,
+  el **glitch** (`js/glitch.js`): la página se borra a bloques, con brillos por el borde (del color del proyecto al
+  entrar o salir de uno; en lo demás, de los colores de todos),
   hasta quedar en blanco, y la nueva sale igual. A otra
   página y de claro a oscuro, en onda desde el punto que se toca; al cambiar de idioma, de izquierda a derecha. El loader,
-  la mariposa del about (`butterfly`) rompiéndose a saltos, en `css/style.css`. Para comparar el color de los brillos,
-  `manus/prueba2/`, que sale en `/prueba2/` (no va en la copia de Mary).
+  la mariposa del about (`butterfly`) rompiéndose a saltos, en `css/style.css`.
 - **Cabecera**: un icono (luna o sol) para claro y oscuro, y el idioma en el que se está; al pulsarlo, el siguiente.
   El blog es una sola página, con los posts en el idioma en que se escriban, pero su cabecera y su menú salen en
   el último idioma en que se estuvo (`localStorage`, `js/main.js`); el tema, igual en toda la web.

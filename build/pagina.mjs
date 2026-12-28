@@ -47,6 +47,8 @@ export function molde(w, { lang, url, cls, title, description, color, og, hidden
   const asset = (f) => rel + w.version(f);
   const abs = (l) => `${site.url}/${langPath(l)}${url}`;
   const c = color || site.color;
+  // fuera de los proyectos, los brillos de la transición (js/glitch.js) llevan los colores de todos
+  const colores = cls === 'project' ? '' : `;--colores:${[...new Set(w.projects.map((p) => p.color || site.color))]}`;
   const header = (l) => {
     // el idioma en el que se está; al pulsarlo, el siguiente
     const next = site.langs[(site.langs.indexOf(l) + 1) % site.langs.length];
@@ -84,7 +86,7 @@ ${ogUrl ? `<meta property="og:image" content="${ogUrl}">\n<meta name="twitter:ca
 <link rel="preload" href="${rel}fonts/braille.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset('css/transicion.css')}">
 <link rel="stylesheet" href="${asset('css/style.css')}">
-<style>:root{--c:${c}}html{cursor:${cursor(c)}}</style>
+<style>:root{--c:${c}${colores}}html{cursor:${cursor(c)}}</style>
 <script>${headScript(w.preview)}</script>
 </head>
 <body class="${cls}">
